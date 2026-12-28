@@ -3,3 +3,8 @@ __pycache__/
 *.pyc
 .venv/
 pipeline/work/
+pipeline/topik/work/
+pipeline/topik/e2e/
+pipeline/topik/ocr
+pipeline/topik/__pycache__/
+TOPIK初级/

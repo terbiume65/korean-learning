@@ -183,6 +183,19 @@
       tip.addEventListener("pointerleave", scheduleHideGloss);
     }
     window.addEventListener("hashchange", route);
+    if (window.Topik) {
+      Topik.init({
+        rerender: render,
+        openCard: openCard,
+        toast: toast,
+        getState: function () { return app.state; },
+        startVocab: function () {
+          var q = buildQueue(app.dashboardDirection);
+          if (q.length) startSession({ direction: app.dashboardDirection });
+          else startSession({ practice: 10, direction: app.dashboardDirection });
+        },
+      });
+    }
     if (window.CloudSync) {
       CloudSync.init({
         getState: function () { return app.state; },
@@ -549,6 +562,12 @@
     var raw = location.hash.replace(/^#\/?/, "");
     var view = (raw.split("/")[0] || "dashboard").trim();
     if (view !== "learn") clearAutoNext();
+    if (view !== "topik" && window.Topik) Topik.stopAudio();
+    if (view === "topik") {
+      app.view = "topik";
+      render();
+      return;
+    }
     if (view === "learn") {
       if (!app.session) {
         var dir = app.dashboardDirection || "forward";
@@ -606,6 +625,7 @@
       '<a href="#/" data-nav="dashboard" class="' + (active === "dashboard" ? "active" : "") + '">今日</a>' +
       '<a href="#/reader" data-nav="reader" class="' + (active === "reader" ? "active" : "") + '">阅读</a>' +
       '<a href="#/grammar" data-nav="grammar" class="' + (active === "grammar" ? "active" : "") + '">语法</a>' +
+      '<a href="#/topik" data-nav="topik" class="' + (active === "topik" ? "active" : "") + '">TOPIK</a>' +
       '<a href="#/stats" data-nav="stats" class="' + (active === "stats" ? "active" : "") + '">进度</a>' +
       '<a href="#/browse" data-nav="browse" class="' + (active === "browse" ? "active" : "") + '">词库</a>' +
       '<a href="#/settings" data-nav="settings" class="' + (active === "settings" ? "active" : "") + '">设置</a>' +
@@ -638,12 +658,15 @@
       html = shell(renderGrammar(), "grammar");
     } else if (app.view === "reader") {
       html = shell(renderReader(), "reader");
+    } else if (app.view === "topik") {
+      html = shell(window.Topik ? Topik.render(location.hash) : '<div class="empty">TOPIK 模块未加载。</div>', "topik");
     } else if (app.view === "settings") {
       html = shell(renderSettings(), "settings");
     } else {
       html = shell(renderDashboard(), "dashboard");
     }
     document.getElementById("app").innerHTML = html;
+    if (window.Topik) Topik.afterRender();
     if (app.view === "browse") {
       var input = document.querySelector(".search");
       if (input && document.activeElement !== input && app.browse.focus) {
@@ -700,6 +723,24 @@
     var grammarStarStats = Store.grammarStars(app.state);
     var readingProg = Store.readingProgress(app.state);
     var readingNext = readerNextText();
+    var tkAttempts = (app.state.topik && app.state.topik.attempts) || [];
+    var tkLatest = null;
+    var tkStats = null;
+    if (window.Topik && Topik.attemptStats) {
+      for (var ti = tkAttempts.length - 1; ti >= 0; ti--) {
+        if (tkAttempts[ti].mode === "mock" && tkAttempts[ti].examId) {
+          var tst = Topik.attemptStats(tkAttempts[ti]);
+          if (tst.both) {
+            tkLatest = tkAttempts[ti];
+            tkStats = tst;
+            break;
+          }
+        }
+      }
+    }
+    var tkLine = tkLatest
+      ? "最近完整模考：" + tkLatest.label + " · " + tkStats.score + " / 200 分 · " + tkStats.level.label
+      : "第 60、64 届完整真题 + 18 种题型专练 + 完整学习路径";
     var modeSwitch =
       '<div class="mode-switch">' +
       '<button class="mode-btn ' + (!isRev ? "active" : "") + '" data-action="set-direction" data-direction="forward">韩语 → 中文<small>认读</small></button>' +
@@ -759,6 +800,11 @@
       '<div class="cafe-mini-art">📖</div>' +
       '<div><h2>阅读 · ' + readingProg.read + " / " + readingProg.total + " 篇</h2><p>" + (readingNext ? "下一篇：" + esc(readingNext.title) + " · 等级 " + esc(String(readingNext.level)) + " · " + readerWordCount(readingNext) + " 词" : "已读完所有文章，可随时重读") + "</p></div>" +
       '<a class="btn btn-soft" href="#/reader">打开阅读 ' + icon("arrow") + "</a>" +
+      "</section>" +
+      '<section class="cafe-mini-strip topik-mini-strip">' +
+      '<div class="cafe-mini-art">🎯</div>' +
+      "<div><h2>TOPIK I 备考 · 目标 150 分</h2><p>" + esc(tkLine) + "</p></div>" +
+      '<a class="btn btn-soft" href="#/topik">打开 TOPIK ' + icon("arrow") + "</a>" +
       "</section>" +
       '<section class="two-col">' +
       '<div class="panel"><div class="panel-head"><h2>未来 7 天 · ' + (isRev ? "回忆" : "认读") + '</h2><span>已安排 ' + forecast.reduce(function (a, b) { return a + b.count; }, 0) + ' 个</span></div><div class="bars">' + bars + "</div></div>" +
@@ -1352,6 +1398,7 @@
           app.readerLines = {};
           app.readerRate = 0.9;
           readerStop();
+          if (window.Topik) Topik.stopAudio();
           applyTheme();
           render();
           toast("进度已导入。");
@@ -2400,6 +2447,7 @@
       return;
     }
     if (!e.target.closest("#gloss-tip")) hideGloss();
+    if (window.Topik && Topik.onClick(e)) return;
     var link = e.target.closest("a[href^='#/']");
     if (link) {
       if (app.session && !app.session.finished && !link.getAttribute("href").startsWith("#/learn")) {
@@ -2674,6 +2722,7 @@
           app.readerLines = {};
           app.readerRate = 0.9;
           readerStop();
+          if (window.Topik) Topik.stopAudio();
           applyTheme();
           toast("进度已重置。");
           render();
@@ -2746,6 +2795,7 @@
     }
     if (e.key === "Escape") hideGloss();
     if (e.target && /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName)) return;
+    if (window.Topik && Topik.onKey(e)) return;
     if (e.key === "Escape") {
       if (app.readerPlaying || (window.speechSynthesis && window.speechSynthesis.speaking)) {
         readerStop();

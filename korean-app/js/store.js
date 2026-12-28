@@ -36,6 +36,12 @@
       lastGoalBonus: null,
     },
     streak: { current: 0, longest: 0, lastStudy: null },
+    topik: {
+      attempts: [],
+      wrong: {},
+      types: {},
+      active: null,
+    },
     createdAt: null,
   };
 
@@ -105,6 +111,10 @@
     if (!state.reverseCards) state.reverseCards = {};
     if (!state.grammar) state.grammar = {};
     if (!state.reading) state.reading = {};
+    state.topik = merge(DEFAULTS.topik, state.topik || {});
+    if (!Array.isArray(state.topik.attempts)) state.topik.attempts = [];
+    if (!state.topik.wrong || typeof state.topik.wrong !== "object") state.topik.wrong = {};
+    if (!state.topik.types || typeof state.topik.types !== "object") state.topik.types = {};
     if (!state.cafe) state.cafe = clone(DEFAULTS.cafe);
     if (!state.cafe.items) state.cafe.items = clone(DEFAULTS.cafe.items);
     if (state.cafe.stars == null) state.cafe.stars = 0;
@@ -472,6 +482,7 @@
         daily: state.daily,
         cafe: state.cafe,
         streak: state.streak,
+        topik: state.topik,
       },
       null,
       2
@@ -492,11 +503,16 @@
       daily: data.daily,
       cafe: data.cafe,
       streak: data.streak,
+      topik: data.topik,
       createdAt: Date.now(),
     });
     state.version = 2;
     if (!state.grammar) state.grammar = {};
     if (!state.reading) state.reading = {};
+    state.topik = merge(DEFAULTS.topik, state.topik || {});
+    if (!Array.isArray(state.topik.attempts)) state.topik.attempts = [];
+    if (!state.topik.wrong || typeof state.topik.wrong !== "object") state.topik.wrong = {};
+    if (!state.topik.types || typeof state.topik.types !== "object") state.topik.types = {};
     normalizeDaily(state);
     return state;
   }

@@ -183,6 +183,47 @@
     };
   }
 
+  function mergeTopik(a, b) {
+    a = a || {};
+    b = b || {};
+    var attemptsById = {};
+    (a.attempts || []).concat(b.attempts || []).forEach(function (attempt) {
+      if (!attempt || !attempt.id) return;
+      var prev = attemptsById[attempt.id];
+      if (!prev || (Number(attempt.finishedAt) || 0) > (Number(prev.finishedAt) || 0)) {
+        attemptsById[attempt.id] = attempt;
+      }
+    });
+    var attempts = Object.keys(attemptsById).map(function (id) { return attemptsById[id]; });
+    attempts.sort(function (x, y) { return (Number(x.finishedAt) || 0) - (Number(y.finishedAt) || 0); });
+    var wrong = {};
+    var wrongIds = {};
+    Object.keys(a.wrong || {}).forEach(function (id) { wrongIds[id] = true; });
+    Object.keys(b.wrong || {}).forEach(function (id) { wrongIds[id] = true; });
+    Object.keys(wrongIds).forEach(function (id) {
+      var x = (a.wrong || {})[id] || {};
+      var y = (b.wrong || {})[id] || {};
+      wrong[id] = (Number(x.lastAt) || 0) >= (Number(y.lastAt) || 0) ? x : y;
+    });
+    var types = {};
+    var typeIds = {};
+    Object.keys(a.types || {}).forEach(function (id) { typeIds[id] = true; });
+    Object.keys(b.types || {}).forEach(function (id) { typeIds[id] = true; });
+    Object.keys(typeIds).forEach(function (id) {
+      var x = (a.types || {})[id] || {};
+      var y = (b.types || {})[id] || {};
+      types[id] = {
+        correct: Math.max(Number(x.correct) || 0, Number(y.correct) || 0),
+        total: Math.max(Number(x.total) || 0, Number(y.total) || 0),
+      };
+    });
+    var active = a.active || b.active || null;
+    if (a.active && b.active) {
+      active = (Number(b.active.updatedAt) || 0) > (Number(a.active.updatedAt) || 0) ? b.active : a.active;
+    }
+    return { attempts: attempts, wrong: wrong, types: types, active: active };
+  }
+
   function mergeState(local, remote) {
     local = local || {};
     remote = remote || {};
@@ -196,6 +237,7 @@
     out.daily = mergeDaily(local.daily, remote.daily);
     out.cafe = mergeCafe(local.cafe, remote.cafe);
     out.streak = mergeStreak(local.streak, remote.streak);
+    out.topik = mergeTopik(local.topik, remote.topik);
     out.createdAt = Math.min(
       Number(local.createdAt) || Date.now(),
       Number(remote.createdAt) || Number(local.createdAt) || Date.now()
