@@ -19,6 +19,7 @@
     grammarExercise: null,
     readerLevel: "all",
     readerTranslation: false,
+    readerLines: {},
     readerRate: 0.9,
     readerPlaying: false,
     readerToken: 0,
@@ -108,29 +109,29 @@
   }
 
   function starWord(n) {
-    return Number(n) === 1 ? "star" : "stars";
+    return "颗星星";
   }
 
   function approxTime(seconds) {
-    if (seconds < 60) return Math.round(seconds) + "s";
+    if (seconds < 60) return Math.round(seconds) + "秒";
     var m = Math.floor(seconds / 60);
     var s = Math.round(seconds % 60);
-    return m + "m" + (s ? " " + s + "s" : "");
+    return m + "分" + (s ? " " + s + "秒" : "");
   }
 
   function greeting() {
     var h = new Date().getHours();
-    if (h < 5) return "Still up?";
-    if (h < 12) return "Good morning";
-    if (h < 18) return "Good afternoon";
-    return "Good evening";
+    if (h < 5) return "还没睡？";
+    if (h < 12) return "早上好";
+    if (h < 18) return "下午好";
+    return "晚上好";
   }
 
   function prettyDate() {
     try {
-      return new Intl.DateTimeFormat(undefined, { weekday: "long", month: "long", day: "numeric" }).format(new Date());
+      return new Intl.DateTimeFormat("zh-CN", { weekday: "long", month: "long", day: "numeric" }).format(new Date());
     } catch (e) {
-      return new Date().toDateString();
+      return new Date().toLocaleDateString("zh-CN");
     }
   }
 
@@ -284,7 +285,7 @@
       queue = buildQueue(direction);
     }
     if (!queue.length) {
-      toast("Nothing due right now — practice ahead instead.");
+      toast("现在没有到期内容——先做一轮随机练习吧。");
       return;
     }
     app.dashboardDirection = direction;
@@ -357,7 +358,7 @@
         p.catch(function () {
           if (!app.soundWarned) {
             app.soundWarned = true;
-            toast("Sound is blocked — tap the speaker button to enable it.");
+            toast("声音被浏览器拦截了——点一下喇叭按钮即可启用。");
           }
         });
       }
@@ -388,7 +389,7 @@
           p.catch(function () {
             if (!app.soundWarned) {
               app.soundWarned = true;
-              toast("Sound is blocked — tap the speaker button to enable it.");
+              toast("声音被浏览器拦截了——点一下喇叭按钮即可启用。");
             }
           });
         }
@@ -522,7 +523,7 @@
 
   function exitStudy() {
     if (app.session && !app.session.finished && app.session.done > 0) {
-      if (!window.confirm("Leave this session? Your answers are already saved.")) return;
+      if (!window.confirm("要离开本次学习吗？你的作答已经保存。")) return;
     }
     clearAutoNext();
     app.audio.pause();
@@ -533,7 +534,7 @@
 
   function navigate(hash) {
     if (app.session && !app.session.finished && !hash.startsWith("#/learn")) {
-      if (!window.confirm("Leave this session? Your answers are already saved.")) return;
+      if (!window.confirm("要离开本次学习吗？你的作答已经保存。")) return;
       app.session = null;
     }
     clearAutoNext();
@@ -600,20 +601,20 @@
     var stars = cafe.stars || 0;
     return (
       '<header class="topbar"><div class="topbar-inner">' +
-      '<a class="brand" href="#/" data-nav="dashboard"><span class="brand-mark">한</span><span>Hangul<small>Learn Korean</small></span></a>' +
+      '<a class="brand" href="#/" data-nav="dashboard"><span class="brand-mark">한</span><span>Hangul<small>学韩语</small></span></a>' +
       '<nav class="nav">' +
-      '<a href="#/" data-nav="dashboard" class="' + (active === "dashboard" ? "active" : "") + '">Today</a>' +
-      '<a href="#/reader" data-nav="reader" class="' + (active === "reader" ? "active" : "") + '">Reader</a>' +
-      '<a href="#/grammar" data-nav="grammar" class="' + (active === "grammar" ? "active" : "") + '">Grammar</a>' +
-      '<a href="#/stats" data-nav="stats" class="' + (active === "stats" ? "active" : "") + '">Progress</a>' +
-      '<a href="#/browse" data-nav="browse" class="' + (active === "browse" ? "active" : "") + '">Word List</a>' +
-      '<a href="#/settings" data-nav="settings" class="' + (active === "settings" ? "active" : "") + '">Settings</a>' +
+      '<a href="#/" data-nav="dashboard" class="' + (active === "dashboard" ? "active" : "") + '">今日</a>' +
+      '<a href="#/reader" data-nav="reader" class="' + (active === "reader" ? "active" : "") + '">阅读</a>' +
+      '<a href="#/grammar" data-nav="grammar" class="' + (active === "grammar" ? "active" : "") + '">语法</a>' +
+      '<a href="#/stats" data-nav="stats" class="' + (active === "stats" ? "active" : "") + '">进度</a>' +
+      '<a href="#/browse" data-nav="browse" class="' + (active === "browse" ? "active" : "") + '">词库</a>' +
+      '<a href="#/settings" data-nav="settings" class="' + (active === "settings" ? "active" : "") + '">设置</a>' +
       "</nav>" +
       '<div class="wallet">' +
-      '<button class="bean-pill" data-action="cafe" title="Beans — open the café" aria-label="Open café, ' + beans + " " + (beans === 1 ? "bean" : "beans") + '">' + icon("bean") + "<span>" + beans + "</span></button>" +
-      '<button class="bean-pill star-pill" data-action="atelier" title="Grammar stars — open the atelier" aria-label="Open grammar atelier, ' + stars + " " + starWord(stars) + '">' + icon("star") + "<span>" + stars + "</span></button>" +
+      '<button class="bean-pill" data-action="cafe" title="咖啡豆 — 打开咖啡馆" aria-label="打开咖啡馆，' + beans + ' 咖啡豆">' + icon("bean") + "<span>" + beans + "</span></button>" +
+      '<button class="bean-pill star-pill" data-action="atelier" title="语法星星 — 打开工坊" aria-label="打开语法工坊，' + stars + ' 颗星星">' + icon("star") + "<span>" + stars + "</span></button>" +
       "</div>" +
-      '<button class="icon-btn" data-action="toggle-theme" aria-label="Toggle theme" title="Toggle theme">' +
+      '<button class="icon-btn" data-action="toggle-theme" aria-label="切换主题" title="切换主题">' +
       (document.documentElement.dataset.theme === "dark" ? icon("sun") : icon("moon")) +
       "</button>" +
       "</div></header>" +
@@ -677,13 +678,13 @@
     );
     var wod = Deck.todayCard();
     var dueNow = c.due + Math.min(c.newTotal, c.newAllowance);
-    var ctaLabel = queue.length ? (isRev ? "Start recall session" : "Start recognition session") : "Practice 10 random words";
+    var ctaLabel = queue.length ? (isRev ? "开始回忆练习" : "开始认读练习") : "随机练习 10 个单词";
     var ctaAction = queue.length ? "start" : "practice";
     var bars = forecast
       .map(function (x) {
         var height = Math.max(4, Math.round((x.count / maxF) * 100));
-        var label = new Date(x.date).toLocaleDateString(undefined, { weekday: "short" }).slice(0, 2);
-        return '<div class="bar-col"><div class="bar" style="--h:' + height + '" title="' + x.count + ' due"></div><span>' + esc(label) + "</span></div>";
+        var label = new Date(x.date).toLocaleDateString("zh-CN", { weekday: "short" }).slice(0, 2);
+        return '<div class="bar-col"><div class="bar" style="--h:' + height + '" title="' + x.count + ' 个到期"></div><span>' + esc(label) + "</span></div>";
       })
       .join("");
     var cafe = app.state.cafe || { beans: 0, items: {}, totalEarned: 0 };
@@ -701,70 +702,70 @@
     var readingNext = readerNextText();
     var modeSwitch =
       '<div class="mode-switch">' +
-      '<button class="mode-btn ' + (!isRev ? "active" : "") + '" data-action="set-direction" data-direction="forward">Korean → Chinese<small>Recognition</small></button>' +
-      '<button class="mode-btn ' + (isRev ? "active" : "") + '" data-action="set-direction" data-direction="reverse">Chinese → Korean<small>Recall</small></button>' +
+      '<button class="mode-btn ' + (!isRev ? "active" : "") + '" data-action="set-direction" data-direction="forward">韩语 → 中文<small>认读</small></button>' +
+      '<button class="mode-btn ' + (isRev ? "active" : "") + '" data-action="set-direction" data-direction="reverse">中文 → 韩语<small>回忆</small></button>' +
       "</div>";
 
     return (
       '<section class="hero">' +
       '<div class="hero-copy">' +
       modeSwitch +
-      '<p class="eyebrow">' + esc(prettyDate()) + " · " + (isRev ? "recall mode" : "recognition mode") + "</p>" +
-      "<h1>" + (isRev ? "See the meaning. <em>Recall the word.</em>" : esc(greeting()) + (greeting().slice(-1) === "?" ? " " : ". ") + "Ready to learn some <em>Korean</em>?") + "</h1>" +
+      '<p class="eyebrow">' + esc(prettyDate()) + " · " + (isRev ? "回忆模式" : "认读模式") + "</p>" +
+      "<h1>" + (isRev ? "看中文意思，<em>回忆韩语单词。</em>" : esc(greeting()) + "，准备好学点<em>韩语</em>了吗？") + "</h1>" +
       '<p class="lead">' +
       (isRev
-        ? "Reverse mode uses a separate review schedule. You see the Chinese meaning and produce the Korean word; audio plays after you reveal it. "
-        : Deck.count.toLocaleString() + " Korean words and 112 grammar lessons. Vocabulary uses FSRS; grammar is a guided path. ") +
+        ? "回忆模式有独立的复习安排。你会看到中文意思，并说出对应的韩语单词；显示答案后才会播放音频。 "
+        : Deck.count.toLocaleString() + " 个韩语单词和 112 节语法课。词汇采用 FSRS；语法是一条引导式学习路径。 ") +
       (queue.length
-        ? "You have <strong>" + c.due + "</strong> review" + (c.due === 1 ? "" : "s") + " and <strong>" + Math.min(c.newTotal, c.newAllowance) + "</strong> new card" + (Math.min(c.newTotal, c.newAllowance) === 1 ? "" : "s") + " ready."
-        : "Nothing is due right now. Keep the streak alive with a short practice round.") +
+        ? "你有 <strong>" + c.due + "</strong> 个待复习和 <strong>" + Math.min(c.newTotal, c.newAllowance) + "</strong> 个待学新词。"
+        : "现在没有到期内容。做一轮短练习，保持连续学习。") +
       "</p>" +
       '<div class="hero-actions">' +
       '<button class="btn btn-primary btn-lg" data-action="' + ctaAction + '">' + esc(ctaLabel) + " " + icon("arrow") + "</button>" +
-      '<button class="btn btn-soft btn-lg" data-action="reader">Reader</button>' +
-      '<button class="btn btn-ghost btn-lg" data-action="grammar">Grammar path</button>' +
+      '<button class="btn btn-soft btn-lg" data-action="reader">阅读</button>' +
+      '<button class="btn btn-ghost btn-lg" data-action="grammar">语法路径</button>' +
       "</div>" +
       "</div>" +
       '<aside class="today-card">' +
-      '<div class="today-head"><div><h2>Today\'s goal</h2><p>' + esc(prettyDate()) + "</p></div>" +
-      '<div class="ring" style="--p:' + p + '"><div class="ring-inner"><strong>' + (queue.length ? dueNow : "✓") + "</strong><span>" + (queue.length ? "cards left" : "all clear") + "</span></div></div>" +
+      '<div class="today-head"><div><h2>今日目标</h2><p>' + esc(prettyDate()) + "</p></div>" +
+      '<div class="ring" style="--p:' + p + '"><div class="ring-inner"><strong>' + (queue.length ? dueNow : "✓") + "</strong><span>" + (queue.length ? "剩余卡片" : "全部完成") + "</span></div></div>" +
       "</div>" +
       '<div class="today-list">' +
-      '<div class="today-row"><span>Reviews due</span><strong>' + c.due + "</strong></div>" +
-      '<div class="today-row"><span>New cards ready</span><strong>' + Math.min(c.newTotal, c.newAllowance) + "</strong></div>" +
-      '<div class="today-row"><span>' + (isRev ? "Words recalled" : "Words recognized") + "</span><strong>" + learned.toLocaleString() + "</strong></div>" +
-      '<div class="today-row"><span>Daily goal</span><strong>' + totalToday + " / " + goal + "</strong></div>" +
+      '<div class="today-row"><span>待复习</span><strong>' + c.due + "</strong></div>" +
+      '<div class="today-row"><span>新词待学</span><strong>' + Math.min(c.newTotal, c.newAllowance) + "</strong></div>" +
+      '<div class="today-row"><span>' + (isRev ? "已回忆" : "已认读") + "</span><strong>" + learned.toLocaleString() + "</strong></div>" +
+      '<div class="today-row"><span>每日目标</span><strong>' + totalToday + " / " + goal + "</strong></div>" +
       "</div>" +
       '<button class="btn btn-primary today-cta" data-action="' + ctaAction + '">' + esc(ctaLabel) + "</button>" +
       "</aside>" +
       "</section>" +
       '<section class="stat-grid">' +
-      '<div class="stat-card"><div class="stat-icon">' + icon("flame") + '</div><div><strong>' + streak + '</strong><span>day streak</span></div></div>' +
-      '<div class="stat-card"><div class="stat-icon teal">' + icon("book") + '</div><div><strong>' + learnedForward.toLocaleString() + '</strong><span>recognized</span></div></div>' +
-      '<div class="stat-card"><div class="stat-icon gold">' + icon("target") + '</div><div><strong>' + learnedReverse.toLocaleString() + '</strong><span>recalled</span></div></div>' +
-      '<div class="stat-card"><div class="stat-icon green">' + icon("chart") + '</div><div><strong>' + (totals.reviews ? Math.round(totals.accuracy * 100) + "%" : "—") + '</strong><span>accuracy · 30d</span></div></div>' +
+      '<div class="stat-card"><div class="stat-icon">' + icon("flame") + '</div><div><strong>' + streak + '</strong><span>连续天数</span></div></div>' +
+      '<div class="stat-card"><div class="stat-icon teal">' + icon("book") + '</div><div><strong>' + learnedForward.toLocaleString() + '</strong><span>已认读</span></div></div>' +
+      '<div class="stat-card"><div class="stat-icon gold">' + icon("target") + '</div><div><strong>' + learnedReverse.toLocaleString() + '</strong><span>已回忆</span></div></div>' +
+      '<div class="stat-card"><div class="stat-icon green">' + icon("chart") + '</div><div><strong>' + (totals.reviews ? Math.round(totals.accuracy * 100) + "%" : "—") + '</strong><span>正确率 · 30天</span></div></div>' +
       "</section>" +
       '<section class="cafe-mini-strip">' +
       '<div class="cafe-mini-art">☕</div>' +
-      '<div><h2>Hangul Café · Level ' + level + "</h2><p>" + (cafe.beans || 0) + " beans · " + itemCount + " / " + Cafe.items.length + " items · " + wordsTouched + " words touched</p></div>" +
-      '<button class="btn btn-soft" data-action="cafe">Visit café ' + icon("arrow") + "</button>" +
+      '<div><h2>韩语咖啡馆 · 等级 ' + level + "</h2><p>" + (cafe.beans || 0) + " 咖啡豆 · " + itemCount + " / " + Cafe.items.length + " 件物品 · " + wordsTouched + " 个接触过的单词</p></div>" +
+      '<button class="btn btn-soft" data-action="cafe">逛逛咖啡馆 ' + icon("arrow") + "</button>" +
       "</section>" +
       '<section class="cafe-mini-strip grammar-mini-strip">' +
       '<div class="cafe-mini-art">문</div>' +
-      '<div><h2>Grammar path · ' + grammarProg.completed + " / " + grammarProg.total + " · ★ " + grammarStarStats.balance + "</h2><p>" + (grammarNext ? "Next: " + esc(grammarNext.title) + " · " + esc(grammarNext.pattern) : "All 112 lessons complete") + " · " + grammarStarStats.units + " / " + grammarStarStats.total + " unit stars</p></div>" +
-      '<a class="btn btn-soft" href="#/grammar">Open grammar ' + icon("arrow") + "</a>" +
+      '<div><h2>语法路径 · ' + grammarProg.completed + " / " + grammarProg.total + " · ★ " + grammarStarStats.balance + "</h2><p>" + (grammarNext ? "下一课：" + esc(grammarNext.title) + " · " + esc(grammarNext.pattern) : "全部 112 课已完成") + " · " + grammarStarStats.units + " / " + grammarStarStats.total + " 个单元星星</p></div>" +
+      '<a class="btn btn-soft" href="#/grammar">打开语法 ' + icon("arrow") + "</a>" +
       "</section>" +
       '<section class="cafe-mini-strip reader-mini-strip">' +
       '<div class="cafe-mini-art">📖</div>' +
-      '<div><h2>Reader · ' + readingProg.read + " / " + readingProg.total + " texts</h2><p>" + (readingNext ? "Next: " + esc(readingNext.title) + " · Level " + esc(String(readingNext.level)) + " · " + readerWordCount(readingNext) + " words" : "Every text read — revisit any level") + "</p></div>" +
-      '<a class="btn btn-soft" href="#/reader">Open reader ' + icon("arrow") + "</a>" +
+      '<div><h2>阅读 · ' + readingProg.read + " / " + readingProg.total + " 篇</h2><p>" + (readingNext ? "下一篇：" + esc(readingNext.title) + " · 等级 " + esc(String(readingNext.level)) + " · " + readerWordCount(readingNext) + " 词" : "已读完所有文章，可随时重读") + "</p></div>" +
+      '<a class="btn btn-soft" href="#/reader">打开阅读 ' + icon("arrow") + "</a>" +
       "</section>" +
       '<section class="two-col">' +
-      '<div class="panel"><div class="panel-head"><h2>Next 7 days · ' + (isRev ? "recall" : "recognition") + '</h2><span>' + forecast.reduce(function (a, b) { return a + b.count; }, 0) + ' scheduled</span></div><div class="bars">' + bars + "</div></div>" +
-      '<div class="panel"><div class="panel-head"><h2>Word of the day</h2><span>' + esc(Deck.hanjaReliable(wod) ? wod.hanja : "오늘의 단어") + '</span></div><div class="word-of-day">' +
-      '<div class="wod-word">' + esc(wod.word) + "</div>" +
+      '<div class="panel"><div class="panel-head"><h2>未来 7 天 · ' + (isRev ? "回忆" : "认读") + '</h2><span>已安排 ' + forecast.reduce(function (a, b) { return a + b.count; }, 0) + ' 个</span></div><div class="bars">' + bars + "</div></div>" +
+      '<div class="panel"><div class="panel-head"><h2>每日一词</h2><span>' + esc(hanjaForDisplay(wod) || "今日单词") + '</span></div><div class="word-of-day">' +
+      '<div class="wod-word" lang="ko">' + esc(wod.word) + hanjaNext(wod) + "</div>" +
       '<div class="wod-meta"><span>' + esc(wod.romanization) + "</span>" +
-      '<button class="speaker small soft" data-action="play-card-word" data-id="' + esc(wod.id) + '" aria-label="Play word">' + icon("speaker", 17) + "</button></div>" +
+      '<button class="speaker small soft" data-action="play-card-word" data-id="' + esc(wod.id) + '" aria-label="播放单词">' + icon("speaker", 17) + "</button></div>" +
       '<div class="wod-meaning">' + esc(wod.meaning_zh) + "</div>" +
       '<div class="wod-example">' + esc(wod.example_ko) + "<br>" + esc(wod.example_zh) + "</div>" +
       "</div></div>" +
@@ -778,7 +779,7 @@
         showNext();
         if (app.current) return renderLearn();
       }
-      return '<main class="study-wrap"><p class="muted">Loading…</p></main>';
+      return '<main class="study-wrap"><p class="muted">加载中…</p></main>';
     }
     var s = app.session || { done: 0, queue: [], correct: 0, wrong: 0, direction: "forward", beans: 0 };
     var direction = s.direction === "reverse" ? "reverse" : "forward";
@@ -797,20 +798,20 @@
     else content = renderResult(c, direction);
     var audioButton =
       direction === "forward" || app.mode === "back" || app.mode === "result"
-        ? '<button class="icon-btn" data-action="replay-word" aria-label="Replay word">' + icon("speaker") + "</button>"
+        ? '<button class="icon-btn" data-action="replay-word" aria-label="重播单词">' + icon("speaker") + "</button>"
         : '<span style="width:38px"></span>';
 
     return (
       '<main class="study-wrap">' +
       '<div class="study-top">' +
-      '<button class="icon-btn" data-action="exit" aria-label="Exit study">' + icon("back") + "</button>" +
+      '<button class="icon-btn" data-action="exit" aria-label="退出学习">' + icon("back") + "</button>" +
       '<div class="study-progress"><div class="track"><div class="fill" style="width:' + progress + '%"></div></div>' +
-      '<div class="meta"><span>' + s.done + " done · " + s.queue.length + " left</span><span>" + (direction === "reverse" ? "Recall" : "Recognize") + " · " + (s.beans || 0) + " beans earned</span></div></div>" +
+      '<div class="meta"><span>已学 ' + s.done + " · 剩余 " + s.queue.length + "</span><span>" + (direction === "reverse" ? "回忆" : "认读") + " · 已获得 " + (s.beans || 0) + " 咖啡豆</span></div></div>" +
       audioButton +
       "</div>" +
       '<div class="study-card' + (app.mode === "front" ? "" : " no-enter") + '">' + content + "</div>" +
-      '<div class="study-footer"><span class="muted">Space to reveal / next · 1–4 to choose · A word audio · S example audio · Esc to exit</span>' +
-      '<button class="btn btn-ghost btn-sm" data-action="exit">End session</button></div>' +
+      '<div class="study-footer"><span class="muted">空格 显示/下一张 · 1–4 选择 · A 播放单词 · S 播放例句 · Esc 退出</span>' +
+      '<button class="btn btn-ghost btn-sm" data-action="exit">结束本次学习</button></div>' +
       "</main>"
     );
   }
@@ -819,46 +820,56 @@
     var reverse = direction === "reverse";
     return (
       '<div class="card-stage">' +
-      '<div class="card-kicker"><span class="pill ' + (statusClass || status) + '">' + esc(status) + "</span><span>" + (reverse ? "Chinese → Korean · recall" : "Korean → Chinese · recognize") + "</span></div>" +
+      '<div class="card-kicker"><span class="pill ' + (statusClass || status) + '">' + esc(status) + "</span><span>" + (reverse ? "中文 → 韩语 · 回忆" : "韩语 → 中文 · 认读") + "</span></div>" +
       '<div class="word ' + (reverse ? "prompt-cn" : "") + '">' + esc(reverse ? c.meaning_zh : c.word) + "</div>" +
       (reverse
-        ? '<p class="reverse-prompt-note">Recall the Korean word. Audio stays hidden until you reveal the answer.</p>'
+        ? '<p class="reverse-prompt-note">回忆韩语单词。显示答案前不会播放音频。</p>'
         : app.state.settings.showRomanization
         ? '<div class="word-rom">' + esc(c.romanization) + "</div>"
         : "") +
-      (reverse ? "" : '<button class="speaker" data-action="replay-word" aria-label="Play word">' + icon("speaker", 24) + "</button>") +
-      '<p class="hint">' + (reverse ? "Say the Korean word out loud, then reveal — or test yourself." : "Say it out loud, then reveal the meaning — or test yourself with a quick multiple choice.") + "</p>" +
+      (reverse ? "" : '<button class="speaker" data-action="replay-word" aria-label="播放单词">' + icon("speaker", 24) + "</button>") +
+      '<p class="hint">' + (reverse ? "大声说出韩语单词，然后显示答案；也可以直接做选择题。" : "大声读出来，然后显示意思；也可以用一道选择题测试自己。") + "</p>" +
       '<div class="front-actions">' +
-      '<button class="btn btn-primary btn-lg" data-action="flip">Show answer</button>' +
-      '<button class="btn btn-ghost btn-lg" data-action="mcq">I know it · test me</button>' +
+      '<button class="btn btn-primary btn-lg" data-action="flip">显示答案</button>' +
+      '<button class="btn btn-ghost btn-lg" data-action="mcq">我会了 · 测一测</button>' +
       "</div></div>"
     );
   }
 
+  function hanjaForDisplay(c) {
+    if (!c || !app.state.settings.showHanja || !Deck.hanjaReliable(c)) return "";
+    var script = app.state.settings.hanjaScript || "simplified";
+    return script === "traditional" ? c.hanja || "" : c.hanja_simplified || c.hanja || "";
+  }
+
+  function hanjaNext(c) {
+    var h = hanjaForDisplay(c);
+    return h ? '<span class="hanja-next" lang="zh-CN">' + esc(h) + "</span>" : "";
+  }
+
   function hanjaChip(c) {
-    if (!app.state.settings.showHanja || !Deck.hanjaReliable(c)) return "";
-    var ht = c.hanja;
-    var hs = c.hanja_simplified || ht;
-    var showSimplified = hs !== ht && hs !== c.meaning_zh;
-    return '<div class="hanja-chip">' + (showSimplified ? esc(hs) + " " : "") + "<b>" + esc(ht) + "</b></div>";
+    var h = hanjaForDisplay(c);
+    return h ? '<span class="hanja-chip"><b>' + esc(h) + "</b></span>" : "";
   }
 
   function renderBack(c, rating, direction) {
     var reverse = direction === "reverse";
     var answerMain = reverse
-      ? '<div class="answer-main"><div><div class="answer-word">' + esc(c.word) + "</div>" +
+      ? '<div class="answer-main"><div><div class="answer-word" lang="ko">' + esc(c.word) + hanjaNext(c) + "</div>" +
         '<div class="answer-word-rom">' + esc(c.romanization) + "</div>" +
         '<div class="meaning" style="font-size:1.05rem;margin-top:10px">' + esc(c.meaning_zh) + "</div>" +
-        (c.alt_meanings && c.alt_meanings.length ? '<div class="meaning-sub">also: ' + esc(c.alt_meanings.join(" · ")) + "</div>" : "") +
-        "</div>" + hanjaChip(c) + "</div>"
-      : '<div class="answer-main"><div><div class="meaning">' + esc(c.meaning_zh) + "</div>" +
-        (c.alt_meanings && c.alt_meanings.length ? '<div class="meaning-sub">also: ' + esc(c.alt_meanings.join(" · ")) + "</div>" : "") +
-        "</div>" + hanjaChip(c) + "</div>";
+        (c.alt_meanings && c.alt_meanings.length ? '<div class="meaning-sub">也指：' + esc(c.alt_meanings.join(" · ")) + "</div>" : "") +
+        "</div></div>"
+      : '<div class="answer-main"><div>' +
+        (hanjaForDisplay(c) ? '<div class="answer-word answer-word-sm" lang="ko">' + esc(c.word) + hanjaNext(c) + "</div>" : "") +
+        '<div class="meaning">' + esc(c.meaning_zh) + "</div>" +
+        (c.alt_meanings && c.alt_meanings.length ? '<div class="meaning-sub">也指：' + esc(c.alt_meanings.join(" · ")) + "</div>" : "") +
+        "</div></div>";
     return (
       '<div class="card-stage" style="align-items:stretch;text-align:left">' +
       '<div class="answer">' +
       answerMain +
-      '<div class="example-box"><button class="speaker small" data-action="replay-example" aria-label="Play example">' + icon("speaker", 18) + "</button>" +
+      '<div class="example-box"><button class="speaker small" data-action="replay-example" aria-label="播放例句">' + icon("speaker", 18) + "</button>" +
       '<div><div class="example-ko">' + esc(c.example_ko) + "</div>" +
       (app.state.settings.showRomanization ? '<div class="example-rom">' + esc(c.example_romanization) + "</div>" : "") +
       '<div class="example-zh">' + esc(c.example_zh) + "</div></div></div>" +
@@ -870,17 +881,17 @@
   function renderRating(c, direction) {
     var map = direction === "reverse" ? app.state.reverseCards : app.state.cards;
     var preview = FSRS.preview(map[c.id] || FSRS.newCard(c.id));
-    var labels = ["Again", "Hard"];
+    var labels = ["重来", "困难"];
     var classes = ["again", "hard"];
     return (
-      '<div><div class="rating-label">How well did you know it?</div><div class="rating-row two">' +
+      '<div><div class="rating-label">你掌握得怎么样？</div><div class="rating-row two">' +
       preview
         .slice(0, 2)
         .map(function (p, i) {
           return '<button class="rate-btn ' + classes[i] + '" data-action="rate" data-grade="' + (i + 1) + '">' + labels[i] + "<small>" + FSRS.formatInterval(p.intervalDays) + "</small></button>";
         })
         .join("") +
-      '</div><p class="rating-hint">Know it well? Use “I know it · test me” instead — Good and Easy are earned in the quiz.</p></div>'
+      '</div><p class="rating-hint">已经很熟？改用「我会了 · 测一测」——「良好」和「简单」要在测验中答对才能获得。</p></div>'
     );
   }
 
@@ -889,7 +900,7 @@
     var m = app.mcq || (reverse ? Deck.getReverseOptions(c) : Deck.getOptions(c));
     return (
       '<div class="card-stage">' +
-      '<div class="card-kicker"><span>Multiple choice</span><span>' + (reverse ? "Which Korean word means this?" : "What does this word mean?") + "</span></div>" +
+      '<div class="card-kicker"><span>选择题</span><span>' + (reverse ? "哪个韩语单词是这个意思？" : "这个单词是什么意思？") + "</span></div>" +
       '<div class="word ' + (reverse ? "prompt-cn" : "") + '">' + esc(reverse ? c.meaning_zh : c.word) + "</div>" +
       (!reverse && app.state.settings.showRomanization ? '<div class="word-rom">' + esc(c.romanization) + "</div>" : "") +
       '<div class="options">' +
@@ -905,13 +916,13 @@
   function renderResult(c, direction) {
     var last = app.last || { correct: false, dueLabel: "", grade: 3, mode: "back" };
     var isMCQ = last.mode === "mcq" || (app.mcq && last.selectedIndex != null);
-    var beans = last.beans ? '<span class="pill" style="margin-left:8px;background:var(--surface-2);color:var(--gold)">+' + last.beans + " beans</span>" : "";
+    var beans = last.beans ? '<span class="pill" style="margin-left:8px;background:var(--surface-2);color:var(--gold)">+' + last.beans + " 咖啡豆</span>" : "";
     var againRating = Number(last.grade) === 1 && last.mode !== "mcq";
     var banner = againRating
-      ? '<div class="result-banner again">' + icon("clock") + "Again — this card will come back in a few cards." + beans + "</div>"
+      ? '<div class="result-banner again">' + icon("clock") + "重来 —— 这张卡片过几张后会再次出现。" + beans + "</div>"
       : last.correct
-      ? '<div class="result-banner good">' + icon("check") + "Correct — next review in " + esc(last.dueLabel) + beans + "</div>"
-      : '<div class="result-banner bad">' + icon("x") + "Not quite — this card will come back in a few cards." + beans + "</div>";
+      ? '<div class="result-banner good">' + icon("check") + "答对了 —— 下次复习：" + esc(last.dueLabel) + beans + "</div>"
+      : '<div class="result-banner bad">' + icon("x") + "不太对 —— 这张卡片过几张后会再次出现。" + beans + "</div>";
     var options = "";
     if (isMCQ && app.mcq) {
       options =
@@ -937,7 +948,7 @@
       banner +
       options +
       renderBack(c, false, direction) +
-      '<div class="study-footer" style="margin-top:4px"><span class="muted">' + (last.mode === "back" ? (last.correct ? "Next word in 1s…" : "This card will return soon. Next word in 1s…") : (last.correct ? "Keep going." : "This card will return soon. Next word in 1s…")) + '</span><button class="btn btn-primary" data-action="next">' + (last.mode === "back" || !last.correct ? "Next now" : "Next") + " " + icon("arrow") + "</button></div>" +
+      '<div class="study-footer" style="margin-top:4px"><span class="muted">' + (last.mode === "back" ? (last.correct ? "下一张 1 秒后…" : "这张卡片很快会回来。下一张 1 秒后…") : (last.correct ? "继续。" : "这张卡片很快会回来。下一张 1 秒后…")) + '</span><button class="btn btn-primary" data-action="next">' + (last.mode === "back" || !last.correct ? "立即下一张" : "下一张") + " " + icon("arrow") + "</button></div>" +
       "</div>"
     );
   }
@@ -956,20 +967,20 @@
       .filter(Boolean)
       .slice(0, 8);
     var moreAction = buildQueue(direction).length ? "start" : "practice";
-    var moreLabel = moreAction === "start" ? "Study more" : "Practice 10";
+    var moreLabel = moreAction === "start" ? "继续学习" : "练习 10 个";
     return (
       '<div class="summary-card">' +
-      '<p class="eyebrow">' + (direction === "reverse" ? "Recall session complete" : "Recognition session complete") + "</p>" +
-      "<h1>" + (s.practice ? "Nice practice." : "Well done.") + "</h1>" +
-      "<p>You studied " + total + " card" + (total === 1 ? "" : "s") + " in " + approxTime(secs) + " and earned <strong>" + (s.beans || 0) + " beans</strong> for the café.</p>" +
+      '<p class="eyebrow">' + (direction === "reverse" ? "回忆练习完成" : "认读练习完成") + "</p>" +
+      "<h1>" + (s.practice ? "练习得不错。" : "做得很好。") + "</h1>" +
+      "<p>你学习了 " + total + " 张卡片，用时 " + approxTime(secs) + "，为咖啡馆赚了 <strong>" + (s.beans || 0) + " 咖啡豆</strong>。</p>" +
       '<div class="summary-stats">' +
-      '<div class="summary-stat"><strong>' + total + "</strong><span>cards</span></div>" +
-      '<div class="summary-stat"><strong>' + accuracy + "%</strong><span>accuracy</span></div>" +
-      '<div class="summary-stat"><strong>' + s.newDone + "</strong><span>new words</span></div>" +
-      '<div class="summary-stat"><strong>' + (s.beans || 0) + "</strong><span>beans</span></div>" +
+      '<div class="summary-stat"><strong>' + total + "</strong><span>卡片</span></div>" +
+      '<div class="summary-stat"><strong>' + accuracy + "%</strong><span>正确率</span></div>" +
+      '<div class="summary-stat"><strong>' + s.newDone + "</strong><span>新词</span></div>" +
+      '<div class="summary-stat"><strong>' + (s.beans || 0) + "</strong><span>咖啡豆</span></div>" +
       "</div>" +
       (missed.length
-        ? '<div class="missed-list"><div class="rating-label" style="text-align:left">Worth another look</div>' +
+        ? '<div class="missed-list"><div class="rating-label" style="text-align:left">值得再看一眼</div>' +
           missed
             .map(function (m) {
               return '<div class="missed-row"><strong>' + esc(m.word) + "</strong><span>" + esc(m.meaning_zh) + "</span></div>";
@@ -978,10 +989,10 @@
           "</div>"
         : "") +
       '<div class="hero-actions" style="justify-content:center">' +
-      '<button class="btn btn-primary btn-lg" data-action="home">Back to today</button>' +
-      (missed.length ? '<button class="btn btn-soft btn-lg" data-action="review-missed">Review missed</button>' : "") +
+      '<button class="btn btn-primary btn-lg" data-action="home">返回今日</button>' +
+      (missed.length ? '<button class="btn btn-soft btn-lg" data-action="review-missed">复习错词</button>' : "") +
       '<button class="btn btn-ghost btn-lg" data-action="' + moreAction + '">' + moreLabel + "</button>" +
-      '<button class="btn btn-soft btn-lg" data-action="cafe">Visit café</button>' +
+      '<button class="btn btn-soft btn-lg" data-action="cafe">去咖啡馆</button>' +
       "</div></div>"
     );
   }
@@ -1013,10 +1024,10 @@
         var locked = level < item.level;
         var afford = beans >= item.cost;
         var action = has
-          ? '<span class="pill mature">Owned</span>'
+          ? '<span class="pill mature">已拥有</span>'
           : locked
-          ? '<span class="pill">Level ' + item.level + "</span>"
-          : '<button class="btn ' + (afford ? "btn-soft" : "btn-ghost") + '" data-action="buy-item" data-item="' + item.id + '"' + (afford ? "" : " disabled") + ">Buy</button>";
+          ? '<span class="pill">等级 ' + item.level + "</span>"
+          : '<button class="btn ' + (afford ? "btn-soft" : "btn-ghost") + '" data-action="buy-item" data-item="' + item.id + '"' + (afford ? "" : " disabled") + ">购买</button>";
         return (
           '<div class="shop-card ' + (has ? "owned" : "") + " " + (locked ? "locked" : "") + '">' +
           '<div class="shop-icon">' + item.icon + "</div>" +
@@ -1032,8 +1043,8 @@
         var has = !!charms[item.id];
         var can = stars >= item.stars && beans >= item.beans;
         var action = has
-          ? '<span class="pill mature">Synthesized</span>'
-          : '<button class="btn ' + (can ? "btn-soft" : "btn-ghost") + '" data-action="synth-item" data-item="' + item.id + '" title="Costs ' + item.stars + ' stars and ' + item.beans + ' beans"' + (can ? "" : " disabled") + ">Synthesize</button>";
+          ? '<span class="pill mature">已合成</span>'
+          : '<button class="btn ' + (can ? "btn-soft" : "btn-ghost") + '" data-action="synth-item" data-item="' + item.id + '" title="花费 ' + item.stars + ' 颗星星和 ' + item.beans + ' 咖啡豆"' + (can ? "" : " disabled") + ">合成</button>";
         return (
           '<div class="shop-card charm-card ' + (has ? "owned" : "") + '">' +
           '<div class="charm-glyph" style="background:' + esc(item.color) + '">' + esc(item.glyph) + "</div>" +
@@ -1046,32 +1057,32 @@
       .join("");
     return (
       '<div class="cafe-page">' +
-      '<div class="page-head"><div><p class="eyebrow">Your little corner</p><h1>Hangul Café</h1><p>Every review earns beans; every completed grammar unit earns a star.</p></div>' +
+      '<div class="page-head"><div><p class="eyebrow">你的小角落</p><h1>韩语咖啡馆</h1><p>每次复习赚咖啡豆；完成一个语法单元赚一颗星星。</p></div>' +
       '<div class="cafe-wallet">' +
-      '<div class="bean-pill" style="font-size:14px;padding:10px 14px">' + icon("bean") + " " + beans.toLocaleString() + " beans</div>" +
+      '<div class="bean-pill" style="font-size:14px;padding:10px 14px">' + icon("bean") + " " + beans.toLocaleString() + " 咖啡豆</div>" +
       '<div class="bean-pill star-pill" style="font-size:14px;padding:10px 14px">' + icon("star") + " " + stars + " " + starWord(stars) + "</div>" +
       "</div></div>" +
       '<div class="cafe-layout">' +
       "<div>" +
       Cafe.scene(owned, learnedWords, level, charms) +
-      '<div class="cafe-scene-footer"><div><strong>Level ' + level + "</strong><span> · " + learnedWords + " regulars · " + ownedCount + " / " + Cafe.items.length + " items · " + charmCount + " " + (charmCount === 1 ? "charm" : "charms") + "</span></div>" +
-      '<button class="btn btn-ghost btn-sm" data-action="' + studyAction + '">Study for more beans ' + icon("arrow") + "</button></div>" +
+      '<div class="cafe-scene-footer"><div><strong>等级 ' + level + "</strong><span> · " + learnedWords + " 位常客 · " + ownedCount + " / " + Cafe.items.length + " 件物品 · " + charmCount + " 个护符</span></div>" +
+      '<button class="btn btn-ghost btn-sm" data-action="' + studyAction + '">学习赚更多咖啡豆 ' + icon("arrow") + "</button></div>" +
       "</div>" +
       '<div class="cafe-side">' +
       '<div class="cafe-balance">' +
-      '<div class="row"><div><h2>Your wallet</h2><p>Beans from reviews; stars from grammar units.</p></div><div class="beans-big">' + icon("bean") + beans.toLocaleString() + "</div></div>" +
+      '<div class="row"><div><h2>你的钱包</h2><p>复习得咖啡豆；语法单元得星星。</p></div><div class="beans-big">' + icon("bean") + beans.toLocaleString() + "</div></div>" +
       '<div class="level-line"><div class="level-track"><div class="level-fill" style="width:' + levelPct + '%"></div></div>' +
-      '<div class="level-meta"><span>Level ' + level + "</span><span>" + intoLevel + " / 200 to level " + (level + 1) + "</span></div></div>" +
-      '<div class="cafe-star-balance"><span>' + icon("star") + " " + stars + " grammar " + starWord(stars) + "</span><span>" + starStats.units + " / " + starStats.total + " units complete</span></div>" +
-      '<p class="about-box" style="margin:14px 0 0">Review +1 bean · correct +1 · new word +2<br>First review of the day +5 · daily goal +15<br>Complete a grammar unit +1 star</p>' +
+      '<div class="level-meta"><span>等级 ' + level + "</span><span>再得 " + (200 - intoLevel) + " 咖啡豆升级（" + intoLevel + " / 200）</span></div></div>" +
+      '<div class="cafe-star-balance"><span>' + icon("star") + " " + stars + " 颗语法星星</span><span>已完成 " + starStats.units + " / " + starStats.total + " 个单元</span></div>" +
+      '<p class="about-box" style="margin:14px 0 0">复习 +1 咖啡豆 · 答对 +1 · 新词 +2<br>每天首次复习 +5 · 完成每日目标 +15<br>完成一个语法单元 +1 颗星星</p>' +
       "</div>" +
-      '<div class="shop-panel"><h2>Furnish the café</h2><p>Buy something cozy. Items stay forever.</p><div class="shop-grid">' + shop + "</div></div>" +
+      '<div class="shop-panel"><h2>装扮咖啡馆</h2><p>买点温馨的东西。物品永久保留。</p><div class="shop-grid">' + shop + "</div></div>" +
       "</div>" +
       "</div>" +
-      '<div class="shop-panel atelier-panel" id="atelier"><div class="panel-head"><h2>Grammar atelier</h2><span>' + stars + " " + starWord(stars) + " · " + starStats.units + " / " + starStats.total + " units</span></div>" +
-      '<p class="atelier-intro">Complete a whole grammar unit to earn a star. Synthesize permanent study charms with stars and beans; each one appears on the café wall.</p>' +
+      '<div class="shop-panel atelier-panel" id="atelier"><div class="panel-head"><h2>语法工坊</h2><span>' + stars + " 颗星星 · " + starStats.units + " / " + starStats.total + " 个单元</span></div>" +
+      '<p class="atelier-intro">完成整个语法单元可获得一颗星星。用星星和咖啡豆合成永久的学习护符；每个护符都会出现在咖啡馆的墙上。</p>' +
       '<div class="charm-grid">' + charmCards + "</div>" +
-      '<div class="atelier-foot"><button class="btn btn-ghost btn-sm" data-action="grammar">Open grammar path ' + icon("arrow") + '</button><span class="muted">' + charmCount + " / " + Cafe.charms.length + " charms synthesized</span></div></div>" +
+      '<div class="atelier-foot"><button class="btn btn-ghost btn-sm" data-action="grammar">打开语法路径 ' + icon("arrow") + '</button><span class="muted">已合成 ' + charmCount + " / " + Cafe.charms.length + " 个护符</span></div></div>" +
       "</div>"
     );
   }
@@ -1089,33 +1100,33 @@
         var st = Deck.status(cs);
         return (
           '<div class="word-row" data-action="open-card" data-id="' + esc(c.id) + '">' +
-          '<div><div class="ko">' + esc(c.word) + '</div><div class="rom">' + esc(c.romanization) + "</div></div>" +
+          '<div><div class="ko" lang="ko">' + esc(c.word) + hanjaNext(c) + '</div><div class="rom">' + esc(c.romanization) + "</div></div>" +
           '<div class="meaning">' + esc(c.meaning_zh) + "</div>" +
-          '<div><span class="pill ' + st + '">' + st + "</span></div>" +
-          '<div class="due">' + (cs.state === "new" ? "new" : "due " + FSRS.dueLabel(cs.due)) + "</div>" +
-          '<div class="audio"><button class="speaker small soft" data-action="play-card-word" data-id="' + esc(c.id) + '" aria-label="Play word">' + icon("speaker", 16) + "</button></div>" +
+          '<div><span class="pill ' + st + '">' + Deck.statusLabel(cs) + "</span></div>" +
+          '<div class="due">' + (cs.state === "new" ? "新词" : "到期 " + FSRS.dueLabel(cs.due)) + "</div>" +
+          '<div class="audio"><button class="speaker small soft" data-action="play-card-word" data-id="' + esc(c.id) + '" aria-label="播放单词">' + icon("speaker", 16) + "</button></div>" +
           "</div>"
         );
       })
       .join("");
     var chips = [
-      ["all", "All"],
-      ["new", "New"],
-      ["learning", "Learning"],
-      ["young", "Young"],
-      ["mature", "Mature"],
+      ["all", "全部"],
+      ["new", "新词"],
+      ["learning", "学习中"],
+      ["young", "复习中"],
+      ["mature", "已掌握"],
     ]
       .map(function (x) {
         return '<button class="chip ' + (filter === x[0] ? "active" : "") + '" data-action="filter" data-filter="' + x[0] + '">' + x[1] + "</button>";
       })
       .join("");
     return (
-      '<div class="page-head"><div><p class="eyebrow">The deck</p><h1>Word List</h1><p>' + Deck.count.toLocaleString() + " entries — search by Korean, romanization, hanja, or Chinese.</p></div>" +
-      '<button class="btn btn-primary" data-action="start">Study due cards ' + icon("arrow") + "</button></div>" +
-      '<div class="search-wrap">' + icon("search") + '<input class="search" type="search" placeholder="Search 1,315 words…" value="' + esc(q) + '" data-role="search" /></div>' +
-      '<div class="chips">' + chips + '<span class="muted" style="font-size:11px;align-self:center;margin-left:auto">' + results.length + " results</span></div>" +
-      '<div class="word-list">' + (rows || '<div class="empty">No words match that search.</div>') + "</div>" +
-      (results.length > shown.length ? '<div style="text-align:center;margin-top:16px"><button class="btn btn-ghost" data-action="load-more">Show more</button></div>' : "")
+      '<div class="page-head"><div><p class="eyebrow">全部单词</p><h1>词库</h1><p>' + Deck.count.toLocaleString() + " 个词条——可按韩语、罗马音、汉字或中文搜索。</p></div>" +
+      '<button class="btn btn-primary" data-action="start">学习到期卡片 ' + icon("arrow") + "</button></div>" +
+      '<div class="search-wrap">' + icon("search") + '<input class="search" type="search" placeholder="搜索 1,315 个单词…" value="' + esc(q) + '" data-role="search" /></div>' +
+      '<div class="chips">' + chips + '<span class="muted" style="font-size:11px;align-self:center;margin-left:auto">' + results.length + " 个结果</span></div>" +
+      '<div class="word-list">' + (rows || '<div class="empty">没有匹配的单词。</div>') + "</div>" +
+      (results.length > shown.length ? '<div style="text-align:center;margin-top:16px"><button class="btn btn-ghost" data-action="load-more">显示更多</button></div>' : "")
     );
   }
 
@@ -1143,8 +1154,8 @@
     var bars = forecast
       .map(function (d, i) {
         var height = Math.max(3, Math.round((d.count / maxF) * 100));
-        var label = i % 3 === 0 ? new Date(d.date).toLocaleDateString(undefined, { day: "numeric" }) : "";
-        return '<div class="bar-col"><div class="bar" style="--h:' + height + '" title="' + d.count + ' due"></div><span>' + label + "</span></div>";
+        var label = i % 3 === 0 ? new Date(d.date).toLocaleDateString("zh-CN", { day: "numeric" }) : "";
+        return '<div class="bar-col"><div class="bar" style="--h:' + height + '" title="' + d.count + ' 个到期"></div><span>' + label + "</span></div>";
       })
       .join("");
     var act = Store.activity(app.state, 91);
@@ -1152,7 +1163,7 @@
     var heat = act
       .map(function (a) {
         var lvl = a.reviews === 0 ? 0 : Math.min(4, Math.ceil((a.reviews / maxAct) * 4));
-        return '<div class="heat-cell ' + (lvl ? "l" + lvl : "") + '" title="' + a.date + ": " + a.reviews + ' reviews"></div>';
+        return '<div class="heat-cell ' + (lvl ? "l" + lvl : "") + '" title="' + a.date + "：" + a.reviews + ' 次复习"></div>';
       })
       .join("");
     var hard = Object.keys(map)
@@ -1167,10 +1178,10 @@
       })
       .slice(0, 8);
     var segs = [
-      { key: "new", label: "New", color: "var(--accent)", n: m.new },
-      { key: "learning", label: "Learning", color: "var(--gold)", n: m.learning },
-      { key: "young", label: "Young", color: "var(--teal)", n: m.young },
-      { key: "mature", label: "Mature", color: "var(--green)", n: m.mature },
+      { key: "new", label: "新词", color: "var(--accent)", n: m.new },
+      { key: "learning", label: "学习中", color: "var(--gold)", n: m.learning },
+      { key: "young", label: "复习中", color: "var(--teal)", n: m.young },
+      { key: "mature", label: "已掌握", color: "var(--green)", n: m.mature },
     ];
     var circ = 2 * Math.PI * 15.9155;
     var offset = 0;
@@ -1183,47 +1194,47 @@
       })
       .join("");
     return (
-      '<div class="page-head"><div><p class="eyebrow">Your progress</p><h1>The long game</h1><p>Consistency beats cramming. ' + (isRev ? "Recall (Chinese → Korean)" : "Recognition (Korean → Chinese)") + " progress below.</p></div></div>" +
+      '<div class="page-head"><div><p class="eyebrow">你的进度</p><h1>长期积累</h1><p>坚持比临时抱佛脚更重要。下面是' + (isRev ? "回忆（中文 → 韩语）" : "认读（韩语 → 中文）") + "进度。</p></div></div>" +
       '<div class="mode-switch">' +
-      '<button class="mode-btn ' + (!isRev ? "active" : "") + '" data-action="set-stats-direction" data-direction="forward">Recognition<small>Korean → Chinese</small></button>' +
-      '<button class="mode-btn ' + (isRev ? "active" : "") + '" data-action="set-stats-direction" data-direction="reverse">Recall<small>Chinese → Korean</small></button>' +
+      '<button class="mode-btn ' + (!isRev ? "active" : "") + '" data-action="set-stats-direction" data-direction="forward">认读<small>韩语 → 中文</small></button>' +
+      '<button class="mode-btn ' + (isRev ? "active" : "") + '" data-action="set-stats-direction" data-direction="reverse">回忆<small>中文 → 韩语</small></button>' +
       "</div>" +
       '<div class="stat-large">' +
-      '<div class="metric"><strong>' + learned.toLocaleString() + "</strong><span>" + (isRev ? "words recalled" : "words recognized") + "</span></div>" +
-      '<div class="metric"><strong>' + m.mature.toLocaleString() + "</strong><span>mature words</span></div>" +
-      '<div class="metric"><strong>' + (totals.reviews ? Math.round(totals.accuracy * 100) + "%" : "—") + "</strong><span>accuracy · 30d</span></div>" +
-      '<div class="metric"><strong>' + streak.current + "</strong><span>day streak · best " + streak.longest + "</span></div>" +
+      '<div class="metric"><strong>' + learned.toLocaleString() + "</strong><span>" + (isRev ? "已回忆单词" : "已认读单词") + "</span></div>" +
+      '<div class="metric"><strong>' + m.mature.toLocaleString() + "</strong><span>已掌握单词</span></div>" +
+      '<div class="metric"><strong>' + (totals.reviews ? Math.round(totals.accuracy * 100) + "%" : "—") + "</strong><span>正确率 · 30天</span></div>" +
+      '<div class="metric"><strong>' + streak.current + "</strong><span>连续天数 · 最佳 " + streak.longest + "</span></div>" +
       "</div>" +
       '<div class="two-col">' +
-      '<div class="panel"><div class="panel-head"><h2>' + (isRev ? "Recall mastery" : "Recognition mastery") + '</h2><span>' + learned + " / " + total + "</span></div>" +
-      '<div class="donut-wrap"><svg class="donut" viewBox="0 0 42 42"><circle r="15.9155" cx="21" cy="21" fill="none" stroke="var(--surface-2)" stroke-width="6"></circle>' + donut + '<text x="21" y="20.5" text-anchor="middle" font-size="5.4" font-weight="800" fill="var(--ink)">' + Math.round((learned / total) * 100) + '%</text><text x="21" y="25.3" text-anchor="middle" font-size="2.6" fill="var(--muted)">learned</text></svg>' +
+      '<div class="panel"><div class="panel-head"><h2>' + (isRev ? "回忆掌握度" : "认读掌握度") + '</h2><span>' + learned + " / " + total + "</span></div>" +
+      '<div class="donut-wrap"><svg class="donut" viewBox="0 0 42 42"><circle r="15.9155" cx="21" cy="21" fill="none" stroke="var(--surface-2)" stroke-width="6"></circle>' + donut + '<text x="21" y="20.5" text-anchor="middle" font-size="5.4" font-weight="800" fill="var(--ink)">' + Math.round((learned / total) * 100) + '%</text><text x="21" y="25.3" text-anchor="middle" font-size="2.6" fill="var(--muted)">已学</text></svg>' +
       '<div class="donut-legend">' + segs.map(function (s) { return '<div><span class="dot" style="background:' + s.color + '"></span>' + s.label + " · " + s.n + "</div>"; }).join("") + "</div></div></div>" +
-      '<div class="panel"><div class="panel-head"><h2>Next 14 days · ' + (isRev ? "recall" : "recognition") + '</h2><span>' + forecast.reduce(function (a, b) { return a + b.count; }, 0) + " reviews</span></div><div class=\"bars\">" + bars + "</div></div>" +
+      '<div class="panel"><div class="panel-head"><h2>未来 14 天 · ' + (isRev ? "回忆" : "认读") + '</h2><span>' + forecast.reduce(function (a, b) { return a + b.count; }, 0) + " 次复习</span></div><div class=\"bars\">" + bars + "</div></div>" +
       "</div>" +
-      '<div class="panel" style="margin-bottom:18px"><div class="panel-head"><h2>Activity</h2><span>last 13 weeks · both modes</span></div><div class="heatmap">' + heat + "</div></div>" +
-      '<div class="panel" style="margin-bottom:18px"><div class="panel-head"><h2>Grammar path</h2><span>' + grammarProg.completed + " / " + grammarProg.total + " lessons · ★ " + grammarStarStats.balance + "</span></div>" +
+      '<div class="panel" style="margin-bottom:18px"><div class="panel-head"><h2>学习活动</h2><span>过去 13 周 · 两种模式</span></div><div class="heatmap">' + heat + "</div></div>" +
+      '<div class="panel" style="margin-bottom:18px"><div class="panel-head"><h2>语法路径</h2><span>' + grammarProg.completed + " / " + grammarProg.total + " 课 · ★ " + grammarStarStats.balance + "</span></div>" +
       grammarProgressHtml(grammarProg.completed, grammarProg.total, false) +
       '<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:14px">' +
-      (grammarNext ? '<a class="btn btn-soft btn-sm" href="#/grammar/item/' + esc(grammarNext.id) + '">Continue · ' + esc(grammarNext.title) + "</a>" : '<span class="pill mature">All lessons complete</span>') +
-      '<a class="btn btn-ghost btn-sm" href="#/grammar">Grammar index ' + icon("arrow") + '</a><button class="btn btn-soft btn-sm" data-action="atelier">Atelier ' + icon("arrow") + "</button></div></div>" +
-      '<div class="panel" style="margin-bottom:18px"><div class="panel-head"><h2>Reader</h2><span>' + readingProg.read + " / " + readingProg.total + " texts read</span></div>" +
-      '<div class="level-track" role="progressbar" aria-label="Reader progress" aria-valuemin="0" aria-valuemax="' + readingProg.total + '" aria-valuenow="' + readingProg.read + '"><div class="level-fill" style="width:' + (readingProg.total ? Math.round((readingProg.read / readingProg.total) * 100) : 0) + '%"></div></div>' +
-      '<div class="level-meta"><span>Comprehensible input</span><span>' + (readingProg.total ? Math.round((readingProg.read / readingProg.total) * 100) : 0) + '%</span></div>' +
+      (grammarNext ? '<a class="btn btn-soft btn-sm" href="#/grammar/item/' + esc(grammarNext.id) + '">继续 · ' + esc(grammarNext.title) + "</a>" : '<span class="pill mature">全部课程已完成</span>') +
+      '<a class="btn btn-ghost btn-sm" href="#/grammar">语法目录 ' + icon("arrow") + '</a><button class="btn btn-soft btn-sm" data-action="atelier">工坊 ' + icon("arrow") + "</button></div></div>" +
+      '<div class="panel" style="margin-bottom:18px"><div class="panel-head"><h2>阅读</h2><span>已读 ' + readingProg.read + " / " + readingProg.total + " 篇</span></div>" +
+      '<div class="level-track" role="progressbar" aria-label="阅读进度" aria-valuemin="0" aria-valuemax="' + readingProg.total + '" aria-valuenow="' + readingProg.read + '"><div class="level-fill" style="width:' + (readingProg.total ? Math.round((readingProg.read / readingProg.total) * 100) : 0) + '%"></div></div>' +
+      '<div class="level-meta"><span>可理解输入</span><span>' + (readingProg.total ? Math.round((readingProg.read / readingProg.total) * 100) : 0) + '%</span></div>' +
       '<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:14px">' +
-      (readingNext ? '<a class="btn btn-soft btn-sm" href="#/reader/' + esc(readingNext.id) + '">Continue · ' + esc(readingNext.title) + "</a>" : '<span class="pill mature">All texts read</span>') +
-      '<a class="btn btn-ghost btn-sm" href="#/reader">Reader index ' + icon("arrow") + "</a></div></div>" +
+      (readingNext ? '<a class="btn btn-soft btn-sm" href="#/reader/' + esc(readingNext.id) + '">继续 · ' + esc(readingNext.title) + "</a>" : '<span class="pill mature">全部文章已读</span>') +
+      '<a class="btn btn-ghost btn-sm" href="#/reader">阅读目录 ' + icon("arrow") + "</a></div></div>" +
       '<div class="two-col">' +
-      '<div class="panel"><div class="panel-head"><h2>Leeches · ' + (isRev ? "recall" : "recognition") + '</h2><span>most lapses</span></div><div class="hard-list">' +
+      '<div class="panel"><div class="panel-head"><h2>顽固难词 · ' + (isRev ? "回忆" : "认读") + '</h2><span>遗忘次数最多</span></div><div class="hard-list">' +
       (hard.length
-        ? hard.map(function (x) { return '<div class="hard-row"><span class="ko">' + esc(x.c.word) + '</span><span class="meaning">' + esc(x.c.meaning_zh) + '</span><span class="lapses">' + x.s.lapses + " lapses</span></div>"; }).join("")
-        : '<div class="empty">No leeches yet — nice.</div>') +
+        ? hard.map(function (x) { return '<div class="hard-row"><span class="ko">' + esc(x.c.word) + '</span><span class="meaning">' + esc(x.c.meaning_zh) + '</span><span class="lapses">' + x.s.lapses + " 次遗忘</span></div>"; }).join("")
+        : '<div class="empty">暂时没有顽固难词，不错。</div>') +
       "</div></div>" +
-      '<div class="panel"><div class="panel-head"><h2>Recent activity</h2><span>last 7 days</span></div><div class="hard-list">' +
+      '<div class="panel"><div class="panel-head"><h2>最近学习</h2><span>过去 7 天</span></div><div class="hard-list">' +
       Store.activity(app.state, 14)
         .slice(-7)
         .reverse()
         .map(function (a) {
-          return '<div class="hard-row"><span class="ko" style="min-width:82px">' + a.date.slice(5) + '</span><span class="meaning">' + a.reviews + " reviews</span><span class=\"lapses\" style=\"background:var(--teal-soft);color:var(--teal)\">" + Math.round((a.correct / (a.reviews || 1)) * 100) + "%</span></div>";
+          return '<div class="hard-row"><span class="ko" style="min-width:82px">' + a.date.slice(5) + '</span><span class="meaning">' + a.reviews + " 次复习</span><span class=\"lapses\" style=\"background:var(--teal-soft);color:var(--teal)\">" + Math.round((a.correct / (a.reviews || 1)) * 100) + "%</span></div>";
         })
         .join("") +
       "</div></div>" +
@@ -1240,28 +1251,29 @@
       );
     }
     return (
-      '<div class="page-head"><div><p class="eyebrow">Preferences</p><h1>Settings</h1><p>Make the session fit your day and your memory.</p></div></div>' +
+      '<div class="page-head"><div><p class="eyebrow">偏好设置</p><h1>设置</h1><p>让学习节奏适合你的一天和记忆。</p></div></div>' +
       '<div class="settings-grid">' +
-      '<div class="settings-panel"><h2>Daily limits</h2><p>These limits apply separately to recognition and recall.</p>' +
-      '<div class="field"><div><label>New cards per day</label><span class="desc">Per mode. 20 is a good default; lower it if reviews pile up.</span></div><input type="number" min="0" max="100" value="' + Number(s.newPerDay) + '" data-setting="newPerDay" /></div>' +
-      '<div class="field"><div><label>Review limit per day</label><span class="desc">Per mode. Stops the queue from becoming overwhelming.</span></div><input type="number" min="0" max="500" value="' + Number(s.reviewsPerDay) + '" data-setting="reviewsPerDay" /></div>' +
-      '<div class="field"><div><label>Daily goal</label><span class="desc">Total answers across both modes that earns the café bonus.</span></div><input type="number" min="1" max="300" value="' + Number(s.dailyGoal || 20) + '" data-setting="dailyGoal" /></div>' +
+      '<div class="settings-panel"><h2>每日上限</h2><p>这些上限分别适用于认读和回忆。</p>' +
+      '<div class="field"><div><label>每天新词数</label><span class="desc">每个模式分别计算。20 是不错的默认值；复习堆积时可以调低。</span></div><input type="number" min="0" max="100" value="' + Number(s.newPerDay) + '" data-setting="newPerDay" /></div>' +
+      '<div class="field"><div><label>每天复习上限</label><span class="desc">每个模式分别计算，避免复习队列变得过多。</span></div><input type="number" min="0" max="500" value="' + Number(s.reviewsPerDay) + '" data-setting="reviewsPerDay" /></div>' +
+      '<div class="field"><div><label>每日目标</label><span class="desc">两种模式合计的答题数，达成后可获得咖啡馆奖励。</span></div><input type="number" min="1" max="300" value="' + Number(s.dailyGoal || 20) + '" data-setting="dailyGoal" /></div>' +
       "</div>" +
-      '<div class="settings-panel"><h2>Audio</h2><p>The recordings are short and clear. Autoplay is on by default.</p>' +
-      toggle("autoplayWord", "Autoplay the word", "Play the word when each card appears.") +
-      toggle("autoplayExample", "Autoplay the example", "Play the sentence when the answer is revealed.") +
-      '<div class="field"><div><label>Playback speed</label><span class="desc">Slow down if the audio feels fast.</span></div><select data-setting="audioRate"><option value="0.8"' + (Number(s.audioRate) === 0.8 ? " selected" : "") + '>0.8×</option><option value="1"' + (Number(s.audioRate) === 1 ? " selected" : "") + '>1×</option><option value="1.2"' + (Number(s.audioRate) === 1.2 ? " selected" : "") + '>1.2×</option></select></div>' +
+      '<div class="settings-panel"><h2>音频</h2><p>录音简短清晰，默认自动播放。</p>' +
+      toggle("autoplayWord", "自动播放单词", "每张卡片出现时播放单词。") +
+      toggle("autoplayExample", "自动播放例句", "显示答案时播放例句。") +
+      '<div class="field"><div><label>播放速度</label><span class="desc">如果录音太快，可以调慢。</span></div><select data-setting="audioRate"><option value="0.8"' + (Number(s.audioRate) === 0.8 ? " selected" : "") + '>0.8×</option><option value="1"' + (Number(s.audioRate) === 1 ? " selected" : "") + '>1×</option><option value="1.2"' + (Number(s.audioRate) === 1.2 ? " selected" : "") + '>1.2×</option></select></div>' +
       "</div>" +
-      '<div class="settings-panel"><h2>Display</h2><p>Keep the front of the card as minimal as you like.</p>' +
-      toggle("showRomanization", "Show romanization", "Revised Romanization under the Korean word.") +
-      toggle("showHanja", "Show hanja", "Sino-Korean characters on the answer side.") +
-      '<div class="field"><div><label>Theme</label><span class="desc">System follows your Mac/phone setting.</span></div><select data-setting="theme"><option value="system"' + (s.theme === "system" ? " selected" : "") + '>System</option><option value="light"' + (s.theme === "light" ? " selected" : "") + '>Light</option><option value="dark"' + (s.theme === "dark" ? " selected" : "") + '>Dark</option></select></div>' +
+      '<div class="settings-panel"><h2>显示</h2><p>让卡片正面尽量简洁。</p>' +
+      toggle("showRomanization", "显示罗马音", "在韩语单词下方显示国语罗马字。") +
+      toggle("showHanja", "显示汉字", "在答案面显示韩语词的汉字来源。") +
+      '<div class="field"><div><label>汉字字形</label><span class="desc">选择显示简体中文或传统汉字字形。</span></div><select data-setting="hanjaScript"><option value="simplified"' + (s.hanjaScript !== "traditional" ? " selected" : "") + '>简体</option><option value="traditional"' + (s.hanjaScript === "traditional" ? " selected" : "") + '>繁体</option></select></div>' +
+      '<div class="field"><div><label>主题</label><span class="desc">「跟随系统」会使用 Mac/手机的设置。</span></div><select data-setting="theme"><option value="system"' + (s.theme === "system" ? " selected" : "") + '>跟随系统</option><option value="light"' + (s.theme === "light" ? " selected" : "") + '>浅色</option><option value="dark"' + (s.theme === "dark" ? " selected" : "") + '>深色</option></select></div>' +
       "</div>" +
-      '<div class="settings-panel"><h2>Progress data</h2><p>Everything is stored locally in this browser. Export a backup before clearing site data.</p>' +
-      '<div class="settings-actions"><button class="btn btn-soft" data-action="export">Export progress</button><button class="btn btn-ghost" data-action="import">Import</button><button class="btn btn-danger" data-action="reset">Reset all progress</button></div>' +
-      '<p class="about-box" style="margin-top:16px"><strong>' + Deck.count.toLocaleString() + ' cards</strong> · FSRS scheduling · local-first; cloud sync is optional.<br>Keyboard: Space to reveal, 1–4 to answer/rate, A/S for audio, Esc to exit.</p>' +
+      '<div class="settings-panel"><h2>学习进度数据</h2><p>所有进度都保存在此浏览器的本地存储中。清除站点数据前，请先导出备份。</p>' +
+      '<div class="settings-actions"><button class="btn btn-soft" data-action="export">导出进度</button><button class="btn btn-ghost" data-action="import">导入</button><button class="btn btn-danger" data-action="reset">重置所有进度</button></div>' +
+      '<p class="about-box" style="margin-top:16px"><strong>' + Deck.count.toLocaleString() + ' 张卡片</strong> · FSRS 安排 · 本地优先；云端同步可选。<br>键盘：空格 显示，1–4 作答/评分，A/S 播放音频，Esc 退出。</p>' +
       "</div>" +
-      '<div class="settings-panel sync-panel"><h2>Cloud sync</h2>' + (window.CloudSync ? CloudSync.settingsHtml() : '<p class="sync-status error">Cloud sync module not loaded.</p>') + "</div>" +
+      '<div class="settings-panel sync-panel"><h2>云端同步</h2>' + (window.CloudSync ? CloudSync.settingsHtml() : '<p class="sync-status error">云端同步模块未加载。</p>') + "</div>" +
       "</div>"
     );
   }
@@ -1274,23 +1286,23 @@
     document.body.style.overflow = "hidden";
     document.getElementById("modal-root").innerHTML =
       '<div class="modal-backdrop" data-action="close-modal"><div class="modal" role="dialog" aria-modal="true">' +
-      '<div class="modal-head"><div><div class="modal-word">' + esc(c.word) + '</div><div class="modal-rom">' + esc(c.romanization) + "</div></div>" +
-      '<button class="icon-btn" data-action="close-modal" aria-label="Close">' + icon("x") + "</button></div>" +
-      '<div class="modal-meaning">' + esc(c.meaning_zh) + (Deck.hanjaReliable(c) ? ' <span class="hanja-chip" style="margin-left:6px"><b>' + esc(c.hanja) + "</b></span>" : "") + "</div>" +
-      (c.alt_meanings && c.alt_meanings.length ? '<div class="meaning-sub">also: ' + esc(c.alt_meanings.join(" · ")) + "</div>" : "") +
+      '<div class="modal-head"><div><div class="modal-word" lang="ko">' + esc(c.word) + hanjaNext(c) + '</div><div class="modal-rom">' + esc(c.romanization) + "</div></div>" +
+      '<button class="icon-btn" data-action="close-modal" aria-label="关闭">' + icon("x") + "</button></div>" +
+      '<div class="modal-meaning">' + esc(c.meaning_zh) + "</div>" +
+      (c.alt_meanings && c.alt_meanings.length ? '<div class="meaning-sub">也指：' + esc(c.alt_meanings.join(" · ")) + "</div>" : "") +
       '<div class="modal-example"><div class="ko">' + esc(c.example_ko) + "</div>" +
       (app.state.settings.showRomanization ? '<div class="example-rom">' + esc(c.example_romanization) + "</div>" : "") +
       '<div class="zh">' + esc(c.example_zh) + "</div></div>" +
       '<div class="settings-actions" style="margin:0 0 14px">' +
-      '<button class="btn btn-soft btn-sm" data-action="play-card-word" data-id="' + esc(c.id) + '">' + icon("speaker", 15) + ' Word</button>' +
-      '<button class="btn btn-ghost btn-sm" data-action="play-card-example" data-id="' + esc(c.id) + '">' + icon("speaker", 15) + ' Example</button></div>' +
-      '<div class="rating-label" style="text-align:left">Recognition</div>' +
-      '<div class="modal-stats"><div class="modal-stat"><strong>' + Deck.statusLabel(f) + "</strong><span>status</span></div><div class=\"modal-stat\"><strong>" + (f.state === "new" ? "—" : FSRS.dueLabel(f.due)) + "</strong><span>due</span></div><div class=\"modal-stat\"><strong>" + (f.reps || 0) + "</strong><span>reviews</span></div><div class=\"modal-stat\"><strong>" + (f.lapses || 0) + "</strong><span>lapses</span></div></div>" +
-      '<div class="rating-label" style="text-align:left">Recall</div>' +
-      '<div class="modal-stats"><div class="modal-stat"><strong>' + Deck.statusLabel(r) + "</strong><span>status</span></div><div class=\"modal-stat\"><strong>" + (r.state === "new" ? "—" : FSRS.dueLabel(r.due)) + "</strong><span>due</span></div><div class=\"modal-stat\"><strong>" + (r.reps || 0) + "</strong><span>reviews</span></div><div class=\"modal-stat\"><strong>" + (r.lapses || 0) + "</strong><span>lapses</span></div></div>" +
-      '<div class="settings-actions"><button class="btn btn-primary" data-action="practice-card" data-id="' + esc(c.id) + '" data-direction="forward">Practice recognition</button>' +
-      '<button class="btn btn-soft" data-action="practice-card" data-id="' + esc(c.id) + '" data-direction="reverse">Practice recall</button>' +
-      '<button class="btn btn-ghost" data-action="close-modal">Close</button></div>' +
+      '<button class="btn btn-soft btn-sm" data-action="play-card-word" data-id="' + esc(c.id) + '">' + icon("speaker", 15) + ' 单词</button>' +
+      '<button class="btn btn-ghost btn-sm" data-action="play-card-example" data-id="' + esc(c.id) + '">' + icon("speaker", 15) + ' 例句</button></div>' +
+      '<div class="rating-label" style="text-align:left">认读</div>' +
+      '<div class="modal-stats"><div class="modal-stat"><strong>' + Deck.statusLabel(f) + "</strong><span>状态</span></div><div class=\"modal-stat\"><strong>" + (f.state === "new" ? "—" : FSRS.dueLabel(f.due)) + "</strong><span>到期</span></div><div class=\"modal-stat\"><strong>" + (f.reps || 0) + "</strong><span>复习</span></div><div class=\"modal-stat\"><strong>" + (f.lapses || 0) + "</strong><span>遗忘</span></div></div>" +
+      '<div class="rating-label" style="text-align:left">回忆</div>' +
+      '<div class="modal-stats"><div class="modal-stat"><strong>' + Deck.statusLabel(r) + "</strong><span>状态</span></div><div class=\"modal-stat\"><strong>" + (r.state === "new" ? "—" : FSRS.dueLabel(r.due)) + "</strong><span>到期</span></div><div class=\"modal-stat\"><strong>" + (r.reps || 0) + "</strong><span>复习</span></div><div class=\"modal-stat\"><strong>" + (r.lapses || 0) + "</strong><span>遗忘</span></div></div>" +
+      '<div class="settings-actions"><button class="btn btn-primary" data-action="practice-card" data-id="' + esc(c.id) + '" data-direction="forward">练习认读</button>' +
+      '<button class="btn btn-soft" data-action="practice-card" data-id="' + esc(c.id) + '" data-direction="reverse">练习回忆</button>' +
+      '<button class="btn btn-ghost" data-action="close-modal">关闭</button></div>' +
       "</div></div>";
   }
 
@@ -1312,7 +1324,7 @@
     setTimeout(function () {
       URL.revokeObjectURL(url);
     }, 1000);
-    toast("Progress exported.");
+    toast("进度已导出。");
   }
 
   function importProgress() {
@@ -1337,13 +1349,14 @@
           app.grammarSearch = "";
           app.readerLevel = "all";
           app.readerTranslation = false;
+          app.readerLines = {};
           app.readerRate = 0.9;
           readerStop();
           applyTheme();
           render();
-          toast("Progress imported.");
+          toast("进度已导入。");
         } catch (e) {
-          toast(e.message || "Could not import that file.", "error");
+          toast(e.message || "无法导入该文件。", "error");
         }
       };
       reader.readAsText(file);
@@ -1383,7 +1396,7 @@
         word: res.card.word,
         rom: res.card.romanization || "",
         meaning: res.card.meaning_zh || "",
-        hanja: Deck.hanjaReliable(res.card) ? res.card.hanja || "" : "",
+        hanja: hanjaForDisplay(res.card) || "",
       };
     }
     var entry = res.entry || {};
@@ -1410,9 +1423,9 @@
       return filter === "all" || String(text.level) === String(filter);
     });
     var totalWords = READER_TEXTS.reduce(function (n, text) { return n + readerWordCount(text); }, 0);
-    var chips = [["all", "All levels"]]
+    var chips = [["all", "全部等级"]]
       .concat(READER_LEVELS.map(function (level) {
-        return [String(level.id), level.id + " · " + level.name + " · " + level.en];
+        return [String(level.id), level.id + " · " + (level.en || level.name)];
       }))
       .map(function (x) {
         return '<button class="chip ' + (String(filter) === x[0] ? "active" : "") + '" data-action="reader-level" data-level="' + x[0] + '">' + esc(x[1]) + "</button>";
@@ -1425,29 +1438,29 @@
       var read = readerRead(text.id);
       return (
         '<a class="reader-card reader-level-' + esc(String(text.level)) + '" href="#/reader/' + esc(text.id) + '">' +
-        '<div class="reader-card-top"><span class="reader-level-badge reader-level-' + esc(String(text.level)) + '">L' + esc(String(text.level)) + " · " + esc(level.name) + '</span>' + (read ? '<span class="pill mature">read</span>' : "") + "</div>" +
+        '<div class="reader-card-top"><span class="reader-level-badge reader-level-' + esc(String(text.level)) + '">L' + esc(String(text.level)) + " · " + esc(level.en || level.name) + '</span>' + (read ? '<span class="pill mature">已读</span>' : "") + "</div>" +
         '<div class="reader-card-icon" aria-hidden="true">' + esc(text.icon) + "</div>" +
         "<h3>" + esc(text.title) + "</h3>" +
         '<p class="reader-card-sub">' + esc(text.subtitle) + "</p>" +
         "<p>" + esc(text.summary) + "</p>" +
-        '<div class="reader-card-meta"><span>' + words + " words</span><span>~" + minutes + " min</span><span>" + text.grammar.length + " grammar points</span></div>" +
+        '<div class="reader-card-meta"><span>' + words + " 词</span><span>约 " + minutes + " 分钟</span><span>" + text.grammar.length + " 个语法点</span></div>" +
         "</a>"
       );
     }).join("");
     return (
       '<div class="reader-page">' +
-      '<div class="page-head"><div><p class="eyebrow">Comprehensible input</p><h1>Reader</h1><p>Read and listen to Korean from first words to longer stories. Hover any highlighted word for help.</p></div>' +
-      '<div class="bean-pill" style="font-size:13px;padding:9px 13px">' + icon("book") + " " + prog.read + " / " + prog.total + " read</div></div>" +
+      '<div class="page-head"><div><p class="eyebrow">可理解输入</p><h1>阅读</h1><p>从最初的短句到更长的故事，边读边听韩语。把鼠标停在或点按高亮单词即可查看帮助。</p></div>' +
+      '<div class="bean-pill" style="font-size:13px;padding:9px 13px">' + icon("book") + " " + prog.read + " / " + prog.total + " 已读</div></div>" +
       '<div class="reader-intro">' +
-      '<div><p class="eyebrow">The natural way</p><h2>Read first. Translate later.</h2><p>Start with a short text and read it once without translating. Let the situation and repeated words carry you. Hover underlined words, listen line by line, and only open the Chinese translation when you need a check.</p></div>' +
-      '<div class="reader-steps"><div><strong>1</strong><span>Read</span></div><div><strong>2</strong><span>Listen</span></div><div><strong>3</strong><span>Re-read</span></div></div>' +
+      '<div><p class="eyebrow">自然习得</p><h2>先读，后翻译。</h2><p>从一篇短文开始，先不翻译读一遍。让情境和重复出现的词带你理解。需要时再把鼠标停在画线的词上、逐行听音频，最后才打开中文翻译检查。</p></div>' +
+      '<div class="reader-steps"><div><strong>1</strong><span>读</span></div><div><strong>2</strong><span>听</span></div><div><strong>3</strong><span>再读</span></div></div>' +
       "</div>" +
-      '<div class="reader-progress-panel"><div class="level-track" role="progressbar" aria-label="Reader progress" aria-valuemin="0" aria-valuemax="' + prog.total + '" aria-valuenow="' + prog.read + '"><div class="level-fill" style="width:' + pct + '%"></div></div><div class="level-meta"><span>' + prog.read + " / " + prog.total + " texts read · " + totalWords + " words in the reader</span><span>" + pct + "%</span></div></div>" +
+      '<div class="reader-progress-panel"><div class="level-track" role="progressbar" aria-label="阅读进度" aria-valuemin="0" aria-valuemax="' + prog.total + '" aria-valuenow="' + prog.read + '"><div class="level-fill" style="width:' + pct + '%"></div></div><div class="level-meta"><span>已读 ' + prog.read + " / " + prog.total + " 篇 · 阅读库共 " + totalWords + " 词</span><span>" + pct + "%</span></div></div>" +
       (next
-        ? '<a class="grammar-continue reader-continue" href="#/reader/' + esc(next.id) + '"><div class="cafe-mini-art">' + esc(next.icon) + '</div><div><h2>Continue · ' + esc(next.title) + '</h2><p>Level ' + esc(String(next.level)) + " · " + esc(next.subtitle) + " · " + readerWordCount(next) + " words</p></div><span class=\"btn btn-primary\">Open text " + icon("arrow") + "</span></a>"
-        : '<div class="grammar-continue done"><div class="cafe-mini-art">✓</div><div><h2>Every text read</h2><p>Revisit any level whenever you want.</p></div></div>') +
+        ? '<a class="grammar-continue reader-continue" href="#/reader/' + esc(next.id) + '"><div class="cafe-mini-art">' + esc(next.icon) + '</div><div><h2>继续 · ' + esc(next.title) + '</h2><p>等级 ' + esc(String(next.level)) + " · " + esc(next.subtitle) + " · " + readerWordCount(next) + " 词</p></div><span class=\"btn btn-primary\">打开文章 " + icon("arrow") + "</span></a>"
+        : '<div class="grammar-continue done"><div class="cafe-mini-art">✓</div><div><h2>全部文章已读</h2><p>随时可以重读任意等级的文章。</p></div></div>') +
       '<div class="chips reader-level-chips">' + chips + "</div>" +
-      '<div class="reader-grid">' + (cards || '<div class="empty">No texts in this level yet.</div>') + "</div>" +
+      '<div class="reader-grid">' + (cards || '<div class="empty">这个等级还没有文章。</div>') + "</div>" +
       "</div>"
     );
   }
@@ -1463,12 +1476,14 @@
     var prev = index > 0 ? READER_TEXTS[index - 1] : null;
     var next = index >= 0 && index < READER_TEXTS.length - 1 ? READER_TEXTS[index + 1] : null;
     var transOn = !!app.readerTranslation;
+    var lineState = app.readerLines[textId] || {};
     var wordList = text.vocab.map(function (word) {
       var info = readerWordInfo(word);
       return (
         '<button class="reader-word" data-action="reader-word" data-text="' + esc(word) + '">' +
         "<strong>" + esc(info.word) + "</strong>" +
         "<span>" + esc(info.meaning) + "</span>" +
+        (info.hanja && info.hanja !== info.meaning ? '<em class="reader-word-hanja">' + esc(info.hanja) + "</em>" : "") +
         (info.rom ? '<small>' + esc(info.rom) + "</small>" : "") +
         "</button>"
       );
@@ -1479,9 +1494,10 @@
       return '<a class="reader-grammar-tag" href="#/grammar/item/' + esc(g.id) + '"><strong>' + esc(g.title) + '</strong><span>' + esc(g.pattern) + "</span></a>";
     }).join("");
     var lines = text.lines.map(function (line, i) {
+      var shown = !!lineState[i];
       return (
-        '<div class="reader-line" data-reader-line="' + i + '">' +
-        '<button class="reader-line-audio" data-action="reader-line" data-index="' + i + '" aria-label="Listen to line ' + (i + 1) + '">' + icon("speaker", 15) + "</button>" +
+        '<div class="reader-line' + (shown ? " show-zh" : "") + '" data-reader-line="' + i + '" title="点击显示或隐藏中文">' +
+        '<button class="reader-line-audio" data-action="reader-line" data-index="' + i + '" aria-label="播放第 ' + (i + 1) + ' 行">' + icon("speaker", 15) + "</button>" +
         '<div><p class="reader-ko" lang="ko">' + glossMarkup(line.ko, [], null) + '</p><p class="reader-zh" lang="zh-CN">' + esc(line.zh) + "</p></div>" +
         "</div>"
       );
@@ -1491,25 +1507,25 @@
     }).join("");
     return (
       '<div class="reader-page">' +
-      '<div class="grammar-breadcrumb"><a href="#/reader">Reader</a><span>/</span><span>Level ' + esc(String(text.level)) + " · " + esc(level.name) + "</span><span>/</span><span>" + esc(text.title) + "</span></div>" +
-      '<div class="grammar-hero reader-hero"><div class="reader-hero-cover" aria-hidden="true">' + esc(text.icon) + '</div><div><p class="eyebrow">Level ' + esc(String(text.level)) + " · " + esc(level.name) + " · " + esc(level.en) + "</p><h1>" + esc(text.title) + '</h1><p class="reader-hero-sub">' + esc(text.subtitle) + "</p><p>" + esc(text.summary) + '</p><div class="reader-hero-meta"><span>' + words + ' words</span><span>~' + minutes + ' min</span><span>' + text.grammar.length + ' grammar points</span>' + (read ? '<span class="pill mature">read</span>' : "") + "</div></div></div>" +
+      '<div class="grammar-breadcrumb"><a href="#/reader">阅读</a><span>/</span><span>等级 ' + esc(String(text.level)) + " · " + esc(level.en || level.name) + "</span><span>/</span><span>" + esc(text.title) + "</span></div>" +
+      '<div class="grammar-hero reader-hero"><div class="reader-hero-cover" aria-hidden="true">' + esc(text.icon) + '</div><div><p class="eyebrow">等级 ' + esc(String(text.level)) + " · " + esc(level.en || level.name) + " · " + esc(level.name) + "</p><h1>" + esc(text.title) + '</h1><p class="reader-hero-sub">' + esc(text.subtitle) + "</p><p>" + esc(text.summary) + '</p><div class="reader-hero-meta"><span>' + words + ' 词</span><span>约 ' + minutes + ' 分钟</span><span>' + text.grammar.length + ' 个语法点</span>' + (read ? '<span class="pill mature">已读</span>' : "") + "</div></div></div>" +
       '<div class="reader-layout"><div class="reader-main">' +
       '<div class="reader-toolbar">' +
-      '<button class="btn btn-primary" data-action="reader-play">' + icon("speaker", 16) + " Play all</button>" +
-      '<button class="btn btn-ghost" data-action="reader-stop">Stop</button>' +
-      '<button class="btn ' + (transOn ? "btn-soft" : "btn-ghost") + '" data-action="reader-translation" aria-pressed="' + (transOn ? "true" : "false") + '">' + (transOn ? "Hide translation" : "Show translation") + "</button>" +
-      '<div class="reader-rate"><span>Speed</span>' + rates + "</div>" +
+      '<button class="btn btn-primary" data-action="reader-play">' + icon("speaker", 16) + " 播放全部</button>" +
+      '<button class="btn btn-ghost" data-action="reader-stop">停止</button>' +
+      '<button class="btn ' + (transOn ? "btn-soft" : "btn-ghost") + '" data-action="reader-translation" aria-pressed="' + (transOn ? "true" : "false") + '">' + (transOn ? "隐藏全部中文" : "显示全部中文") + "</button>" +
+      '<div class="reader-rate"><span>速度</span>' + rates + "</div>" +
       "</div>" +
-      '<div class="panel reader-text-panel ' + (transOn ? "translation-on" : "") + '"><div class="panel-head"><h2>Read &amp; listen</h2><span>hover words · tap the speaker for one line</span></div><div class="reader-lines">' + lines + "</div></div>" +
-      '<div class="reader-prevnext">' + (prev ? '<a class="btn btn-ghost" href="#/reader/' + esc(prev.id) + '">' + icon("back") + " Previous</a>" : "<span></span>") + (next ? '<a class="btn btn-soft" href="#/reader/' + esc(next.id) + '">Next text ' + icon("arrow") + "</a>" : '<a class="btn btn-soft" href="#/reader">Reader index ' + icon("arrow") + "</a>") + "</div>" +
+      '<div class="panel reader-text-panel ' + (transOn ? "translation-on" : "") + '"><div class="panel-head"><h2>阅读与听力</h2><span>点击句子显示/隐藏中文 · 点击喇叭播放一行</span></div><div class="reader-lines">' + lines + "</div></div>" +
+      '<div class="reader-prevnext">' + (prev ? '<a class="btn btn-ghost" href="#/reader/' + esc(prev.id) + '">' + icon("back") + " 上一篇</a>" : "<span></span>") + (next ? '<a class="btn btn-soft" href="#/reader/' + esc(next.id) + '">下一篇 ' + icon("arrow") + "</a>" : '<a class="btn btn-soft" href="#/reader">阅读目录 ' + icon("arrow") + "</a>") + "</div>" +
       "</div><aside class=\"reader-side\">" +
-      '<div class="panel"><div class="panel-head"><h2>New words</h2><span>tap to hear</span></div><div class="reader-word-list">' + (wordList || '<p class="muted">No word list for this text.</p>') + "</div></div>" +
-      '<div class="panel"><div class="panel-head"><h2>Grammar in this text</h2><span>' + text.grammar.length + " points</span></div><div class=\"reader-grammar-list\">" + (grammarTags || '<p class="muted">No grammar tags.</p>') + "</div></div>" +
-      '<div class="panel"><div class="panel-head"><h2>Your reading</h2><span>' + (read ? "finished" : "in progress") + "</span></div>" +
-      '<p class="about-box">' + (read ? "You have finished this text. Read it again anytime; the audio and glosses stay available." : "Mark this text as read after you finish. First read earns +5 beans.") + "</p>" +
-      (read ? '<span class="pill mature">Read</span>' : '<button class="btn btn-primary btn-sm" data-action="reader-read">Mark as read · +5 beans</button>') +
+      '<div class="panel"><div class="panel-head"><h2>生词</h2><span>点按听发音</span></div><div class="reader-word-list">' + (wordList || '<p class="muted">这篇文章没有生词表。</p>') + "</div></div>" +
+      '<div class="panel"><div class="panel-head"><h2>本文语法</h2><span>' + text.grammar.length + " 个语法点</span></div><div class=\"reader-grammar-list\">" + (grammarTags || '<p class="muted">没有语法标签。</p>') + "</div></div>" +
+      '<div class="panel"><div class="panel-head"><h2>你的阅读</h2><span>' + (read ? "已读完" : "进行中") + "</span></div>" +
+      '<p class="about-box">' + (read ? "你已经读完这篇文章。随时可以重读；音频和注释仍然可用。" : "读完后把文章标记为已读。首次读完可获得 +5 咖啡豆。") + "</p>" +
+      (read ? '<span class="pill mature">已读</span>' : '<button class="btn btn-primary btn-sm" data-action="reader-read">标记为已读 · +5 咖啡豆</button>') +
       "</div>" +
-      '<div class="panel"><div class="panel-head"><h2>How to read</h2><span>natural method</span></div><p class="reader-howto">Read the Korean first without translation. Use the situation and repeated words to guess. Hover underlined words only when needed. Listen to a line, then read it aloud. Show Chinese at the end as a check, not as the first step.</p></div>' +
+      '<div class="panel"><div class="panel-head"><h2>阅读方法</h2><span>自然法</span></div><p class="reader-howto">先不翻译，直接读韩语。用情境和重复出现的词去猜意思。只在需要时查看画线单词的注释，逐行听音频并大声跟读。最后再看中文作为检查，而不是第一步。</p></div>' +
       "</aside></div></div>"
     );
   }
@@ -1543,7 +1559,7 @@
     var text = RI[(app.readerRoute || [])[0]];
     if (!text || !text.lines[index]) return;
     if (!window.speechSynthesis || !window.SpeechSynthesisUtterance) {
-      toast("Speech audio is not available in this browser.");
+      toast("此浏览器不支持语音播放。");
       return;
     }
     readerStop();
@@ -1572,7 +1588,7 @@
     var text = RI[(app.readerRoute || [])[0]];
     if (!text) return;
     if (!window.speechSynthesis || !window.SpeechSynthesisUtterance) {
-      toast("Speech audio is not available in this browser.");
+      toast("此浏览器不支持语音播放。");
       return;
     }
     readerStop();
@@ -1767,18 +1783,18 @@
     ex.completed = true;
     var res = Store.completeGrammar(app.state, item.id, grammarScore(ex));
     var unit = res.unitId ? GU[res.unitId] : null;
-    var unitLabel = unit ? "Unit " + unit.num : "Unit";
-    if (res.starEarned && res.newlyCompleted) toast(unitLabel + " complete · +1 star ★ · +10 beans ☕");
-    else if (res.starEarned) toast(unitLabel + " complete · +1 star ★");
-    else if (res.newlyCompleted) toast("Lesson complete · +10 beans ☕");
+    var unitLabel = unit ? "第 " + unit.num + " 单元" : "本单元";
+    if (res.starEarned && res.newlyCompleted) toast(unitLabel + " 完成 · +1 颗星星 ★ · +10 咖啡豆 ☕");
+    else if (res.starEarned) toast(unitLabel + " 完成 · +1 颗星星 ★");
+    else if (res.newlyCompleted) toast("本课完成 · +10 咖啡豆 ☕");
   }
 
   function grammarProgressHtml(done, total, compact) {
     var p = total ? Math.round((done / total) * 100) : 0;
     return (
       '<div class="grammar-progress ' + (compact ? "compact" : "") + '">' +
-      '<div class="level-track" role="progressbar" aria-label="Grammar progress" aria-valuemin="0" aria-valuemax="' + total + '" aria-valuenow="' + done + '"><div class="level-fill" style="width:' + p + '%"></div></div>' +
-      '<div class="level-meta"><span>' + done + " / " + total + " lessons</span><span>" + p + "%</span></div></div>"
+      '<div class="level-track" role="progressbar" aria-label="语法进度" aria-valuemin="0" aria-valuemax="' + total + '" aria-valuenow="' + done + '"><div class="level-fill" style="width:' + p + '%"></div></div>' +
+      '<div class="level-meta"><span>' + done + " / " + total + " 课</span><span>" + p + "%</span></div></div>"
     );
   }
 
@@ -1809,19 +1825,19 @@
         );
       });
       body =
-        '<div class="grammar-search-count">' + found.length + " matching lessons</div>" +
+        '<div class="grammar-search-count">找到 ' + found.length + " 课</div>" +
         '<div class="grammar-result-list">' +
         (found
           .map(function (i) {
             var u = GU[i.unit] || {};
             return (
               '<a class="grammar-result-row" href="#/grammar/item/' + esc(i.id) + '">' +
-              '<div><span class="grammar-unit-label">Unit ' + esc(String(u.num || "")) + " · " + esc(u.title || "") + "</span>" +
+              '<div><span class="grammar-unit-label">第 ' + esc(String(u.num || "")) + " 单元 · " + esc(u.title || "") + "</span>" +
               "<strong>" + esc(i.title) + "</strong><span class=\"pattern-text\">" + esc(i.pattern) + "</span></div>" +
-              '<span class="pill ' + (grammarCompleted(i.id) ? "mature" : "") + '">' + (grammarCompleted(i.id) ? "done" : "lesson") + "</span></a>"
+              '<span class="pill ' + (grammarCompleted(i.id) ? "mature" : "") + '">' + (grammarCompleted(i.id) ? "已完成" : "课程") + "</span></a>"
             );
           })
-          .join("") || '<div class="empty">No grammar lessons match that search.</div>') +
+          .join("") || '<div class="empty">没有匹配的语法课程。</div>') +
         "</div>";
     } else {
       body =
@@ -1831,7 +1847,7 @@
           var done = items.filter(function (i) { return grammarCompleted(i.id); }).length;
           return (
             '<a class="grammar-unit-card" href="#/grammar/unit/' + esc(u.id) + '">' +
-            '<div class="grammar-unit-top"><span>Unit ' + esc(String(u.num)) + '</span><span class="grammar-unit-top-right"><span class="unit-star ' + (starUnits[u.id] ? "earned" : "") + '" aria-hidden="true" title="' + (starUnits[u.id] ? "Unit star earned" : "Complete this unit to earn a star") + '">★</span>' + done + " / " + items.length + "</span></div>" +
+            '<div class="grammar-unit-top"><span>第 ' + esc(String(u.num)) + ' 单元</span><span class="grammar-unit-top-right"><span class="unit-star ' + (starUnits[u.id] ? "earned" : "") + '" aria-hidden="true" title="' + (starUnits[u.id] ? "已获得单元星星" : "完成本单元可获得一颗星星") + '">★</span>' + done + " / " + items.length + "</span></div>" +
             "<h3>" + esc(u.title) + "</h3><p>" + esc(u.subtitle || "") + "</p>" +
             '<div class="grammar-unit-bar"><div style="width:' + (items.length ? (done / items.length) * 100 : 0) + '%"></div></div>' +
             '<div class="grammar-unit-items">' +
@@ -1844,17 +1860,17 @@
     }
     return (
       '<div class="grammar-page">' +
-      '<div class="page-head"><div><p class="eyebrow">The grammar path</p><h1>Grammar</h1><p>112 lessons from Korean Grammar in Use: Beginner, with examples, context and practice.</p></div>' +
-      '<div class="grammar-head-meta"><div class="bean-pill" style="font-size:13px;padding:9px 13px">' + icon("book") + " " + prog.completed + " / " + prog.total + '</div><button class="bean-pill star-pill" style="font-size:13px;padding:9px 13px" data-action="atelier">' + icon("star") + " " + starStats.balance + " stars</button></div></div>" +
+      '<div class="page-head"><div><p class="eyebrow">语法路径</p><h1>语法</h1><p>112 节课程，覆盖《Korean Grammar in Use：初级》的语法点，附例句、语境和练习。</p></div>' +
+      '<div class="grammar-head-meta"><div class="bean-pill" style="font-size:13px;padding:9px 13px">' + icon("book") + " " + prog.completed + " / " + prog.total + '</div><button class="bean-pill star-pill" style="font-size:13px;padding:9px 13px" data-action="atelier">' + icon("star") + " " + starStats.balance + " 颗星星</button></div></div>" +
       grammarProgressHtml(prog.completed, prog.total, false) +
       '<div class="grammar-star-panel">' +
-      '<div class="grammar-star-head"><div class="grammar-star-emblem" aria-hidden="true">★</div><div><h2>Grammar stars</h2><p>Complete a whole unit to earn one star. Spend stars in the café atelier on permanent study charms.</p></div><div class="grammar-star-total"><strong>' + starStats.balance + '</strong><span>' + starWord(starStats.balance) + " · " + starStats.units + " / " + starStats.total + " units</span></div></div>" +
-      '<div class="grammar-star-pips">' + GRAMMAR_UNITS.map(function (u) { return '<span class="grammar-star-pip ' + (starUnits[u.id] ? "earned" : "") + '" aria-hidden="true" title="Unit ' + esc(String(u.num)) + " · " + esc(u.title) + (starUnits[u.id] ? " — star earned" : " — not yet earned") + '">★</span>'; }).join("") + '</div>' +
-      '<div class="grammar-star-actions"><button class="btn btn-soft btn-sm" data-action="atelier">Open synthesis atelier ' + icon("arrow") + '</button><span class="muted">' + starStats.earned + " " + starWord(starStats.earned) + " earned in total</span></div></div>" +
+      '<div class="grammar-star-head"><div class="grammar-star-emblem" aria-hidden="true">★</div><div><h2>语法星星</h2><p>完成整个单元可获得一颗星星。在咖啡馆的语法工坊里用星星合成永久的学习护符。</p></div><div class="grammar-star-total"><strong>' + starStats.balance + '</strong><span>' + starWord(starStats.balance) + " · " + starStats.units + " / " + starStats.total + " 个单元</span></div></div>" +
+      '<div class="grammar-star-pips">' + GRAMMAR_UNITS.map(function (u) { return '<span class="grammar-star-pip ' + (starUnits[u.id] ? "earned" : "") + '" aria-hidden="true" title="第 ' + esc(String(u.num)) + " 单元 · " + esc(u.title) + (starUnits[u.id] ? " — 已获得星星" : " — 尚未获得") + '">★</span>'; }).join("") + '</div>' +
+      '<div class="grammar-star-actions"><button class="btn btn-soft btn-sm" data-action="atelier">打开合成工坊 ' + icon("arrow") + '</button><span class="muted">累计获得 ' + starStats.earned + " 颗星星</span></div></div>" +
       (next
-        ? '<a class="grammar-continue" href="#/grammar/item/' + esc(next.id) + '"><div class="cafe-mini-art">문</div><div><h2>Continue · ' + esc(next.title) + '</h2><p>' + esc(next.pattern) + " · " + esc(next.summary) + '</p></div><span class="btn btn-primary">Open lesson ' + icon("arrow") + "</span></a>"
-        : '<div class="grammar-continue done"><div class="cafe-mini-art">✓</div><div><h2>All 112 lessons complete</h2><p>Revisit any unit whenever you want.</p></div></div>') +
-      '<div class="search-wrap" style="margin-top:20px">' + icon("search") + '<input class="search" type="search" placeholder="Search grammar, pattern or unit…" value="' + esc(app.grammarSearch) + '" data-role="grammar-search" /></div>' +
+        ? '<a class="grammar-continue" href="#/grammar/item/' + esc(next.id) + '"><div class="cafe-mini-art">문</div><div><h2>继续 · ' + esc(next.title) + '</h2><p>' + esc(next.pattern) + " · " + esc(next.summary) + '</p></div><span class="btn btn-primary">打开课程 ' + icon("arrow") + "</span></a>"
+        : '<div class="grammar-continue done"><div class="cafe-mini-art">✓</div><div><h2>全部 112 课已完成</h2><p>随时可以回到任意单元复习。</p></div></div>') +
+      '<div class="search-wrap" style="margin-top:20px">' + icon("search") + '<input class="search" type="search" placeholder="搜索语法、句型或单元…" value="' + esc(app.grammarSearch) + '" data-role="grammar-search" /></div>' +
       body +
       "</div>"
     );
@@ -1867,25 +1883,25 @@
     var starEarned = !!(app.state.cafe && app.state.cafe.starUnits && app.state.cafe.starUnits[unitId]);
     return (
       '<div class="grammar-page">' +
-      '<div class="grammar-breadcrumb"><a href="#/grammar">Grammar</a><span>/</span><span>Unit ' + esc(String(unit.num)) + "</span></div>" +
-      '<div class="grammar-hero"><div><p class="eyebrow">Unit ' + esc(String(unit.num)) + "</p><h1>" + esc(unit.title) + "</h1><p>" + esc(unit.subtitle || "") + "</p></div>" +
-      '<div class="grammar-hero-progress"><strong>' + done + "</strong><span>/ " + items.length + ' complete</span><div class="unit-hero-star ' + (starEarned ? "earned" : "") + '" aria-hidden="true" title="' + (starEarned ? "Unit star earned" : "Complete this unit to earn a grammar star") + '">★</div></div></div>' +
+      '<div class="grammar-breadcrumb"><a href="#/grammar">语法</a><span>/</span><span>第 ' + esc(String(unit.num)) + " 单元</span></div>" +
+      '<div class="grammar-hero"><div><p class="eyebrow">第 ' + esc(String(unit.num)) + " 单元</p><h1>" + esc(unit.title) + "</h1><p>" + esc(unit.subtitle || "") + "</p></div>" +
+      '<div class="grammar-hero-progress"><strong>' + done + "</strong><span>/ " + items.length + ' 已完成</span><div class="unit-hero-star ' + (starEarned ? "earned" : "") + '" aria-hidden="true" title="' + (starEarned ? "已获得单元星星" : "完成本单元可获得一颗语法星星") + '">★</div></div></div>' +
       '<div class="grammar-layout"><div class="grammar-main">' +
-      '<section class="panel"><div class="panel-head"><h2>In context</h2><span>hover or tap highlighted words and patterns</span></div><div class="dialogue">' +
+      '<section class="panel"><div class="panel-head"><h2>语境</h2><span>把鼠标停在或点按高亮的单词和句型</span></div><div class="dialogue">' +
       (unit.context || []).map(function (line) {
         return '<div class="dialogue-line"><span class="speaker-tag">' + esc(line.speaker) + '</span><div><div class="grammar-ko" lang="ko">' + glossMarkup(line.text, [], null) + '</div><div class="grammar-zh" lang="zh-CN">' + esc(line.zh) + "</div></div></div>";
       }).join("") +
       "</div></section>" +
-      '<section class="panel"><div class="panel-head"><h2>Lessons in this unit</h2><span>' + done + " / " + items.length + "</span></div><div class=\"unit-item-list\">" +
+      '<section class="panel"><div class="panel-head"><h2>本单元课程</h2><span>' + done + " / " + items.length + "</span></div><div class=\"unit-item-list\">" +
       items.map(function (i) {
-        return '<a class="unit-item-row" href="#/grammar/item/' + esc(i.id) + '"><div><span class="grammar-unit-label">' + esc(String(i.num).padStart(2, "0")) + "</span><strong>" + esc(i.title) + '</strong><span class="pattern-text">' + esc(i.pattern) + "</span></div>" + (grammarCompleted(i.id) ? '<span class="pill mature">done</span>' : '<span class="pill">open</span>') + "</a>";
+        return '<a class="unit-item-row" href="#/grammar/item/' + esc(i.id) + '"><div><span class="grammar-unit-label">' + esc(String(i.num).padStart(2, "0")) + "</span><strong>" + esc(i.title) + '</strong><span class="pattern-text">' + esc(i.pattern) + "</span></div>" + (grammarCompleted(i.id) ? '<span class="pill mature">已完成</span>' : '<span class="pill">开始学习</span>') + "</a>";
       }).join("") +
       "</div></section>" +
       "</div><aside class=\"grammar-side\">" +
-      '<div class="panel"><div class="panel-head"><h2>Unit progress</h2><span>112 lessons total</span></div>' + grammarProgressHtml(done, items.length, false) +
-      '<div class="grammar-unit-reward ' + (starEarned ? "earned" : "") + '"><span class="grammar-unit-reward-star" aria-hidden="true">★</span><div><strong>Unit reward</strong><p>' + (starEarned ? "Earned. Spend it in the café atelier." : "Complete all " + items.length + " lessons to earn 1 grammar star.") + '</p></div></div>' +
-      '<p class="about-box" style="margin-top:14px">Open a lesson to read the explanation, hover the examples, then complete the three practice exercises.</p></div>' +
-      '<div class="panel"><div class="panel-head"><h2>All units</h2><span><a class="link" href="#/grammar">View index</a></span></div><div class="unit-mini-list">' +
+      '<div class="panel"><div class="panel-head"><h2>单元进度</h2><span>共 112 课</span></div>' + grammarProgressHtml(done, items.length, false) +
+      '<div class="grammar-unit-reward ' + (starEarned ? "earned" : "") + '"><span class="grammar-unit-reward-star" aria-hidden="true">★</span><div><strong>单元奖励</strong><p>' + (starEarned ? "已获得，可在咖啡馆的语法工坊中使用。" : "完成本单元全部 " + items.length + " 课，获得 1 颗语法星星。") + '</p></div></div>' +
+      '<p class="about-box" style="margin-top:14px">打开一课阅读讲解，把鼠标停在例句上查看提示，然后完成三道练习。</p></div>' +
+      '<div class="panel"><div class="panel-head"><h2>全部单元</h2><span><a class="link" href="#/grammar">查看目录</a></span></div><div class="unit-mini-list">' +
       GRAMMAR_UNITS.map(function (u) { return '<a href="#/grammar/unit/' + esc(u.id) + '" class="' + (u.id === unitId ? "active" : "") + '">' + esc(String(u.num)) + ". " + esc(u.title) + "</a>"; }).join("") +
       "</div></div></aside></div></div>"
     );
@@ -1906,35 +1922,35 @@
     var started = !!(g.attempts || g.seen || ex.choice.checked || ex.fill.checked || ex.order.checked);
     return (
       '<div class="grammar-page">' +
-      '<div class="grammar-breadcrumb"><a href="#/grammar">Grammar</a><span>/</span><a href="#/grammar/unit/' + esc(item.unit) + '">Unit ' + esc(String(unit.num)) + "</a><span>/</span><span>" + esc(item.title) + "</span></div>" +
-      '<div class="grammar-hero"><div><p class="eyebrow">Unit ' + esc(String(unit.num)) + " · Lesson " + esc(String(item.num)) + "</p><h1>" + esc(item.title) + '</h1><div class="pattern-chip">' + esc(item.pattern) + "</div><p>" + esc(item.summary) + "</p></div>" +
-      '<div class="grammar-hero-progress"><strong>' + (g.bestScore || 0) + "</strong><span>/ 3 best score</span><div style=\"margin-top:6px\">" + (grammarCompleted(item.id) ? '<span class="pill mature">completed</span>' : (started ? '<span class="pill">in progress</span>' : '<span class="pill">not started</span>')) + "</div></div></div>" +
+      '<div class="grammar-breadcrumb"><a href="#/grammar">语法</a><span>/</span><a href="#/grammar/unit/' + esc(item.unit) + '">第 ' + esc(String(unit.num)) + " 单元</a><span>/</span><span>" + esc(item.title) + "</span></div>" +
+      '<div class="grammar-hero"><div><p class="eyebrow">第 ' + esc(String(unit.num)) + " 单元 · 第 " + esc(String(item.num)) + " 课</p><h1>" + esc(item.title) + '</h1><div class="pattern-chip">' + esc(item.pattern) + "</div><p>" + esc(item.summary) + "</p></div>" +
+      '<div class="grammar-hero-progress"><strong>' + (g.bestScore || 0) + "</strong><span>/ 3 最佳成绩</span><div style=\"margin-top:6px\">" + (grammarCompleted(item.id) ? '<span class="pill mature">已完成</span>' : (started ? '<span class="pill">进行中</span>' : '<span class="pill">未开始</span>')) + "</div></div></div>" +
       '<div class="grammar-layout"><div class="grammar-main">' +
-      '<section class="panel"><div class="panel-head"><h2>How it works</h2><span>' + esc(item.pattern) + '</span></div><p class="grammar-explanation">' + esc(item.summary) + "</p>" +
+      '<section class="panel"><div class="panel-head"><h2>用法</h2><span>' + esc(item.pattern) + '</span></div><p class="grammar-explanation">' + esc(item.summary) + "</p>" +
       '<div class="formation-list">' + (item.formation || []).map(function (f) { return "<div>" + esc(f) + "</div>"; }).join("") + "</div>" +
-      (item.tip ? '<div class="grammar-tip"><strong>Tip</strong> ' + esc(item.tip) + "</div>" : "") +
+      (item.tip ? '<div class="grammar-tip"><strong>提示</strong> ' + esc(item.tip) + "</div>" : "") +
       "</section>" +
-      '<section class="panel"><div class="panel-head"><h2>Examples</h2><span>hover the highlighted parts</span></div><div class="grammar-examples">' +
+      '<section class="panel"><div class="panel-head"><h2>例句</h2><span>把鼠标停在或点按高亮部分</span></div><div class="grammar-examples">' +
       item.examples.map(function (e) {
-        return '<div class="grammar-example"><button class="speaker small soft" data-action="speak" data-text="' + esc(e[0]) + '" aria-label="Listen">' + icon("speaker", 16) + '</button><div><div class="grammar-ko" lang="ko">' + glossText(e[0], item.forms, item.id) + '</div><div class="grammar-zh" lang="zh-CN">' + esc(e[1]) + "</div></div></div>";
+        return '<div class="grammar-example"><button class="speaker small soft" data-action="speak" data-text="' + esc(e[0]) + '" aria-label="播放">' + icon("speaker", 16) + '</button><div><div class="grammar-ko" lang="ko">' + glossText(e[0], item.forms, item.id) + '</div><div class="grammar-zh" lang="zh-CN">' + esc(e[1]) + "</div></div></div>";
       }).join("") +
       "</div></section>" +
-      '<section class="panel"><div class="panel-head"><h2>In context · Unit ' + esc(String(unit.num)) + '</h2><span>your target is highlighted</span></div><div class="dialogue">' +
+      '<section class="panel"><div class="panel-head"><h2>语境 · 第 ' + esc(String(unit.num)) + ' 单元</h2><span>本课目标已高亮</span></div><div class="dialogue">' +
       (unit.context || []).map(function (line) {
         return '<div class="dialogue-line"><span class="speaker-tag">' + esc(line.speaker) + '</span><div><div class="grammar-ko" lang="ko">' + glossMarkup(line.text, [], item.id) + '</div><div class="grammar-zh" lang="zh-CN">' + esc(line.zh) + "</div></div></div>";
       }).join("") +
       "</div></section>" +
-      '<section class="panel grammar-practice"><div class="panel-head"><h2>Practice</h2><span>3 exercises · +1 bean for each first correct answer</span></div>' +
+      '<section class="panel grammar-practice"><div class="panel-head"><h2>练习</h2><span>3 道练习 · 每题首次答对 +1 咖啡豆</span></div>' +
       renderGrammarExercises(item, ex, score) +
       "</section>" +
       "</div><aside class=\"grammar-side\">" +
-      '<div class="panel"><div class="panel-head"><h2>Your progress</h2><span>' + (g.attempts || 0) + " attempts</span></div>" +
-      '<div class="grammar-progress"><div class="level-track"><div class="level-fill" style="width:' + (score / 3) * 100 + '%"></div></div><div class="level-meta"><span>This attempt</span><span>' + score + " / 3</span></div></div>" +
-      '<p class="about-box" style="margin-top:14px">' + (grammarCompleted(item.id) ? "Completed. Revisit anytime; your best score is " + (g.bestScore || 0) + " / 3." : "Complete at least 2 of 3 exercises to finish the lesson.") + "</p></div>" +
-      '<div class="panel"><div class="panel-head"><h2>In this unit</h2><span><a class="link" href="#/grammar/unit/' + esc(item.unit) + '">Unit ' + esc(String(unit.num)) + "</a></span></div><div class=\"unit-mini-list\">" +
+      '<div class="panel"><div class="panel-head"><h2>你的进度</h2><span>已尝试 ' + (g.attempts || 0) + " 次</span></div>" +
+      '<div class="grammar-progress"><div class="level-track"><div class="level-fill" style="width:' + (score / 3) * 100 + '%"></div></div><div class="level-meta"><span>本次作答</span><span>' + score + " / 3</span></div></div>" +
+      '<p class="about-box" style="margin-top:14px">' + (grammarCompleted(item.id) ? "已完成。随时可以重看；最佳成绩是 " + (g.bestScore || 0) + " / 3。" : "完成 3 道练习中的至少 2 道，即可完成本课。") + "</p></div>" +
+      '<div class="panel"><div class="panel-head"><h2>本单元</h2><span><a class="link" href="#/grammar/unit/' + esc(item.unit) + '">第 ' + esc(String(unit.num)) + ' 单元</a></span></div><div class="unit-mini-list">' +
       unitItems.map(function (i) { return '<a href="#/grammar/item/' + esc(i.id) + '" class="' + (i.id === item.id ? "active" : "") + '">' + esc(String(i.num)) + ". " + esc(i.title) + "</a>"; }).join("") +
       "</div></div>" +
-      '<div class="grammar-prevnext">' + (prev ? '<a class="btn btn-ghost" href="#/grammar/item/' + esc(prev.id) + '">' + icon("back") + " Previous</a>" : "<span></span>") + (next ? '<a class="btn btn-soft" href="#/grammar/item/' + esc(next.id) + '">Next ' + icon("arrow") + "</a>" : '<a class="btn btn-soft" href="#/grammar">Grammar index ' + icon("arrow") + "</a>") + "</div>" +
+      '<div class="grammar-prevnext">' + (prev ? '<a class="btn btn-ghost" href="#/grammar/item/' + esc(prev.id) + '">' + icon("back") + " 上一课</a>" : "<span></span>") + (next ? '<a class="btn btn-soft" href="#/grammar/item/' + esc(next.id) + '">下一课 ' + icon("arrow") + "</a>" : '<a class="btn btn-soft" href="#/grammar">语法目录 ' + icon("arrow") + "</a>") + "</div>" +
       "</aside></div></div>"
     );
   }
@@ -1950,18 +1966,18 @@
       return '<button class="exercise-option' + cls + '" data-action="g-choice" data-index="' + i + '"' + (ex.choice.checked ? " disabled" : "") + '><span class="key">' + (i + 1) + "</span>" + esc(o) + "</button>";
     }).join("");
     var choiceFeedback = ex.choice.checked
-      ? '<div class="exercise-feedback ' + (ex.choice.correct ? "good" : "bad") + '">' + (ex.choice.correct ? "Correct. " : "Not quite. The answer is " + esc(d.choice.correctText) + ". ") + esc(item.summary) + "</div>"
+      ? '<div class="exercise-feedback ' + (ex.choice.correct ? "good" : "bad") + '">' + (ex.choice.correct ? "正确。" : "不太对。正确答案是 " + esc(d.choice.correctText) + "。") + esc(item.summary) + "</div>"
       : "";
     var fillFeedback = ex.fill.checked
-      ? '<div class="exercise-feedback ' + (ex.fill.correct ? "good" : "bad") + '">' + (ex.fill.correct ? "Correct. " : "Not quite. The answer is " + esc(d.fill.correctText) + ". ") + esc(item.summary) + "</div>"
+      ? '<div class="exercise-feedback ' + (ex.fill.correct ? "good" : "bad") + '">' + (ex.fill.correct ? "正确。" : "不太对。正确答案是 " + esc(d.fill.correctText) + "。") + esc(item.summary) + "</div>"
       : "";
     var pickedText = ex.order.picked.map(function (i) { return d.order.tokens[i] ? d.order.tokens[i].text : ""; }).join(" ");
     var orderFeedback = ex.order.checked
-      ? '<div class="exercise-feedback ' + (ex.order.correct ? "good" : "bad") + '">' + (ex.order.correct ? "Correct. " : "Not quite. Correct order: " + esc(d.order.answer.join(" ")) + ". ") + esc(item.summary) + "</div>"
+      ? '<div class="exercise-feedback ' + (ex.order.correct ? "good" : "bad") + '">' + (ex.order.correct ? "正确。" : "不太对。正确顺序是 " + esc(d.order.answer.join(" ")) + "。") + esc(item.summary) + "</div>"
       : "";
     var allDone = grammarAllChecked(ex);
     var completeBanner = allDone
-      ? '<div class="exercise-complete ' + (score >= 2 ? "good" : "bad") + '">' + (score >= 2 ? "Lesson complete — " + score + " / 3 correct." : "You got " + score + " / 3. Review the explanation and try again.") + "</div>"
+      ? '<div class="exercise-complete ' + (score >= 2 ? "good" : "bad") + '">' + (score >= 2 ? "本课完成 —— 答对 " + score + " / 3。" : "你答对了 " + score + " / 3。再看一遍讲解，然后重试。") + "</div>"
       : "";
     var tokens = d.order.tokens.map(function (t, i) {
       var picked = ex.order.picked.indexOf(i) >= 0;
@@ -1971,18 +1987,18 @@
     var nextHref = next ? "#/grammar/item/" + esc(next.id) : "#/grammar";
     return (
       '<div class="exercise-grid">' +
-      '<div class="exercise-card"><div class="exercise-head"><span class="exercise-num">1</span><div><h3>Choose the correct form</h3><p>' + esc(d.choice.sentence) + '</p><p class="exercise-zh">' + esc(item.examples[0][1]) + "</p></div></div>" +
+      '<div class="exercise-card"><div class="exercise-head"><span class="exercise-num">1</span><div><h3>选择正确形式</h3><p>' + esc(d.choice.sentence) + '</p><p class="exercise-zh">' + esc(item.examples[0][1]) + "</p></div></div>" +
       '<div class="exercise-options">' + choiceOptions + "</div>" + choiceFeedback + "</div>" +
-      '<div class="exercise-card"><div class="exercise-head"><span class="exercise-num">2</span><div><h3>Fill in the blank</h3><p>' + esc(d.fill.sentence) + '</p><p class="exercise-zh">' + esc(item.examples[1][1]) + "</p></div></div>" +
-      '<div class="exercise-fill"><input class="exercise-input" data-role="g-fill" value="' + esc(ex.fill.value) + '" placeholder="Type the missing form" ' + (ex.fill.checked ? "disabled" : "") + ' /><button class="btn btn-primary btn-sm" data-action="g-check-fill"' + (ex.fill.checked ? " disabled" : "") + ">Check</button></div>" +
+      '<div class="exercise-card"><div class="exercise-head"><span class="exercise-num">2</span><div><h3>填空</h3><p>' + esc(d.fill.sentence) + '</p><p class="exercise-zh">' + esc(item.examples[1][1]) + "</p></div></div>" +
+      '<div class="exercise-fill"><input class="exercise-input" data-role="g-fill" value="' + esc(ex.fill.value) + '" placeholder="输入缺少的形式" ' + (ex.fill.checked ? "disabled" : "") + ' /><button class="btn btn-primary btn-sm" data-action="g-check-fill"' + (ex.fill.checked ? " disabled" : "") + ">检查</button></div>" +
       fillFeedback + "</div>" +
-      '<div class="exercise-card"><div class="exercise-head"><span class="exercise-num">3</span><div><h3>Put the sentence in order</h3><p>Tap the words in the correct order. Use every word once.</p></div></div>' +
-      '<div class="order-picked">' + (pickedText || '<span class="muted">Your sentence appears here</span>') + "</div>" +
+      '<div class="exercise-card"><div class="exercise-head"><span class="exercise-num">3</span><div><h3>把句子排好顺序</h3><p>按正确顺序点击单词，每个词只用一次。</p></div></div>' +
+      '<div class="order-picked">' + (pickedText || '<span class="muted">你的句子会显示在这里</span>') + "</div>" +
       '<div class="order-tokens">' + tokens + "</div>" +
-      '<div class="exercise-actions"><button class="btn btn-ghost btn-sm" data-action="g-order-undo"' + (ex.order.checked || !ex.order.picked.length ? " disabled" : "") + ">Undo</button><button class=\"btn btn-primary btn-sm\" data-action=\"g-check-order\"" + (ex.order.checked || !ex.order.picked.length ? " disabled" : "") + ">Check</button></div>" +
+      '<div class="exercise-actions"><button class="btn btn-ghost btn-sm" data-action="g-order-undo"' + (ex.order.checked || !ex.order.picked.length ? " disabled" : "") + ">撤销</button><button class=\"btn btn-primary btn-sm\" data-action=\"g-check-order\"" + (ex.order.checked || !ex.order.picked.length ? " disabled" : "") + ">检查</button></div>" +
       orderFeedback + "</div>" +
       "</div>" + completeBanner +
-      (allDone ? '<div class="exercise-actions" style="margin-top:14px"><button class="btn btn-soft" data-action="g-reset">Try again</button><a class="btn btn-primary" href="' + nextHref + '">' + (next ? "Next lesson" : "Back to grammar") + " " + icon("arrow") + "</a></div>" : "")
+      (allDone ? '<div class="exercise-actions" style="margin-top:14px"><button class="btn btn-soft" data-action="g-reset">再试一次</button><a class="btn btn-primary" href="' + nextHref + '">' + (next ? "下一课" : "返回语法") + " " + icon("arrow") + "</a></div>" : "")
     );
   }
 
@@ -1996,7 +2012,7 @@
     ex.choice.selected = index;
     ex.choice.checked = true;
     ex.choice.correct = index === ex.data.choice.answer;
-    if (ex.choice.correct && Store.rewardGrammarExercise(app.state, ex.itemId, 0)) toast("+1 bean ☕");
+    if (ex.choice.correct && Store.rewardGrammarExercise(app.state, ex.itemId, 0)) toast("+1 咖啡豆 ☕");
     maybeCompleteGrammar(GI[ex.itemId], ex);
     render();
   }
@@ -2010,7 +2026,7 @@
     var answer = normalizeKo(ex.data.fill.answer);
     ex.fill.checked = true;
     ex.fill.correct = given === answer || given.replace(/\s/g, "") === answer.replace(/\s/g, "");
-    if (ex.fill.correct && Store.rewardGrammarExercise(app.state, ex.itemId, 1)) toast("+1 bean ☕");
+    if (ex.fill.correct && Store.rewardGrammarExercise(app.state, ex.itemId, 1)) toast("+1 咖啡豆 ☕");
     maybeCompleteGrammar(GI[ex.itemId], ex);
     render();
   }
@@ -2033,13 +2049,13 @@
     var ex = grammarExercise();
     if (!ex || ex.order.checked) return;
     if (ex.order.picked.length !== ex.data.order.tokens.length) {
-      toast("Use all the words first.");
+      toast("请先用完所有单词。");
       return;
     }
     var given = ex.order.picked.map(function (i) { return ex.data.order.tokens[i].text; }).join(" ");
     ex.order.checked = true;
     ex.order.correct = normalizeKo(given) === normalizeKo(ex.data.order.answer.join(" "));
-    if (ex.order.correct && Store.rewardGrammarExercise(app.state, ex.itemId, 2)) toast("+1 bean ☕");
+    if (ex.order.correct && Store.rewardGrammarExercise(app.state, ex.itemId, 2)) toast("+1 咖啡豆 ☕");
     maybeCompleteGrammar(GI[ex.itemId], ex);
     render();
   }
@@ -2089,85 +2105,85 @@
 
   function deconjugate(surface) {
     var rules = [
-      { suf: "을 거예요", add: "다", note: "future" },
-      { suf: " 거예요", dropL: true, add: "다", note: "future" },
-      { suf: "을게요", add: "다", note: "I will" },
-      { suf: "게요", dropL: true, add: "다", note: "I will" },
-      { suf: "을래요", add: "다", note: "want to" },
-      { suf: "래요", dropL: true, add: "다", note: "want to" },
-      { suf: "을까요", add: "다", note: "shall / wonder" },
-      { suf: "까요", dropL: true, add: "다", note: "shall / wonder" },
-      { suf: "을 수 있어요", add: "다", note: "can" },
-      { suf: " 수 있어요", dropL: true, add: "다", note: "can" },
-      { suf: "을 수 없어요", add: "다", note: "cannot" },
-      { suf: " 수 없어요", dropL: true, add: "다", note: "cannot" },
-      { suf: "을 줄 알아요", add: "다", note: "know how to" },
-      { suf: " 줄 알아요", dropL: true, add: "다", note: "know how to" },
-      { suf: "을 줄 몰라요", add: "다", note: "not know how to" },
-      { suf: " 줄 몰라요", dropL: true, add: "다", note: "not know how to" },
-      { suf: "고 있어요", add: "다", note: "progressive" },
-      { suf: "고 싶어요", add: "다", note: "want to" },
-      { suf: "지 마세요", add: "다", note: "don't" },
-      { suf: "지 않아요", add: "다", note: "negative" },
-      { suf: "지 못해요", add: "다", note: "cannot" },
-      { suf: "으면 안 돼요", add: "다", note: "must not" },
-      { suf: "면 안 돼요", add: "다", note: "must not" },
-      { suf: "아도 돼요", add: "다", note: "may" },
-      { suf: "어도 돼요", add: "다", note: "may" },
-      { suf: "아야 해요", add: "다", note: "must" },
-      { suf: "어야 해요", add: "다", note: "must" },
-      { suf: "으세요", add: "다", note: "polite request" },
-      { suf: "세요", add: "다", note: "polite request" },
-      { suf: "으니까", add: "다", note: "because / so" },
-      { suf: "니까", add: "다", note: "because / so" },
-      { suf: "지만", add: "다", note: "although" },
-      { suf: "는데요", add: "다", note: "soft background" },
-      { suf: "는데", add: "다", note: "background" },
-      { suf: "으면서", add: "다", note: "while" },
-      { suf: "면서", add: "다", note: "while" },
-      { suf: "으려면", add: "다", note: "if you intend to" },
-      { suf: "려면", add: "다", note: "if you intend to" },
-      { suf: "으려고", add: "다", note: "intend to" },
-      { suf: "려고", add: "다", note: "intend to" },
-      { suf: "으러", add: "다", note: "in order to" },
-      { suf: "러", add: "다", note: "in order to" },
-      { suf: "은 후에", add: "다", note: "after" },
-      { suf: "기 전에", add: "다", note: "before" },
-      { suf: "고 나서", add: "다", note: "after" },
-      { suf: "자마자", add: "다", note: "as soon as" },
-      { suf: "는 동안", add: "다", note: "while / during" },
-      { suf: "은 지", add: "다", note: "since" },
-      { suf: "어 봤어요", add: "다", note: "have tried" },
-      { suf: "아 봤어요", add: "다", note: "have tried" },
-      { suf: "은 적이 있어요", add: "다", note: "have done" },
-      { suf: "은 적이 없어요", add: "다", note: "have never done" },
-      { suf: "시겠어요", add: "다", note: "would you like to" },
-      { suf: "겠어요", add: "다", note: "will / guess" },
-      { suf: "았어요", add: "다", note: "past" },
-      { suf: "었어요", add: "다", note: "past" },
-      { suf: "았습니다", add: "다", note: "past formal" },
-      { suf: "었습니다", add: "다", note: "past formal" },
-      { suf: "습니다", add: "다", note: "formal polite" },
-      { suf: "나요", add: "다", note: "soft question" },
-      { suf: "은가요", add: "다", note: "soft question" },
-      { suf: "군요", add: "다", note: "realization" },
-      { suf: "네요", add: "다", note: "surprise" },
-      { suf: "지요", add: "다", note: "confirming" },
-      { suf: "대요", add: "다", note: "reported speech" },
-      { suf: "냬요", add: "다", note: "reported question" },
-      { suf: "재요", add: "다", note: "reported suggestion" },
-      { suf: "라고", add: "다", note: "quotation" },
-      { suf: "냐고", add: "다", note: "quoted question" },
-      { suf: "다고", add: "다", note: "quoted statement" },
-      { suf: "자고", add: "다", note: "quoted suggestion" },
-      { suf: "으면", add: "다", note: "if / when" },
-      { suf: "면", add: "다", note: "if / when" },
-      { suf: "려요", add: "리다", note: "polite present" },
-      { suf: "셔요", add: "시다", note: "polite present" },
-      { suf: "해요", add: "하다", note: "polite present" },
-      { suf: "어요", add: "다", note: "polite present" },
-      { suf: "아요", add: "다", note: "polite present" },
-      { suf: "고", add: "다", note: "and / then" },
+      { suf: "을 거예요", add: "다", note: "将来时" },
+      { suf: " 거예요", dropL: true, add: "다", note: "将来时" },
+      { suf: "을게요", add: "다", note: "我会…" },
+      { suf: "게요", dropL: true, add: "다", note: "我会…" },
+      { suf: "을래요", add: "다", note: "想要" },
+      { suf: "래요", dropL: true, add: "다", note: "想要" },
+      { suf: "을까요", add: "다", note: "要…吗 / 疑问" },
+      { suf: "까요", dropL: true, add: "다", note: "要…吗 / 疑问" },
+      { suf: "을 수 있어요", add: "다", note: "能" },
+      { suf: " 수 있어요", dropL: true, add: "다", note: "能" },
+      { suf: "을 수 없어요", add: "다", note: "不能" },
+      { suf: " 수 없어요", dropL: true, add: "다", note: "不能" },
+      { suf: "을 줄 알아요", add: "다", note: "会做" },
+      { suf: " 줄 알아요", dropL: true, add: "다", note: "会做" },
+      { suf: "을 줄 몰라요", add: "다", note: "不会做" },
+      { suf: " 줄 몰라요", dropL: true, add: "다", note: "不会做" },
+      { suf: "고 있어요", add: "다", note: "进行中" },
+      { suf: "고 싶어요", add: "다", note: "想要" },
+      { suf: "지 마세요", add: "다", note: "不要" },
+      { suf: "지 않아요", add: "다", note: "否定" },
+      { suf: "지 못해요", add: "다", note: "不能" },
+      { suf: "으면 안 돼요", add: "다", note: "不可以" },
+      { suf: "면 안 돼요", add: "다", note: "不可以" },
+      { suf: "아도 돼요", add: "다", note: "可以" },
+      { suf: "어도 돼요", add: "다", note: "可以" },
+      { suf: "아야 해요", add: "다", note: "必须" },
+      { suf: "어야 해요", add: "다", note: "必须" },
+      { suf: "으세요", add: "다", note: "礼貌请求" },
+      { suf: "세요", add: "다", note: "礼貌请求" },
+      { suf: "으니까", add: "다", note: "因为 / 所以" },
+      { suf: "니까", add: "다", note: "因为 / 所以" },
+      { suf: "지만", add: "다", note: "虽然" },
+      { suf: "는데요", add: "다", note: "柔和背景" },
+      { suf: "는데", add: "다", note: "背景" },
+      { suf: "으면서", add: "다", note: "一边…一边" },
+      { suf: "면서", add: "다", note: "一边…一边" },
+      { suf: "으려면", add: "다", note: "如果想…" },
+      { suf: "려면", add: "다", note: "如果想…" },
+      { suf: "으려고", add: "다", note: "打算" },
+      { suf: "려고", add: "다", note: "打算" },
+      { suf: "으러", add: "다", note: "为了" },
+      { suf: "러", add: "다", note: "为了" },
+      { suf: "은 후에", add: "다", note: "之后" },
+      { suf: "기 전에", add: "다", note: "之前" },
+      { suf: "고 나서", add: "다", note: "之后" },
+      { suf: "자마자", add: "다", note: "一…就…" },
+      { suf: "는 동안", add: "다", note: "在…期间" },
+      { suf: "은 지", add: "다", note: "自从" },
+      { suf: "어 봤어요", add: "다", note: "曾经试过" },
+      { suf: "아 봤어요", add: "다", note: "曾经试过" },
+      { suf: "은 적이 있어요", add: "다", note: "曾经做过" },
+      { suf: "은 적이 없어요", add: "다", note: "从未做过" },
+      { suf: "시겠어요", add: "다", note: "您愿意…吗" },
+      { suf: "겠어요", add: "다", note: "会 / 推测" },
+      { suf: "았어요", add: "다", note: "过去时" },
+      { suf: "었어요", add: "다", note: "过去时" },
+      { suf: "았습니다", add: "다", note: "过去正式体" },
+      { suf: "었습니다", add: "다", note: "过去正式体" },
+      { suf: "습니다", add: "다", note: "正式敬语" },
+      { suf: "나요", add: "다", note: "柔和疑问" },
+      { suf: "은가요", add: "다", note: "柔和疑问" },
+      { suf: "군요", add: "다", note: "恍然大悟" },
+      { suf: "네요", add: "다", note: "感叹" },
+      { suf: "지요", add: "다", note: "确认" },
+      { suf: "대요", add: "다", note: "间接引语" },
+      { suf: "냬요", add: "다", note: "间接疑问" },
+      { suf: "재요", add: "다", note: "间接建议" },
+      { suf: "라고", add: "다", note: "引用" },
+      { suf: "냐고", add: "다", note: "引用疑问" },
+      { suf: "다고", add: "다", note: "引用陈述" },
+      { suf: "자고", add: "다", note: "引用建议" },
+      { suf: "으면", add: "다", note: "如果 / 当" },
+      { suf: "면", add: "다", note: "如果 / 当" },
+      { suf: "려요", add: "리다", note: "礼貌现在时" },
+      { suf: "셔요", add: "시다", note: "礼貌现在时" },
+      { suf: "해요", add: "하다", note: "礼貌现在时" },
+      { suf: "어요", add: "다", note: "礼貌现在时" },
+      { suf: "아요", add: "다", note: "礼貌现在时" },
+      { suf: "고", add: "다", note: "然后" },
     ];
     for (var i = 0; i < rules.length; i++) {
       var r = rules[i];
@@ -2294,7 +2310,7 @@
       var g = GI[key.slice(2)];
       if (!g) { hideGloss(); return; }
       html =
-        '<div class="tip-kicker">Grammar pattern</div><div class="tip-title">' + esc(g.title) + '</div><div class="tip-pattern">' + esc(g.pattern) + "</div><p>" + esc(g.summary) + '</p><button class="btn btn-soft btn-sm" data-action="tip-grammar" data-id="' + esc(g.id) + '">Open lesson ' + icon("arrow") + "</button>";
+        '<div class="tip-kicker">语法句型</div><div class="tip-title">' + esc(g.title) + '</div><div class="tip-pattern">' + esc(g.pattern) + "</div><p>" + esc(g.summary) + '</p><button class="btn btn-soft btn-sm" data-action="tip-grammar" data-id="' + esc(g.id) + '">打开课程 ' + icon("arrow") + "</button>";
     } else {
       var surface = key.indexOf("w:") === 0 ? key.slice(2) : key;
       var res = resolveGloss(surface);
@@ -2303,18 +2319,18 @@
         var c = res.card;
         var sub = c.word + (c.romanization ? " · " + c.romanization : "");
         html =
-          '<div class="tip-kicker">Vocabulary</div><div class="tip-title">' + esc(res.surface || c.word) + '</div><div class="tip-rom">' + esc(sub) + "</div><p>" + esc(c.meaning_zh) + "</p>";
+          '<div class="tip-kicker">词汇</div><div class="tip-title">' + esc(res.surface || c.word) + '</div><div class="tip-rom">' + esc(sub) + "</div><p>" + esc(c.meaning_zh) + "</p>";
         if (res.note) html += '<div class="tip-note">' + esc(res.note) + "</div>";
-        if (res.particle) html += '<div class="tip-note">particle +' + esc(res.particle) + "</div>";
-        if (Deck.hanjaReliable(c) && c.hanja) html += '<div class="tip-hanja">' + esc(c.hanja) + "</div>";
-        html += '<div class="tip-actions"><button class="btn btn-soft btn-sm" data-action="tip-speak" data-text="' + esc(res.surface || c.word) + '">' + icon("speaker", 14) + ' Listen</button><button class="btn btn-ghost btn-sm" data-action="tip-card" data-id="' + esc(c.id) + '">Open card</button></div>';
+        if (res.particle) html += '<div class="tip-note">助词 +' + esc(res.particle) + "</div>";
+        if (hanjaForDisplay(c)) html += '<div class="tip-hanja">' + esc(hanjaForDisplay(c)) + "</div>";
+        html += '<div class="tip-actions"><button class="btn btn-soft btn-sm" data-action="tip-speak" data-text="' + esc(res.surface || c.word) + '">' + icon("speaker", 14) + ' 听发音</button><button class="btn btn-ghost btn-sm" data-action="tip-card" data-id="' + esc(c.id) + '">打开卡片</button></div>';
       } else {
         var e = res.entry || {};
         var line = e.word ? e.word + (e.r ? " · " + e.r : "") : e.r || "";
         html =
-          '<div class="tip-kicker">Vocabulary</div><div class="tip-title">' + esc(res.surface || e.word || surface) + '</div><div class="tip-rom">' + esc(line) + "</div><p>" + esc(e.zh || "") + "</p>";
+          '<div class="tip-kicker">词汇</div><div class="tip-title">' + esc(res.surface || e.word || surface) + '</div><div class="tip-rom">' + esc(line) + "</div><p>" + esc(e.zh || "") + "</p>";
         if (e.note) html += '<div class="tip-note">' + esc(e.note) + "</div>";
-        html += '<div class="tip-actions"><button class="btn btn-soft btn-sm" data-action="tip-speak" data-text="' + esc(res.surface || e.word || surface) + '">' + icon("speaker", 14) + " Listen</button></div>";
+        html += '<div class="tip-actions"><button class="btn btn-soft btn-sm" data-action="tip-speak" data-text="' + esc(res.surface || e.word || surface) + '">' + icon("speaker", 14) + " 听发音</button></div>";
       }
     }
     tip.innerHTML = html;
@@ -2359,7 +2375,7 @@
 
   function speak(text) {
     if (!window.speechSynthesis || !window.SpeechSynthesisUtterance) {
-      toast("Speech audio is not available in this browser.");
+      toast("此浏览器不支持语音播放。");
       return;
     }
     window.speechSynthesis.cancel();
@@ -2387,11 +2403,23 @@
     var link = e.target.closest("a[href^='#/']");
     if (link) {
       if (app.session && !app.session.finished && !link.getAttribute("href").startsWith("#/learn")) {
-        if (!window.confirm("Leave this session? Your answers are already saved.")) {
+        if (!window.confirm("要离开本次学习吗？你的作答已经保存。")) {
           e.preventDefault();
           return;
         }
         app.session = null;
+      }
+      return;
+    }
+    var readerLine = e.target.closest(".reader-line");
+    if (readerLine && !e.target.closest("button") && !e.target.closest(".gloss")) {
+      var rlIndex = Number(readerLine.getAttribute("data-reader-line"));
+      var rlText = (app.readerRoute || [])[0];
+      if (rlText && isFinite(rlIndex)) {
+        var rlState = app.readerLines[rlText] || (app.readerLines[rlText] = {});
+        rlState[rlIndex] = !rlState[rlIndex];
+        readerLine.classList.toggle("show-zh", !!rlState[rlIndex]);
+        e.preventDefault();
       }
       return;
     }
@@ -2448,8 +2476,13 @@
         app.readerTranslation = !app.readerTranslation;
         var readerPanel = document.querySelector(".reader-text-panel");
         if (readerPanel) readerPanel.classList.toggle("translation-on", app.readerTranslation);
+        var readerTextId = (app.readerRoute || [])[0];
+        if (readerTextId) app.readerLines[readerTextId] = {};
+        Array.prototype.forEach.call(document.querySelectorAll(".reader-line"), function (line) {
+          line.classList.remove("show-zh");
+        });
         btn.className = "btn " + (app.readerTranslation ? "btn-soft" : "btn-ghost");
-        btn.textContent = app.readerTranslation ? "Hide translation" : "Show translation";
+        btn.textContent = app.readerTranslation ? "隐藏全部中文" : "显示全部中文";
         btn.setAttribute("aria-pressed", app.readerTranslation ? "true" : "false");
         break;
       case "reader-rate":
@@ -2466,7 +2499,7 @@
           var marked = Store.markReading(app.state, readingId);
           readerStop();
           render();
-          if (marked.newlyRead) toast("Text finished · +5 beans ☕");
+          if (marked.newlyRead) toast("文章读完 · +5 咖啡豆 ☕");
         }
         break;
       case "atelier":
@@ -2484,14 +2517,14 @@
         if (!charm) break;
         var synth = Store.synthesize(app.state, charm);
         if (synth.ok) {
-          toast(charm.name + " synthesized! ★");
+          toast("已合成：" + charm.name + " ★");
           render();
         } else if (synth.reason === "stars") {
-          toast("Not enough grammar stars — complete another unit first.");
+          toast("语法星星不够——先完成另一个单元吧。");
         } else if (synth.reason === "beans") {
-          toast("Not enough beans yet — review a few cards first.");
+          toast("咖啡豆不够——先复习几张卡片吧。");
         } else if (synth.reason === "owned") {
-          toast("You already synthesized that charm.");
+          toast("你已经合成过这个护符了。");
         }
         break;
       case "buy-item":
@@ -2500,12 +2533,12 @@
         if (!item) break;
         var bought = Store.buyItem(app.state, item);
         if (bought.ok) {
-          toast(item.name + " added to the café! ☕");
+          toast("已把「" + item.name + "」放进咖啡馆！☕");
           render();
         } else if (bought.reason === "beans") {
-          toast("Not enough beans yet — study a few cards first.");
+          toast("咖啡豆不够——先学习几张卡片吧。");
         } else if (bought.reason === "level") {
-          toast("Reach level " + item.level + " to unlock that item.");
+          toast("达到等级 " + item.level + " 后解锁该物品。");
         }
         break;
       case "browse":
@@ -2611,7 +2644,7 @@
           startSession({
             cards: missed,
             direction: app.summary && app.summary.direction === "reverse" ? "reverse" : "forward",
-            label: "Missed words",
+            label: "错词复习",
           });
         }
         break;
@@ -2629,7 +2662,7 @@
         importProgress();
         break;
       case "reset":
-        if (window.confirm("Reset all progress? This cannot be undone. Export a backup first if you want to keep it.")) {
+        if (window.confirm("要重置所有进度吗？此操作无法撤销。如果想保留进度，请先导出备份。")) {
           Store.reset();
           app.state = Store.load();
           Deck.all.forEach(function (c) { Store.getCard(app.state, c.id, "forward"); Store.getCard(app.state, c.id, "reverse"); });
@@ -2638,10 +2671,11 @@
           app.grammarSearch = "";
           app.readerLevel = "all";
           app.readerTranslation = false;
+          app.readerLines = {};
           app.readerRate = 0.9;
           readerStop();
           applyTheme();
-          toast("Progress reset.");
+          toast("进度已重置。");
           render();
         }
         break;

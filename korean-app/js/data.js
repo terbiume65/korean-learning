@@ -162,7 +162,7 @@
 
   function statusLabel(cardState) {
     var s = status(cardState);
-    return s === "young" ? "review" : s;
+    return { new: "新词", learning: "学习中", young: "复习中", mature: "已掌握" }[s] || s;
   }
 
   function todayCard() {
@@ -184,6 +184,8 @@
     장갑: 1, 장미꽃: 1, 장소: 1, 정류장: 1, 정리: 1, 취미: 1, 치약: 1,
     친구: 1, 침대: 1, 토요일: 1, 퇴근: 1, 편안: 1, 편지: 1, 편하다: 1,
     항상: 1, 화장실: 1, 회사: 1, 회사원: 1, 화요일: 1, 일요일: 1,
+    강: 1, 공항: 1, 권: 1, 기사: 1, 대: 1, 벽: 1, 병: 1, 부자: 1, 서류: 1, 시: 1,
+    여권: 1, 엽서: 1, 영화: 1, 영화관: 1, 원: 1, 잔: 1, 행사: 1, 형: 1, 호주: 1,
   };
 
   function hanjaReliable(c) {

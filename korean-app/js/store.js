@@ -15,6 +15,7 @@
       autoplayExample: true,
       showRomanization: false,
       showHanja: true,
+      hanjaScript: "simplified",
       theme: "system",
       audioRate: 1,
     },
@@ -480,7 +481,7 @@
   function importProgress(text) {
     var data = JSON.parse(text);
     if (!data || data.app !== "hangul-deck" || (!data.cards && !data.reverseCards)) {
-      throw new Error("Not a Hangul Deck progress file.");
+      throw new Error("这不是 Hangul 学习进度文件。");
     }
     var state = merge(DEFAULTS, {
       settings: data.settings,

@@ -43,22 +43,22 @@
   }
 
   function statusMessage() {
-    if (!configured()) return "Cloud sync is not configured.";
+    if (!configured()) return "云端同步尚未配置。";
     if (lastError) return lastError;
-    if (!user) return statusText || "Sign in to sync across devices.";
-    if (syncing) return "Syncing…";
-    if (lastSyncAt) return "Last synced " + relativeTime(lastSyncAt) + ".";
-    return statusText || "Signed in — waiting for first sync.";
+    if (!user) return statusText || "登录后可在设备间同步。";
+    if (syncing) return "同步中…";
+    if (lastSyncAt) return "上次同步：" + relativeTime(lastSyncAt) + "。";
+    return statusText || "已登录——等待首次同步。";
   }
 
   function relativeTime(ts) {
     var seconds = Math.max(0, Math.round((Date.now() - ts) / 1000));
-    if (seconds < 10) return "just now";
-    if (seconds < 60) return seconds + "s ago";
+    if (seconds < 10) return "刚刚";
+    if (seconds < 60) return seconds + " 秒前";
     var minutes = Math.round(seconds / 60);
-    if (minutes < 60) return minutes + "m ago";
+    if (minutes < 60) return minutes + " 分钟前";
     var hours = Math.round(minutes / 60);
-    return hours + "h ago";
+    return hours + " 小时前";
   }
 
   function pickCard(a, b) {
@@ -205,29 +205,29 @@
 
   function settingsHtml() {
     var intro =
-      '<p class="sync-intro">Keep vocabulary, grammar, reader and market progress together on every device. The app still works locally when you are signed out.</p>';
+      '<p class="sync-intro">把词汇、语法、阅读和咖啡馆进度同步到每台设备。未登录时，应用仍可在本机正常使用。</p>';
     if (!configured()) {
       return (
         intro +
-        '<div class="sync-empty"><strong>Cloud sync is not configured yet.</strong><p>Add your Supabase project URL and anon key to <code>js/sync-config.js</code>. The setup SQL is in <code>supabase/schema.sql</code>.</p></div>'
+        '<div class="sync-empty"><strong>云端同步尚未配置。</strong><p>请在 <code>js/sync-config.js</code> 中填写 Supabase 项目 URL 和 anon key。建表 SQL 位于 <code>supabase/schema.sql</code>。</p></div>'
       );
     }
     if (!user) {
       return (
         intro +
         '<form class="sync-auth" data-sync-form="auth">' +
-        '<div class="field field-sync"><label for="sync-email">Email</label><input id="sync-email" name="email" type="email" autocomplete="email" required placeholder="you@example.com" /></div>' +
-        '<div class="field field-sync"><label for="sync-password">Password</label><input id="sync-password" name="password" type="password" autocomplete="current-password" minlength="6" required placeholder="At least 6 characters" /></div>' +
-        '<div class="sync-actions"><button class="btn btn-primary btn-sm" type="button" data-sync-action="sign-in">' + (authBusy ? "Working…" : "Sign in") + '</button><button class="btn btn-soft btn-sm" type="button" data-sync-action="sign-up">Create account</button></div>' +
+        '<div class="field field-sync"><label for="sync-email">邮箱</label><input id="sync-email" name="email" type="email" autocomplete="email" required placeholder="name@example.com" /></div>' +
+        '<div class="field field-sync"><label for="sync-password">密码</label><input id="sync-password" name="password" type="password" autocomplete="current-password" minlength="6" required placeholder="至少 6 个字符" /></div>' +
+        '<div class="sync-actions"><button class="btn btn-primary btn-sm" type="button" data-sync-action="sign-in">' + (authBusy ? "处理中…" : "登录") + '</button><button class="btn btn-soft btn-sm" type="button" data-sync-action="sign-up">注册账号</button></div>' +
         '<p class="sync-status' + (lastError ? " error" : "") + '">' + esc(statusMessage()) + "</p>" +
         "</form>"
       );
     }
     return (
       intro +
-      '<div class="sync-account"><div><strong>' + esc(user.email || "Signed in") + "</strong><span>Cloud progress is separate from browser storage.</span></div>" +
-      '<span class="pill mature">signed in</span></div>' +
-      '<div class="sync-actions"><button class="btn btn-primary btn-sm" type="button" data-sync-action="sync-now"' + (syncing ? " disabled" : "") + ">" + (syncing ? "Syncing…" : "Sync now") + '</button><button class="btn btn-ghost btn-sm" type="button" data-sync-action="sign-out">Sign out</button></div>' +
+      '<div class="sync-account"><div><strong>' + esc(user.email || "已登录") + "</strong><span>云端进度与浏览器本地存储相互独立。</span></div>" +
+      '<span class="pill mature">已登录</span></div>' +
+      '<div class="sync-actions"><button class="btn btn-primary btn-sm" type="button" data-sync-action="sync-now"' + (syncing ? " disabled" : "") + ">" + (syncing ? "同步中…" : "立即同步") + '</button><button class="btn btn-ghost btn-sm" type="button" data-sync-action="sign-out">退出登录</button></div>' +
       '<p class="sync-status' + (lastError ? " error" : "") + '">' + esc(statusMessage()) + "</p>"
     );
   }
@@ -239,13 +239,13 @@
     var email = String(form.querySelector("[name='email']").value || "").trim();
     var password = String(form.querySelector("[name='password']").value || "");
     if (!email || !password) {
-      lastError = "Enter an email and password first.";
+      lastError = "请先输入邮箱和密码。";
       emit();
       return;
     }
     authBusy = true;
     lastError = "";
-    statusText = mode === "up" ? "Creating account…" : "Signing in…";
+    statusText = mode === "up" ? "正在注册…" : "正在登录…";
     emit();
     try {
       var result =
@@ -260,7 +260,7 @@
           : await client.auth.signInWithPassword({ email: email, password: password });
       if (result.error) throw result.error;
       if (mode === "up" && !result.data.session) {
-        statusText = "Check your email to confirm the account, then sign in.";
+        statusText = "请查收邮件确认账号，然后登录。";
       } else {
         session = result.data.session;
         user = session && session.user;
@@ -268,7 +268,7 @@
         if (user) await syncNow("sign-in");
       }
     } catch (error) {
-      lastError = error && error.message ? error.message : "Could not sign in.";
+      lastError = error && error.message ? error.message : "无法登录。";
     } finally {
       authBusy = false;
       emit();
@@ -286,14 +286,14 @@
     user = null;
     lastSyncAt = null;
     lastError = "";
-    statusText = "Signed out.";
+    statusText = "已退出登录。";
     emit();
   }
 
   async function syncNow(reason) {
     if (!client || !user || syncing) return;
     if (!navigator.onLine) {
-      lastError = "Offline — changes stay local until the connection returns.";
+      lastError = "当前离线——恢复连接前，更改只会保留在本机。";
       emit();
       return;
     }
@@ -302,7 +302,7 @@
     emit();
     try {
       var local = getState();
-      if (!local) throw new Error("Local progress is not ready.");
+      if (!local) throw new Error("本地进度尚未准备好。");
       var read = await client
         .from("app_progress")
         .select("state,updated_at")
@@ -333,7 +333,7 @@
       lastSyncAt = Date.now();
       statusText = "";
     } catch (error) {
-      lastError = error && error.message ? error.message : "Sync failed.";
+      lastError = error && error.message ? error.message : "同步失败。";
     } finally {
       syncing = false;
       emit();
@@ -361,7 +361,7 @@
       return;
     }
     if (!root.supabase || typeof root.supabase.createClient !== "function") {
-      lastError = "Supabase library failed to load.";
+      lastError = "Supabase 库加载失败。";
       emit();
       return;
     }
@@ -384,7 +384,7 @@
       } else if (event === "SIGNED_OUT") {
         lastSyncAt = null;
         lastError = "";
-        statusText = "Signed out.";
+        statusText = "已退出登录。";
       }
       emit();
     });

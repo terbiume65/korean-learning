@@ -3,26 +3,26 @@
   "use strict";
 
   var ITEMS = [
-    { id: "plant", name: "Monstera", cost: 40, level: 1, icon: "🪴", desc: "A little green life by the window." },
-    { id: "lamp", name: "Pendant lamp", cost: 60, level: 2, icon: "💡", desc: "Warm light over the counter." },
-    { id: "rug", name: "Woven rug", cost: 80, level: 2, icon: "🧶", desc: "Softens the wooden floor." },
-    { id: "bookshelf", name: "Bookshelf", cost: 120, level: 2, icon: "📚", desc: "For slow afternoons and new words." },
-    { id: "espresso", name: "Espresso machine", cost: 160, level: 3, icon: "☕", desc: "The noisy, delicious heart of the café." },
-    { id: "cat", name: "Café cat", cost: 200, level: 3, icon: "🐈", desc: "Chief morale officer. Does not help." },
-    { id: "windowseat", name: "Window seat", cost: 220, level: 3, icon: "🪟", desc: "The best light in the house." },
-    { id: "cake", name: "Cake display", cost: 260, level: 4, icon: "🍰", desc: "Something sweet for regulars." },
-    { id: "neon", name: "Neon sign", cost: 320, level: 4, icon: "🌙", desc: "A glow for evening study." },
-    { id: "record", name: "Record player", cost: 360, level: 5, icon: "🎵", desc: "Quiet jazz, all day." },
-    { id: "garden", name: "Window garden", cost: 300, level: 4, icon: "🌿", desc: "Herbs for the kitchen and the soul." },
-    { id: "awning", name: "Striped awning", cost: 420, level: 5, icon: "⛱️", desc: "The café looks official now." },
+    { id: "plant", name: "龟背竹", cost: 40, level: 1, icon: "🪴", desc: "窗边的一抹绿意。" },
+    { id: "lamp", name: "吊灯", cost: 60, level: 2, icon: "💡", desc: "柜台上方的暖光。" },
+    { id: "rug", name: "编织地毯", cost: 80, level: 2, icon: "🧶", desc: "让木地板更柔软。" },
+    { id: "bookshelf", name: "书架", cost: 120, level: 2, icon: "📚", desc: "留给悠闲的午后和新单词。" },
+    { id: "espresso", name: "浓缩咖啡机", cost: 160, level: 3, icon: "☕", desc: "咖啡馆里吵闹又美味的心脏。" },
+    { id: "cat", name: "咖啡馆的猫", cost: 200, level: 3, icon: "🐈", desc: "首席气氛官，不负责帮忙。" },
+    { id: "windowseat", name: "窗边座位", cost: 220, level: 3, icon: "🪟", desc: "全店光线最好的位置。" },
+    { id: "cake", name: "蛋糕展示柜", cost: 260, level: 4, icon: "🍰", desc: "给常客的一点甜。" },
+    { id: "neon", name: "霓虹招牌", cost: 320, level: 4, icon: "🌙", desc: "为晚间学习添一点光。" },
+    { id: "record", name: "唱片机", cost: 360, level: 5, icon: "🎵", desc: "安静的爵士乐，一整天。" },
+    { id: "garden", name: "窗边小花园", cost: 300, level: 4, icon: "🌿", desc: "给厨房和心灵添点香草。" },
+    { id: "awning", name: "条纹遮阳篷", cost: 420, level: 5, icon: "⛱️", desc: "咖啡馆终于像模像样了。" },
   ];
 
   var CHARMS = [
-    { id: "tense", name: "Tense Tile", glyph: "때", color: "#c26d4a", stars: 2, beans: 90, desc: "A tile for past, present and future." },
-    { id: "particle", name: "Particle Mobile", glyph: "이", color: "#4c7a72", stars: 3, beans: 140, desc: "Little markers, perfectly balanced." },
-    { id: "sentence", name: "Sentence Loom", glyph: "문", color: "#7a5b8c", stars: 4, beans: 200, desc: "Weaves words into sentences." },
-    { id: "sound", name: "Sound Tile", glyph: "말", color: "#b57a45", stars: 5, beans: 260, desc: "For reading it out loud." },
-    { id: "dream", name: "Dream Star", glyph: "꿈", color: "#c9a96b", stars: 7, beans: 340, desc: "The last light on the grammar path." }
+    { id: "tense", name: "时态砖", glyph: "때", color: "#c26d4a", stars: 2, beans: 90, desc: "记录过去、现在和未来的砖块。" },
+    { id: "particle", name: "助词风铃", glyph: "이", color: "#4c7a72", stars: 3, beans: 140, desc: "小小的标记，恰到好处地平衡。" },
+    { id: "sentence", name: "句子织机", glyph: "문", color: "#7a5b8c", stars: 4, beans: 200, desc: "把单词编织成句子。" },
+    { id: "sound", name: "声音砖", glyph: "말", color: "#b57a45", stars: 5, beans: 260, desc: "为了大声读出来。" },
+    { id: "dream", name: "梦想之星", glyph: "꿈", color: "#c9a96b", stars: 7, beans: 340, desc: "语法之路上的最后一盏灯。" }
   ];
 
   function ownedClass(owned, id) {
@@ -51,7 +51,7 @@
         '</g>'
       : "";
     return (
-      '<div class="cafe-scene" role="img" aria-label="Illustration of the Hangul Café">' +
+      '<div class="cafe-scene" role="img" aria-label="韩语咖啡馆插画">' +
       '<svg viewBox="0 0 900 520" aria-hidden="true" focusable="false">' +
       '<defs>' +
       '<linearGradient id="wall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6ead8"/><stop offset="1" stop-color="#eedcc4"/></linearGradient>' +
@@ -87,7 +87,7 @@
       '<g class="cafe-base">' +
       '<rect x="330" y="28" width="240" height="66" rx="14" fill="#2f2a24"/>' +
       '<text x="450" y="58" text-anchor="middle" font-family="Pretendard, Noto Sans KR, sans-serif" font-size="28" font-weight="800" fill="#f8e7c8">한글 카페</text>' +
-      '<text x="450" y="78" text-anchor="middle" font-family="Pretendard, sans-serif" font-size="9" letter-spacing="3" fill="#c9a96b">HANGUL CAFE</text>' +
+      '<text x="450" y="78" text-anchor="middle" font-family="Pretendard, sans-serif" font-size="9" letter-spacing="3" fill="#c9a96b">韩语咖啡馆</text>' +
       '</g>' +
       // counter
       '<g class="cafe-base">' +
@@ -95,7 +95,7 @@
       '<rect x="548" y="292" width="312" height="14" rx="6" fill="#8a5b34"/>' +
       '<rect x="570" y="330" width="268" height="6" rx="3" fill="#c9a16f" opacity=".7"/>' +
       '<rect x="612" y="342" width="46" height="22" rx="3" fill="#f3e6d1"/>' +
-      '<text x="635" y="357" text-anchor="middle" font-size="8" fill="#8a5b34" font-family="sans-serif">MENU</text>' +
+      '<text x="635" y="357" text-anchor="middle" font-size="8" fill="#8a5b34" font-family="sans-serif">菜单</text>' +
       '</g>' +
       // menu board (base)
       '<g class="cafe-base">' +
@@ -189,7 +189,7 @@
       '</g>' +
       // level badge
       '<g class="cafe-base">' +
-      '<rect x="700" y="40" width="70" height="34" rx="8" fill="#2f2a24"/><text x="735" y="62" text-anchor="middle" font-family="sans-serif" font-size="13" font-weight="700" fill="#f4dfb8">Lv ' + level + '</text>' +
+      '<rect x="700" y="40" width="70" height="34" rx="8" fill="#2f2a24"/><text x="735" y="62" text-anchor="middle" font-family="sans-serif" font-size="13" font-weight="700" fill="#f4dfb8">等级 ' + level + '</text>' +
       '</g>' +
       '</svg>' +
       '<div class="cafe-vignette"></div>' +

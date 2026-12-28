@@ -942,8 +942,8 @@
   "source_file": "014.mp3",
   "word": "강",
   "romanization": "gang",
-  "hanja": "",
-  "hanja_simplified": "",
+  "hanja": "江",
+  "hanja_simplified": "江",
   "hanja_candidates": [],
   "meaning_zh": "河",
   "alt_meanings": [],
@@ -994,7 +994,7 @@
   "source_file": "014.mp3",
   "word": "강하다",
   "romanization": "ganghada",
-  "hanja": "强",
+  "hanja": "強",
   "hanja_simplified": "强",
   "hanja_candidates": [
    "强",
@@ -2225,11 +2225,11 @@
   "hanja": "姑母",
   "hanja_simplified": "姑母",
   "hanja_candidates": [],
-  "meaning_zh": "阿姨",
+  "meaning_zh": "姑妈",
   "alt_meanings": [],
   "example_ko": "제 고모는 어제 결혼했어요.",
   "example_romanization": "je gomoneun eoje gyeolhonhaesseoyo.",
-  "example_zh": "我姨妈昨天结婚了。",
+  "example_zh": "我姑妈昨天结婚了。",
   "meaning_source": "translation",
   "word_source": "example",
   "confidence": "high",
@@ -2251,11 +2251,11 @@
   "hanja": "苦悶",
   "hanja_simplified": "苦闷",
   "hanja_candidates": [],
-  "meaning_zh": "担心",
+  "meaning_zh": "苦恼",
   "alt_meanings": [],
   "example_ko": "성적 때문에 고민을 많이 했어요.",
   "example_romanization": "seongjeok ttaemune gomineul mani haesseoyo.",
-  "example_zh": "我非常担心我的成绩。",
+  "example_zh": "我很为成绩苦恼。",
   "meaning_source": "translation",
   "word_source": "whisper",
   "confidence": "high",
@@ -2672,8 +2672,8 @@
   "source_file": "022.mp3",
   "word": "공항",
   "romanization": "gonghang",
-  "hanja": "",
-  "hanja_simplified": "",
+  "hanja": "空港",
+  "hanja_simplified": "空港",
   "hanja_candidates": [],
   "meaning_zh": "机场",
   "alt_meanings": [],
@@ -2750,13 +2750,13 @@
   "source_file": "023.mp3",
   "word": "과자",
   "romanization": "gwaja",
-  "hanja": "果子",
+  "hanja": "菓子",
   "hanja_simplified": "果子",
   "hanja_candidates": [
    "菓子",
    "果子"
   ],
-  "meaning_zh": "小吃",
+  "meaning_zh": "零食；点心",
   "alt_meanings": [],
   "example_ko": "이 과자를 먹어도 괜찮아요?",
   "example_romanization": "i gwajareul meogeodo gwaenchanayo?",
@@ -3084,8 +3084,8 @@
   "source_file": "024.mp3",
   "word": "교통비",
   "romanization": "gyotongbi",
-  "hanja": "交通",
-  "hanja_simplified": "交通",
+  "hanja": "交通費",
+  "hanja_simplified": "交通费",
   "hanja_candidates": [],
   "meaning_zh": "交通费",
   "alt_meanings": [],
@@ -3181,7 +3181,7 @@
   "alt_meanings": [],
   "example_ko": "제주도에서 여기저기 구경했어요.",
   "example_romanization": "jejudoeseo yeogijeogi gugyeonghaesseoyo.",
-  "example_zh": "我环顾济州岛。",
+  "example_zh": "我在济州岛到处逛了逛。",
   "meaning_source": "audio",
   "word_source": "whisper",
   "confidence": "high",
@@ -3193,9 +3193,7 @@
    "word_end": 2.97,
    "example_start": 7.72
   },
-  "flags": [
-   "meaning_unverified"
-  ]
+  "flags": []
  },
  {
   "id": "025-02",
@@ -3521,8 +3519,8 @@
   "source_file": "026.mp3",
   "word": "권",
   "romanization": "gwon",
-  "hanja": "",
-  "hanja_simplified": "",
+  "hanja": "卷",
+  "hanja_simplified": "卷",
   "hanja_candidates": [],
   "meaning_zh": "本；册",
   "alt_meanings": [],
@@ -3722,7 +3720,7 @@
   "alt_meanings": [],
   "example_ko": "그거는 수영 씨의 한국어 책이에요.",
   "example_romanization": "geugeoneun suyeong ssiui hangugeo chaegieyo.",
-  "example_zh": "那是Suying的韩文书。",
+  "example_zh": "那是秀英的韩语书。",
   "meaning_source": "translation",
   "word_source": "burst_ko",
   "confidence": "high",
@@ -3774,7 +3772,7 @@
   "alt_meanings": [],
   "example_ko": "그곳은 일곱 시에 문을 열어요.",
   "example_romanization": "geugoseun ilgop sie muneul yeoreoyo.",
-  "example_zh": "七点钟开门。",
+  "example_zh": "那个地方七点开门。",
   "meaning_source": "audio",
   "word_source": "whisper",
   "confidence": "high",
@@ -3786,9 +3784,7 @@
    "word_end": 52.86,
    "example_start": 55.18
   },
-  "flags": [
-   "meaning_unverified"
-  ]
+  "flags": []
  },
  {
   "id": "027-08",
@@ -3908,7 +3904,7 @@
   "alt_meanings": [],
   "example_ko": "그때 같이 숙제를 해요.",
   "example_romanization": "geuttae gati sukjereul haeyo.",
-  "example_zh": "然后我们一起做作业。",
+  "example_zh": "那时我们一起做作业。",
   "meaning_source": "audio",
   "word_source": "burst_ko",
   "confidence": "high",
@@ -3920,9 +3916,7 @@
    "word_end": 30.16,
    "example_start": 33.48
   },
-  "flags": [
-   "meaning_unverified"
-  ]
+  "flags": []
  },
  {
   "id": "028-05",
@@ -4808,8 +4802,8 @@
   "source_file": "033.mp3",
   "word": "기사",
   "romanization": "gisa",
-  "hanja": "",
-  "hanja_simplified": "",
+  "hanja": "技士",
+  "hanja_simplified": "技士",
   "hanja_candidates": [],
   "meaning_zh": "司机",
   "alt_meanings": [],
@@ -4863,7 +4857,7 @@
   "hanja": "氣溫",
   "hanja_simplified": "气温",
   "hanja_candidates": [],
-  "meaning_zh": "温度",
+  "meaning_zh": "气温",
   "alt_meanings": [],
   "example_ko": "해안은 사막보다 낮과 밤의 기온 변화가 적어요.",
   "example_romanization": "haeaneun samakboda natgwa bamui gion byeonhwaga jeogeoyo.",
@@ -5346,7 +5340,7 @@
   "alt_meanings": [],
   "example_ko": "가격을 깎지 마세요.",
   "example_romanization": "gagyeogeul kkakji maseyo.",
-  "example_zh": "不要降价。干净的。干净的。",
+  "example_zh": "不要讲价。",
   "meaning_source": "audio",
   "word_source": "whisper",
   "confidence": "high",
@@ -5358,9 +5352,7 @@
    "word_end": 55.48,
    "example_start": 60.06
   },
-  "flags": [
-   "meaning_unverified"
-  ]
+  "flags": []
  },
  {
   "id": "035-08",
@@ -6069,7 +6061,7 @@
   "alt_meanings": [],
   "example_ko": "아침에 목소리가 안 나와요.",
   "example_romanization": "achime moksoriga an nawayo.",
-  "example_zh": "早上我听不到自己的声音。",
+  "example_zh": "早上发不出声音。",
   "meaning_source": "translation",
   "word_source": "whisper",
   "confidence": "high",
@@ -6081,9 +6073,7 @@
    "word_end": 3.29,
    "example_start": 5.41
   },
-  "flags": [
-   "meaning_unverified"
-  ]
+  "flags": []
  },
  {
   "id": "041-02",
@@ -6149,7 +6139,7 @@
   "alt_meanings": [],
   "example_ko": "목감기 증상이 나타났어요.",
   "example_romanization": "mokgamgi jeungsangi natanasseoyo.",
-  "example_zh": "我有喉咙痛的症状。",
+  "example_zh": "出现了喉咙痛的症状。",
   "meaning_source": "translation",
   "word_source": "whisper",
   "confidence": "high",
@@ -6161,9 +6151,7 @@
    "word_end": 28.47,
    "example_start": 33.76
   },
-  "flags": [
-   "meaning_unverified"
-  ]
+  "flags": []
  },
  {
   "id": "041-05",
@@ -7658,11 +7646,11 @@
   "hanja": "",
   "hanja_simplified": "",
   "hanja_candidates": [],
-  "meaning_zh": "玩耍",
+  "meaning_zh": "游戏；玩乐",
   "alt_meanings": [],
   "example_ko": "저는 놀이기구를 타기 위해 20분 기다렸어요.",
   "example_romanization": "jeoneun norigigureul tagi wihae 20bun gidaryeosseoyo.",
-  "example_zh": "我等了20分钟才上车。",
+  "example_zh": "为了坐游乐设施等了20分钟。",
   "meaning_source": "audio",
   "word_source": "burst_ko",
   "confidence": "high",
@@ -7674,9 +7662,7 @@
    "word_end": 36.77,
    "example_start": 41.75
   },
-  "flags": [
-   "meaning_unverified"
-  ]
+  "flags": []
  },
  {
   "id": "048-06",
@@ -7738,7 +7724,7 @@
   "hanja": "氣溫",
   "hanja_simplified": "气温",
   "hanja_candidates": [],
-  "meaning_zh": "温度",
+  "meaning_zh": "气温",
   "alt_meanings": [],
   "example_ko": "여름 기온이 높아요.",
   "example_romanization": "yeoreum gioni nopayo.",
@@ -7974,11 +7960,11 @@
   "hanja": "",
   "hanja_simplified": "",
   "hanja_candidates": [],
-  "meaning_zh": "经常",
+  "meaning_zh": "总是；一直",
   "alt_meanings": [],
   "example_ko": "맛있는 음식도 늘 먹으면 싫어요.",
   "example_romanization": "masitneun eumsikdo neul meogeumyeon sireoyo.",
-  "example_zh": "我讨厌一直吃美味的食物。",
+  "example_zh": "再好吃的东西，如果一直吃也会腻。",
   "meaning_source": "audio",
   "word_source": "whisper",
   "confidence": "high",
@@ -7991,7 +7977,6 @@
    "example_start": 6.19
   },
   "flags": [
-   "meaning_unverified",
    "short_word"
   ]
  },
@@ -8059,7 +8044,7 @@
   "alt_meanings": [],
   "example_ko": "방세를 늦게 해드려서 죄송합니다.",
   "example_romanization": "bangsereul neutge haedeuryeoseo joesonghapnida.",
-  "example_zh": "很抱歉你迟交房租了。",
+  "example_zh": "抱歉房租交晚了。",
   "meaning_source": "audio",
   "word_source": "whisper",
   "confidence": "high",
@@ -8071,9 +8056,7 @@
    "word_end": 26.97,
    "example_start": 31.18
   },
-  "flags": [
-   "meaning_unverified"
-  ]
+  "flags": []
  },
  {
   "id": "050-05",
@@ -8795,8 +8778,8 @@
   "source_file": "055.mp3",
   "word": "대",
   "romanization": "dae",
-  "hanja": "",
-  "hanja_simplified": "",
+  "hanja": "臺",
+  "hanja_simplified": "台",
   "hanja_candidates": [],
   "meaning_zh": "辆",
   "alt_meanings": [],
@@ -8904,11 +8887,11 @@
   "hanja": "代理",
   "hanja_simplified": "代理",
   "hanja_candidates": [],
-  "meaning_zh": "副",
+  "meaning_zh": "代理（职务）",
   "alt_meanings": [],
   "example_ko": "김대리는 회사에서 가장 예의가 바른 사람이다.",
   "example_romanization": "gimdaerineun hoesaeseo gajang yeuiga bareun saramida.",
-  "example_zh": "金副经理是公司里最有礼貌的人。",
+  "example_zh": "金代理是公司里最有礼貌的人。",
   "meaning_source": "translation",
   "word_source": "whisper",
   "confidence": "high",
@@ -9092,7 +9075,7 @@
   "hanja": "大學院",
   "hanja_simplified": "大学院",
   "hanja_candidates": [],
-  "meaning_zh": "研究所",
+  "meaning_zh": "研究生院",
   "alt_meanings": [],
   "example_ko": "그는 대학원 석사학위를 받았어요.",
   "example_romanization": "geuneun daehagwon seoksahagwireul badasseoyo.",
@@ -9718,11 +9701,11 @@
   "hanja": "同生",
   "hanja_simplified": "同生",
   "hanja_candidates": [],
-  "meaning_zh": "弟弟",
+  "meaning_zh": "弟弟；妹妹",
   "alt_meanings": [],
   "example_ko": "동생은 부모님께 선물 드렸어요.",
   "example_romanization": "dongsaengeun bumonimkke seonmul deuryeosseoyo.",
-  "example_zh": "我弟弟把它作为礼物送给了他的父母。",
+  "example_zh": "弟弟把礼物送给了父母。",
   "meaning_source": "translation",
   "word_source": "whisper",
   "confidence": "high",
@@ -10149,7 +10132,7 @@
   "alt_meanings": [],
   "example_ko": "드디어 우리가 집에 왔어요.",
   "example_romanization": "deudieo uriga jibe wasseoyo.",
-  "example_zh": "最后我们回到家了。",
+  "example_zh": "我们终于到家了。",
   "meaning_source": "audio",
   "word_source": "whisper",
   "confidence": "high",
@@ -10161,9 +10144,7 @@
    "word_end": 45.3,
    "example_start": 47.77
   },
-  "flags": [
-   "meaning_unverified"
-  ]
+  "flags": []
  },
  {
   "id": "061-07",
@@ -11150,7 +11131,7 @@
   "alt_meanings": [],
   "example_ko": "신촌에서 친구를 만났어요.",
   "example_romanization": "sinchoneseo chingureul mannasseoyo.",
-  "example_zh": "我在新村认识了一个朋友。",
+  "example_zh": "我在新村见到了朋友。",
   "meaning_source": "translation",
   "word_source": "whisper",
   "confidence": "high",
@@ -11162,9 +11143,7 @@
    "word_end": 3.12,
    "example_start": 5.16
   },
-  "flags": [
-   "meaning_unverified"
-  ]
+  "flags": []
  },
  {
   "id": "069-02",
@@ -11225,7 +11204,7 @@
   "source_file": "069.mp3",
   "word": "만화",
   "romanization": "manhwa",
-  "hanja": "漫畵",
+  "hanja": "漫畫",
   "hanja_simplified": "漫画",
   "hanja_candidates": [
    "漫畵",
@@ -11977,11 +11956,11 @@
   "hanja": "",
   "hanja_simplified": "",
   "hanja_candidates": [],
-  "meaning_zh": "酷的",
+  "meaning_zh": "帅气的；有型的",
   "alt_meanings": [],
   "example_ko": "이 흰 셔츠는 편하고 멋있어요.",
   "example_romanization": "i huin syeocheuneun pyeonhago meosisseoyo.",
-  "example_zh": "这件白衬衫舒适又凉爽。",
+  "example_zh": "这件白衬衫既舒服又帅气。",
   "meaning_source": "audio",
   "word_source": "whisper",
   "confidence": "high",
@@ -11993,9 +11972,7 @@
    "word_end": 69.41,
    "example_start": 75.02
   },
-  "flags": [
-   "meaning_unverified"
-  ]
+  "flags": []
  },
  {
   "id": "073-01",
@@ -13613,8 +13590,8 @@
   "source_file": "081.mp3",
   "word": "선물",
   "romanization": "seonmul",
-  "hanja": "先物",
-  "hanja_simplified": "先物",
+  "hanja": "膳物",
+  "hanja_simplified": "膳物",
   "hanja_candidates": [
    "膳物",
    "先物"
@@ -14412,8 +14389,8 @@
   "source_file": "085.mp3",
   "word": "벽",
   "romanization": "byeok",
-  "hanja": "",
-  "hanja_simplified": "",
+  "hanja": "壁",
+  "hanja_simplified": "壁",
   "hanja_candidates": [],
   "meaning_zh": "在墙上",
   "alt_meanings": [],
@@ -14464,8 +14441,8 @@
   "source_file": "085.mp3",
   "word": "병",
   "romanization": "byeong",
-  "hanja": "",
-  "hanja_simplified": "",
+  "hanja": "甁",
+  "hanja_simplified": "瓶",
   "hanja_candidates": [],
   "meaning_zh": "瓶",
   "alt_meanings": [],
@@ -14706,7 +14683,7 @@
   "hanja": "",
   "hanja_simplified": "",
   "hanja_candidates": [],
-  "meaning_zh": "炒",
+  "meaning_zh": "炒；烘焙",
   "alt_meanings": [],
   "example_ko": "약한 불로 커피콩을 볶았어요.",
   "example_romanization": "yakhan bulro keopikongeul bokkasseoyo.",
@@ -14722,9 +14699,7 @@
    "word_end": 72.28,
    "example_start": 75.24
   },
-  "flags": [
-   "meaning_unverified"
-  ]
+  "flags": []
  },
  {
   "id": "087-01",
@@ -15025,8 +15000,8 @@
   "source_file": "088.mp3",
   "word": "부자",
   "romanization": "buja",
-  "hanja": "",
-  "hanja_simplified": "",
+  "hanja": "富者",
+  "hanja_simplified": "富者",
   "hanja_candidates": [],
   "meaning_zh": "有钱人",
   "alt_meanings": [],
@@ -15810,7 +15785,7 @@
   "alt_meanings": [],
   "example_ko": "다음 사거리에서 우회전하세요.",
   "example_romanization": "daeum sageorieseo uhoejeonhaseyo.",
-  "example_zh": "路口，路口，Siege Looker，在下一个路口右转。",
+  "example_zh": "请在下一个路口右转。",
   "meaning_source": "translation",
   "word_source": "burst_ko",
   "confidence": "high",
@@ -16152,14 +16127,14 @@
   "source_file": "093.mp3",
   "word": "사장",
   "romanization": "sajang",
-  "hanja": "",
-  "hanja_simplified": "",
+  "hanja": "社長",
+  "hanja_simplified": "社长",
   "hanja_candidates": [],
-  "meaning_zh": "总统",
+  "meaning_zh": "社长；总经理",
   "alt_meanings": [],
   "example_ko": "그녀는 사장의 셋째 딸이에요.",
   "example_romanization": "geunyeoneun sajangui setjjae ttarieyo.",
-  "example_zh": "她是总统的第三个女儿。",
+  "example_zh": "她是社长的第三个女儿。",
   "meaning_source": "translation",
   "word_source": "whisper",
   "confidence": "high",
@@ -16791,7 +16766,7 @@
   "alt_meanings": [],
   "example_ko": "샐러드 샐러드 샤라 토마토와 상추로 샐러드를 만들어요",
   "example_romanization": "saelreodeu saelreodeu syara tomatowa sangchuro saelreodeureul mandeureoyo",
-  "example_zh": "沙拉 Salad Shara 用西红柿和生菜制作沙拉。",
+  "example_zh": "用西红柿和生菜制作沙拉。",
   "meaning_source": "translation",
   "word_source": "burst_ko",
   "confidence": "high",
@@ -17044,8 +17019,8 @@
   "source_file": "098.mp3",
   "word": "서류",
   "romanization": "seoryu",
-  "hanja": "",
-  "hanja_simplified": "",
+  "hanja": "書類",
+  "hanja_simplified": "书类",
   "hanja_candidates": [],
   "meaning_zh": "文档",
   "alt_meanings": [],
@@ -17200,8 +17175,8 @@
   "source_file": "098.mp3",
   "word": "선물",
   "romanization": "seonmul",
-  "hanja": "先物",
-  "hanja_simplified": "先物",
+  "hanja": "膳物",
+  "hanja_simplified": "膳物",
   "hanja_candidates": [
    "膳物",
    "先物"
@@ -17444,14 +17419,14 @@
   "source_file": "100.mp3",
   "word": "성",
   "romanization": "seong",
-  "hanja": "",
-  "hanja_simplified": "",
+  "hanja": "姓",
+  "hanja_simplified": "姓",
   "hanja_candidates": [],
   "meaning_zh": "姓",
   "alt_meanings": [],
   "example_ko": "여러분 나라에는 어떤 성과 이름이 많습니까?",
   "example_romanization": "yeoreobun naraeneun eotteon seonggwa ireumi mansseupnikka?",
-  "example_zh": "你们国家有哪些名字？",
+  "example_zh": "你们国家有哪些姓氏和名字？",
   "meaning_source": "audio",
   "word_source": "burst_ko",
   "confidence": "high",
@@ -17464,7 +17439,6 @@
    "example_start": 7.32
   },
   "flags": [
-   "meaning_unverified",
    "short_word"
   ]
  },
@@ -17634,11 +17608,11 @@
   "hanja": "洗濯所",
   "hanja_simplified": "洗濯所",
   "hanja_candidates": [],
-  "meaning_zh": "干洗店",
+  "meaning_zh": "洗衣店",
   "alt_meanings": [],
   "example_ko": "지난주에 양복을 세탁소에 맡겼어요.",
   "example_romanization": "jinanjue yangbogeul setaksoe matgyeosseoyo.",
-  "example_zh": "上周我把西装带到了干洗店。",
+  "example_zh": "上周我把西装送到了洗衣店。",
   "meaning_source": "audio",
   "word_source": "whisper",
   "confidence": "high",
@@ -18284,13 +18258,13 @@
   "source_file": "104.mp3",
   "word": "수업",
   "romanization": "sueop",
-  "hanja": "受業",
-  "hanja_simplified": "受业",
+  "hanja": "授業",
+  "hanja_simplified": "授业",
   "hanja_candidates": [
    "授業",
    "受業"
   ],
-  "meaning_zh": "上课",
+  "meaning_zh": "上课；课程",
   "alt_meanings": [],
   "example_ko": "보통 저녁 몇 시부터 몇 시까지 수업을 해요?",
   "example_romanization": "botong jeonyeok myeot sibuteo myeot sikkaji sueobeul haeyo?",
@@ -19332,8 +19306,8 @@
   "source_file": "108.mp3",
   "word": "시험",
   "romanization": "siheom",
-  "hanja": "",
-  "hanja_simplified": "",
+  "hanja": "試驗",
+  "hanja_simplified": "试验",
   "hanja_candidates": [],
   "meaning_zh": "考试",
   "alt_meanings": [],
@@ -19387,7 +19361,7 @@
   "hanja": "食事",
   "hanja_simplified": "食事",
   "hanja_candidates": [],
-  "meaning_zh": "饭用餐",
+  "meaning_zh": "用餐",
   "alt_meanings": [],
   "example_ko": "아침 식사의 중요성을 알아요.",
   "example_romanization": "achim siksaui jungyoseongeul arayo.",
@@ -19622,8 +19596,8 @@
   "source_file": "110.mp3",
   "word": "실례",
   "romanization": "silrye",
-  "hanja": "",
-  "hanja_simplified": "",
+  "hanja": "失禮",
+  "hanja_simplified": "失礼",
   "hanja_candidates": [],
   "meaning_zh": "失礼；打扰",
   "alt_meanings": [],
@@ -20116,7 +20090,7 @@
   "alt_meanings": [],
   "example_ko": "아까 그를 만났어요.",
   "example_romanization": "akka geureul mannasseoyo.",
-  "example_zh": "我很早就认识他了。",
+  "example_zh": "刚才见到他了。",
   "meaning_source": "audio",
   "word_source": "burst_ko",
   "confidence": "high",
@@ -20128,9 +20102,7 @@
    "word_end": 21.77,
    "example_start": 23.74
   },
-  "flags": [
-   "meaning_unverified"
-  ]
+  "flags": []
  },
  {
   "id": "114-04",
@@ -20941,7 +20913,7 @@
   "alt_meanings": [],
   "example_ko": "병원 입구에 메르스 관련 안내문이 있어요.",
   "example_romanization": "byeongwon ipgue mereuseu gwanryeon annaemuni isseoyo.",
-  "example_zh": "医院门口贴有关于MERS的告示。",
+  "example_zh": "医院门口贴有关于中东呼吸综合征（MERS）的告示。",
   "meaning_source": "audio",
   "word_source": "whisper",
   "confidence": "high",
@@ -21023,7 +20995,7 @@
   "alt_meanings": [],
   "example_ko": "할머니, 안녕하세요?",
   "example_romanization": "halmeoni, annyeonghaseyo?",
-  "example_zh": "喂，奶奶？",
+  "example_zh": "奶奶，您好！",
   "meaning_source": "translation",
   "word_source": "whisper",
   "confidence": "high",
@@ -21035,9 +21007,7 @@
    "word_end": 6.46,
    "example_start": 7.26
   },
-  "flags": [
-   "meaning_unverified"
-  ]
+  "flags": []
  },
  {
   "id": "119-03",
@@ -21396,11 +21366,11 @@
   "hanja": "約束",
   "hanja_simplified": "约束",
   "hanja_candidates": [],
-  "meaning_zh": "约束",
+  "meaning_zh": "约定",
   "alt_meanings": [],
   "example_ko": "저는 약속 시간보다 일찍 왔어요.",
   "example_romanization": "jeoneun yaksok siganboda iljjik wasseoyo.",
-  "example_zh": "我比预约时间来得早。",
+  "example_zh": "我比约定时间来得早。",
   "meaning_source": "audio",
   "word_source": "whisper",
   "confidence": "high",
@@ -22295,8 +22265,8 @@
   "source_file": "125.mp3",
   "word": "여권",
   "romanization": "yeogwon",
-  "hanja": "",
-  "hanja_simplified": "",
+  "hanja": "旅券",
+  "hanja_simplified": "旅券",
   "hanja_candidates": [],
   "meaning_zh": "护照",
   "alt_meanings": [],
@@ -22981,8 +22951,8 @@
   "source_file": "128.mp3",
   "word": "엽서",
   "romanization": "yeopseo",
-  "hanja": "",
-  "hanja_simplified": "",
+  "hanja": "葉書",
+  "hanja_simplified": "叶书",
   "hanja_candidates": [],
   "meaning_zh": "明信片",
   "alt_meanings": [],
@@ -23018,7 +22988,7 @@
   "alt_meanings": [],
   "example_ko": "0점은 0점에 속된 말입니다.",
   "example_romanization": "0jeomeun 0jeome sokdoen maripnida.",
-  "example_zh": "0分指的是0分。",
+  "example_zh": "0 分就是零分。",
   "meaning_source": "translation",
   "word_source": "whisper",
   "confidence": "high",
@@ -23032,7 +23002,6 @@
   },
   "flags": [
    "word_not_in_example",
-   "meaning_unverified",
    "short_word"
   ]
  },
@@ -23150,8 +23119,8 @@
   "source_file": "128.mp3",
   "word": "영화",
   "romanization": "yeonghwa",
-  "hanja": "",
-  "hanja_simplified": "",
+  "hanja": "映畫",
+  "hanja_simplified": "映画",
   "hanja_candidates": [],
   "meaning_zh": "电影",
   "alt_meanings": [],
@@ -23176,8 +23145,8 @@
   "source_file": "129.mp3",
   "word": "영화관",
   "romanization": "yeonghwagwan",
-  "hanja": "",
-  "hanja_simplified": "",
+  "hanja": "映畫館",
+  "hanja_simplified": "映画馆",
   "hanja_candidates": [],
   "meaning_zh": "电影院",
   "alt_meanings": [],
@@ -23555,7 +23524,7 @@
   "hanja": "時間",
   "hanja_simplified": "时间",
   "hanja_candidates": [],
-  "meaning_zh": "小时",
+  "meaning_zh": "时间",
   "alt_meanings": [],
   "example_ko": "시간이 오래 걸리겠어요?",
   "example_romanization": "sigani orae geolrigesseoyo?",
@@ -23820,11 +23789,11 @@
   "hanja": "午前",
   "hanja_simplified": "午前",
   "hanja_candidates": [],
-  "meaning_zh": "早晨",
+  "meaning_zh": "上午",
   "alt_meanings": [],
   "example_ko": "오늘 오전에 비가 많이 왔어요.",
   "example_romanization": "oneul ojeone biga mani wasseoyo.",
-  "example_zh": "今天早上下了很大的雨。",
+  "example_zh": "今天上午下了很大的雨。",
   "meaning_source": "translation",
   "word_source": "whisper",
   "confidence": "high",
@@ -24032,7 +24001,7 @@
   "alt_meanings": [],
   "example_ko": "그는 흰색 와이 셔츠를 입었어요.",
   "example_romanization": "geuneun huinsaek wai syeocheureul ibeosseoyo.",
-  "example_zh": "他穿着一件白色的Y衬衫。",
+  "example_zh": "他穿着一件白色衬衫。",
   "meaning_source": "audio",
   "word_source": "whisper",
   "confidence": "high",
@@ -24190,7 +24159,7 @@
   "alt_meanings": [],
   "example_ko": "외삼촌은 지금 해외에서 출장해요.",
   "example_romanization": "oesamchoneun jigeum haeoeeseo chuljanghaeyo.",
-  "example_zh": "我叔叔目前正在海外出差。",
+  "example_zh": "我舅舅目前正在海外出差。",
   "meaning_source": "audio",
   "word_source": "whisper",
   "confidence": "high",
@@ -24202,9 +24171,7 @@
    "word_end": 59.89,
    "example_start": 62.12
   },
-  "flags": [
-   "meaning_unverified"
-  ]
+  "flags": []
  },
  {
   "id": "133-08",
@@ -24240,7 +24207,7 @@
   "hanja": "外出",
   "hanja_simplified": "外出",
   "hanja_candidates": [],
-  "meaning_zh": "退出",
+  "meaning_zh": "外出",
   "alt_meanings": [],
   "example_ko": "외출을 준비하고 있어요.",
   "example_romanization": "oechureul junbihago isseoyo.",
@@ -24851,7 +24818,7 @@
   "hanja": "運轉者",
   "hanja_simplified": "运转者",
   "hanja_candidates": [],
-  "meaning_zh": "操作员",
+  "meaning_zh": "驾驶员",
   "alt_meanings": [],
   "example_ko": "운전자 보험과 자동차 보험의 차이점이 뭐예요?",
   "example_romanization": "unjeonja boheomgwa jadongcha boheomui chaijeomi mwoyeyo?",
@@ -24952,8 +24919,8 @@
   "source_file": "137.mp3",
   "word": "원",
   "romanization": "won",
-  "hanja": "元",
-  "hanja_simplified": "元",
+  "hanja": "圓",
+  "hanja_simplified": "圆",
   "hanja_candidates": [
    "圓",
    "元",
@@ -25494,10 +25461,10 @@
   "source_file": "140.mp3",
   "word": "이",
   "romanization": "i",
-  "hanja": "",
-  "hanja_simplified": "",
+  "hanja": "齒",
+  "hanja_simplified": "齿",
   "hanja_candidates": [],
-  "meaning_zh": "这",
+  "meaning_zh": "牙齿",
   "alt_meanings": [],
   "example_ko": "식사 후에 이를 닦아요. 좋은 습관이에요.",
   "example_romanization": "siksa hue ireul dakkayo. joeun seupgwanieyo.",
@@ -25715,7 +25682,7 @@
   "alt_meanings": [],
   "example_ko": "지금 이때 아니면 할 수 없어요.",
   "example_romanization": "jigeum ittae animyeon hal su eopseoyo.",
-  "example_zh": "我现在做不到。",
+  "example_zh": "现在不做就没机会了。",
   "meaning_source": "audio",
   "word_source": "whisper",
   "confidence": "high",
@@ -25727,9 +25694,7 @@
    "word_end": 2.87,
    "example_start": 5.88
   },
-  "flags": [
-   "meaning_unverified"
-  ]
+  "flags": []
  },
  {
   "id": "141-02",
@@ -25817,11 +25782,11 @@
   "hanja": "姨母",
   "hanja_simplified": "姨母",
   "hanja_candidates": [],
-  "meaning_zh": "阿姨",
+  "meaning_zh": "姨妈",
   "alt_meanings": [],
   "example_ko": "제 이모가 정말 한국 음식을 좋아해요.",
   "example_romanization": "je imoga jeongmal hanguk eumsigeul joahaeyo.",
-  "example_zh": "我阿姨非常喜欢韩国菜。",
+  "example_zh": "我姨妈非常喜欢韩国菜。",
   "meaning_source": "translation",
   "word_source": "whisper",
   "confidence": "high",
@@ -26250,7 +26215,7 @@
   "hanja": "日本語",
   "hanja_simplified": "日本语",
   "hanja_candidates": [],
-  "meaning_zh": "日本人",
+  "meaning_zh": "日语",
   "alt_meanings": [],
   "example_ko": "저는 일본어 공부를 시작할 거예요.",
   "example_romanization": "jeoneun ilboneo gongbureul sijakhal geoyeyo.",
@@ -26846,7 +26811,7 @@
   "alt_meanings": [],
   "example_ko": "다 먹어도 먼저 자리에서 일어나지 마세요.",
   "example_romanization": "da meogeodo meonjeo jarieseo ireonaji maseyo.",
-  "example_zh": "即使吃完饭，也不要先起床。",
+  "example_zh": "吃完饭也不要先离开座位。",
   "meaning_source": "translation",
   "word_source": "whisper",
   "confidence": "high",
@@ -26858,9 +26823,7 @@
    "word_end": 29.83,
    "example_start": 32.77
   },
-  "flags": [
-   "meaning_unverified"
-  ]
+  "flags": []
  },
  {
   "id": "146-05",
@@ -27155,8 +27118,8 @@
   "source_file": "147.mp3",
   "word": "잔",
   "romanization": "jan",
-  "hanja": "",
-  "hanja_simplified": "",
+  "hanja": "盞",
+  "hanja_simplified": "盏",
   "hanja_candidates": [],
   "meaning_zh": "杯",
   "alt_meanings": [],
@@ -28324,11 +28287,11 @@
    "整理",
    "定理"
   ],
-  "meaning_zh": "组织",
+  "meaning_zh": "整理",
   "alt_meanings": [],
   "example_ko": "서류를 번호대로 정리를 해서 보관해요",
   "example_romanization": "seoryureul beonhodaero jeongrireul haeseo bogwanhaeyo",
-  "example_zh": "按编号组织文档并存储它们。",
+  "example_zh": "按编号整理文件并保存。",
   "meaning_source": "translation",
   "word_source": "whisper",
   "confidence": "high",
@@ -28752,7 +28715,7 @@
   "alt_meanings": [],
   "example_ko": "종이의 이름을 쓰세요.",
   "example_romanization": "jongiui ireumeul sseuseyo.",
-  "example_zh": "写出论文的名称。",
+  "example_zh": "请写出纸张的名称。",
   "meaning_source": "translation",
   "word_source": "whisper",
   "confidence": "high",
@@ -28764,9 +28727,7 @@
    "word_end": 36.86,
    "example_start": 39.2
   },
-  "flags": [
-   "meaning_unverified"
-  ]
+  "flags": []
  },
  {
   "id": "155-06",
@@ -28780,7 +28741,7 @@
   "alt_meanings": [],
   "example_ko": "요즘 무슨 한국 노래가 좋아요?",
   "example_romanization": "yojeum museun hanguk noraega joayo?",
-  "example_zh": "最近你喜欢什么韩国歌曲？喜欢",
+  "example_zh": "最近你喜欢什么韩国歌曲？",
   "meaning_source": "audio",
   "word_source": "whisper",
   "confidence": "high",
@@ -28792,9 +28753,7 @@
    "word_end": 42.54,
    "example_start": 46.02
   },
-  "flags": [
-   "meaning_unverified"
-  ]
+  "flags": []
  },
  {
   "id": "155-07",
@@ -29151,7 +29110,7 @@
   "alt_meanings": [],
   "example_ko": "이번 주일에 주차장 공사를 해요.",
   "example_romanization": "ibeon juire juchajang gongsareul haeyo.",
-  "example_zh": "这周日我们正在施工停车场。",
+  "example_zh": "这个周日停车场施工。",
   "meaning_source": "audio",
   "word_source": "whisper",
   "confidence": "high",
@@ -29163,9 +29122,7 @@
    "word_end": 28.04,
    "example_start": 32.38
   },
-  "flags": [
-   "meaning_unverified"
-  ]
+  "flags": []
  },
  {
   "id": "157-05",
@@ -30567,7 +30524,7 @@
   "alt_meanings": [],
   "example_ko": "이 피자는 한 판에 오천 원이에요.",
   "example_romanization": "i pijaneun han pane ocheon wonieyo.",
-  "example_zh": "这个披萨每片售价5000韩元。",
+  "example_zh": "这个披萨一整张5000韩元。",
   "meaning_source": "translation",
   "word_source": "burst_ko",
   "confidence": "high",
@@ -30580,7 +30537,6 @@
    "example_start": 32.0
   },
   "flags": [
-   "meaning_unverified",
    "short_word"
   ]
  },
@@ -31531,7 +31487,7 @@
   "alt_meanings": [],
   "example_ko": "내 일처럼 친절하게 도와주셔서 고마워요.",
   "example_romanization": "nae ilcheoreom chinjeolhage dowajusyeoseo gomawoyo.",
-  "example_zh": "感谢您的善意帮助，就好像这是您自己的帮助一样。",
+  "example_zh": "感谢您像帮自己一样热心地帮助我。",
   "meaning_source": "audio",
   "word_source": "whisper",
   "confidence": "high",
@@ -31543,9 +31499,7 @@
    "word_end": 3.17,
    "example_start": 6.53
   },
-  "flags": [
-   "meaning_unverified"
-  ]
+  "flags": []
  },
  {
   "id": "170-02",
@@ -32943,11 +32897,11 @@
   "hanja": "便",
   "hanja_simplified": "便",
   "hanja_candidates": [],
-  "meaning_zh": "利舒",
+  "meaning_zh": "舒服；方便",
   "alt_meanings": [],
   "example_ko": "편한 자세로 앉아 있어요.",
   "example_romanization": "pyeonhan jasero anja isseoyo.",
-  "example_zh": "坐在一个舒适的位置。",
+  "example_zh": "舒服地坐着。",
   "meaning_source": "audio",
   "word_source": "whisper",
   "confidence": "high",
@@ -33003,7 +32957,7 @@
   "alt_meanings": [],
   "example_ko": "표, 표, 비행기 표를 예약하고 싶어요.",
   "example_romanization": "pyo, pyo, bihaenggi pyoreul yeyakhago sipeoyo.",
-  "example_zh": "我要订机票，机票，飞机票。",
+  "example_zh": "我想订机票。",
   "meaning_source": "audio",
   "word_source": "burst_ko",
   "confidence": "high",
@@ -33016,7 +32970,6 @@
    "example_start": 4.24
   },
   "flags": [
-   "meaning_unverified",
    "short_word"
   ]
  },
@@ -33683,8 +33636,8 @@
   "source_file": "183.mp3",
   "word": "한",
   "romanization": "han",
-  "hanja": "",
-  "hanja_simplified": "",
+  "hanja": "恨",
+  "hanja_simplified": "恨",
   "hanja_candidates": [],
   "meaning_zh": "恨",
   "alt_meanings": [],
@@ -33773,7 +33726,7 @@
   "hanja": "韓國語",
   "hanja_simplified": "韩国语",
   "hanja_candidates": [],
-  "meaning_zh": "韩国人",
+  "meaning_zh": "韩语",
   "alt_meanings": [],
   "example_ko": "오늘은 그녀가 한국어 공부를 시작한 첫날이에요.",
   "example_romanization": "oneureun geunyeoga hangugeo gongbureul sijakhan cheotnarieyo.",
@@ -33911,7 +33864,7 @@
   "alt_meanings": [],
   "example_ko": "고모는 할머니를 닮았어요.",
   "example_romanization": "gomoneun halmeonireul dalmasseoyo.",
-  "example_zh": "我的阿姨长得像我的祖母。",
+  "example_zh": "我姑妈长得像奶奶。",
   "meaning_source": "translation",
   "word_source": "whisper",
   "confidence": "high",
@@ -33923,9 +33876,7 @@
    "word_end": 59.29,
    "example_start": 61.26
   },
-  "flags": [
-   "meaning_unverified"
-  ]
+  "flags": []
  },
  {
   "id": "185-01",
@@ -34095,8 +34046,8 @@
   "source_file": "185.mp3",
   "word": "해외",
   "romanization": "haeoe",
-  "hanja": "海",
-  "hanja_simplified": "海",
+  "hanja": "海外",
+  "hanja_simplified": "海外",
   "hanja_candidates": [],
   "meaning_zh": "海外",
   "alt_meanings": [],
@@ -34179,8 +34130,8 @@
   "source_file": "186.mp3",
   "word": "행사",
   "romanization": "haengsa",
-  "hanja": "",
-  "hanja_simplified": "",
+  "hanja": "行事",
+  "hanja_simplified": "行事",
   "hanja_candidates": [],
   "meaning_zh": "活动",
   "alt_meanings": [],
@@ -34295,11 +34246,11 @@
    "形",
    "型"
   ],
-  "meaning_zh": "兄弟",
+  "meaning_zh": "哥哥",
   "alt_meanings": [],
   "example_ko": "저는 형보다 더 잘 먹어요.",
   "example_romanization": "jeoneun hyeongboda deo jal meogeoyo.",
-  "example_zh": "我比我弟弟吃得好。",
+  "example_zh": "我比哥哥吃得多。",
   "meaning_source": "translation",
   "word_source": "burst_ko",
   "confidence": "high",
@@ -34348,8 +34299,8 @@
   "source_file": "186.mp3",
   "word": "호주",
   "romanization": "hoju",
-  "hanja": "",
-  "hanja_simplified": "",
+  "hanja": "濠洲",
+  "hanja_simplified": "濠洲",
   "hanja_candidates": [],
   "meaning_zh": "澳大利亚",
   "alt_meanings": [],
@@ -34377,11 +34328,11 @@
   "hanja": "",
   "hanja_simplified": "",
   "hanja_candidates": [],
-  "meaning_zh": "饭店",
+  "meaning_zh": "酒店",
   "alt_meanings": [],
   "example_ko": "그 호텔에서 하룻밤 묵을 거예요.",
   "example_romanization": "geu hotereseo harutbam mugeul geoyeyo.",
-  "example_zh": "我打算在那家旅馆住一晚。",
+  "example_zh": "我打算在那家酒店住一晚。",
   "meaning_source": "audio",
   "word_source": "whisper",
   "confidence": "high",
@@ -34393,9 +34344,7 @@
    "word_end": 2.77,
    "example_start": 4.82
   },
-  "flags": [
-   "meaning_unverified"
-  ]
+  "flags": []
  },
  {
   "id": "187-02",
@@ -34664,7 +34613,7 @@
   "alt_meanings": [],
   "example_ko": "저 이 근처에 화장실이 있어요?",
   "example_romanization": "jeo i geuncheoe hwajangsiri isseoyo?",
-  "example_zh": "这附近有浴室吗？",
+  "example_zh": "这附近有洗手间吗？",
   "meaning_source": "audio",
   "word_source": "whisper",
   "confidence": "high",
@@ -34676,9 +34625,7 @@
    "word_end": 20.11,
    "example_start": 21.8
   },
-  "flags": [
-   "meaning_unverified"
-  ]
+  "flags": []
  },
  {
   "id": "188-04",
@@ -34886,7 +34833,7 @@
   "alt_meanings": [],
   "example_ko": "회의 장소는 어디입니까?",
   "example_romanization": "hoeui jangsoneun eodiipnikka?",
-  "example_zh": "集合地点在哪里？",
+  "example_zh": "会议地点在哪里？",
   "meaning_source": "translation",
   "word_source": "whisper",
   "confidence": "high",
@@ -34898,9 +34845,7 @@
    "word_end": 21.42,
    "example_start": 23.16
   },
-  "flags": [
-   "meaning_unverified"
-  ]
+  "flags": []
  },
  {
   "id": "189-04",
@@ -35187,7 +35132,7 @@
   "alt_meanings": [],
   "example_ko": "남자는 여자보다 힘이세요.",
   "example_romanization": "namjaneun yeojaboda himiseyo.",
-  "example_zh": "男人比女人坚强。",
+  "example_zh": "男人比女人力气大。",
   "meaning_source": "translation",
   "word_source": "whisper",
   "confidence": "high",
@@ -35200,7 +35145,6 @@
    "example_start": 53.68
   },
   "flags": [
-   "meaning_unverified",
    "short_word"
   ]
  },
@@ -35212,11 +35156,11 @@
   "hanja": "",
   "hanja_simplified": "",
   "hanja_candidates": [],
-  "meaning_zh": "疲惫",
+  "meaning_zh": "辛苦；吃力",
   "alt_meanings": [],
   "example_ko": "회사 일이 아주 힘들었어요. 그래서 술을 좀 마셨어요.",
   "example_romanization": "hoesa iri aju himdeureosseoyo. geuraeseo sureul jom masyeosseoyo.",
-  "example_zh": "工作中的工作非常困难。所以我喝了一些酒。",
+  "example_zh": "公司的工作非常辛苦，所以我喝了一点酒。",
   "meaning_source": "audio",
   "word_source": "whisper",
   "confidence": "high",
@@ -35228,8 +35172,6 @@
    "word_end": 59.21,
    "example_start": 62.75
   },
-  "flags": [
-   "meaning_unverified"
-  ]
+  "flags": []
  }
 ]

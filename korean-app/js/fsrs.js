@@ -180,26 +180,26 @@
   }
 
   function formatInterval(days) {
-    if (!isFinite(days) || days <= 0) return "now";
+    if (!isFinite(days) || days <= 0) return "现在";
     var minutes = days * 1440;
-    if (minutes < 60) return Math.max(1, Math.round(minutes)) + "m";
+    if (minutes < 60) return Math.max(1, Math.round(minutes)) + "分钟";
     var hours = days * 24;
-    if (hours < 24) return Math.max(1, Math.round(hours)) + "h";
-    if (days < 30) return Math.round(days) + "d";
-    if (days < 365) return (days / 30).toFixed(days < 60 ? 1 : 0) + "mo";
-    return (days / 365).toFixed(days < 730 ? 1 : 0) + "y";
+    if (hours < 24) return Math.max(1, Math.round(hours)) + "小时";
+    if (days < 30) return Math.round(days) + "天";
+    if (days < 365) return (days / 30).toFixed(days < 60 ? 1 : 0) + "个月";
+    return (days / 365).toFixed(days < 730 ? 1 : 0) + "年";
   }
 
   function dueLabel(ts, now) {
     now = now || Date.now();
     var diff = ts - now;
-    if (diff <= 60000) return "now";
-    if (diff < 3600000) return Math.round(diff / 60000) + "m";
-    if (diff < DAY) return Math.round(diff / 3600000) + "h";
+    if (diff <= 60000) return "现在";
+    if (diff < 3600000) return Math.round(diff / 60000) + "分钟";
+    if (diff < DAY) return Math.round(diff / 3600000) + "小时";
     var days = diff / DAY;
-    if (days < 30) return Math.round(days) + "d";
-    if (days < 365) return Math.round(days / 30) + "mo";
-    return (days / 365).toFixed(1) + "y";
+    if (days < 30) return Math.round(days) + "天";
+    if (days < 365) return Math.round(days / 30) + "个月";
+    return (days / 365).toFixed(1) + "年";
   }
 
   return {
