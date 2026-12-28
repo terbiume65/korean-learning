@@ -18,6 +18,7 @@
     grammarSearch: "",
     grammarExercise: null,
     readerLevel: "all",
+    readerSearch: "",
     readerTranslation: false,
     readerLines: {},
     readerRate: 0.9,
@@ -1394,6 +1395,7 @@
           app.grammarExercise = null;
           app.grammarSearch = "";
           app.readerLevel = "all";
+          app.readerSearch = "";
           app.readerTranslation = false;
           app.readerLines = {};
           app.readerRate = 0.9;
@@ -1435,6 +1437,94 @@
     }, 0);
   }
 
+  function readerPlainText(text) {
+    return (text.lines || []).map(function (line) { return cleanMarkup(line.ko); }).join(" ");
+  }
+
+  function readerCharCount(text) {
+    return (text.lines || []).reduce(function (n, line) {
+      return n + cleanMarkup(line.ko).replace(/[\s.,!?'"~·…\-—:;()\[\]「」『』“”‘’<>]/g, "").length;
+    }, 0);
+  }
+
+  function readerTextChars(text) {
+    return text.chars || readerCharCount(text);
+  }
+
+  function readerTextWords(text) {
+    return text.words || readerWordCount(text);
+  }
+
+  function readerTopikType(id) {
+    if (!id) return null;
+    var types = window.TOPIK_TYPES || [];
+    for (var i = 0; i < types.length; i++) if (types[i].id === id) return types[i];
+    return null;
+  }
+
+  function readerStats() {
+    var read = 0, readChars = 0, totalChars = 0, readWords = 0;
+    var grammarRead = {}, vocabRead = {}, deckAll = {};
+    var deckMap = window.READER_DECK_WORDS || {};
+    READER_TEXTS.forEach(function (text) {
+      var chars = readerTextChars(text);
+      totalChars += chars;
+      var deckList = deckMap[text.id] || text.vocab || [];
+      deckList.forEach(function (w) { if (Deck.byWord[w]) deckAll[w] = true; });
+      if (!readerRead(text.id)) return;
+      read += 1;
+      readChars += chars;
+      readWords += readerTextWords(text);
+      (text.grammar || []).forEach(function (g) { grammarRead[g] = true; });
+      var met = deckMap[text.id];
+      if (met && met.length) {
+        met.forEach(function (w) { if (Deck.byWord[w]) vocabRead[w] = true; });
+      } else {
+        (text.vocab || []).forEach(function (w) { if (Deck.byWord[w]) vocabRead[w] = true; });
+      }
+    });
+    return {
+      read: read,
+      total: READER_TEXTS.length,
+      readChars: readChars,
+      totalChars: totalChars,
+      readWords: readWords,
+      grammarRead: Object.keys(grammarRead).length,
+      grammarTotal: GRAMMAR_ITEMS.length,
+      vocabRead: Object.keys(vocabRead).length,
+      deckCoverage: Object.keys(deckAll).length,
+      vocabTotal: Deck.count,
+    };
+  }
+
+  function readerLevelStats(levelId) {
+    var list = READER_TEXTS.filter(function (t) { return String(t.level) === String(levelId); });
+    var read = 0, chars = 0, words = 0, grammar = {};
+    list.forEach(function (t) {
+      chars += readerTextChars(t);
+      words += readerTextWords(t);
+      (t.grammar || []).forEach(function (g) { grammar[g] = true; });
+      if (readerRead(t.id)) read += 1;
+    });
+    return { total: list.length, read: read, chars: chars, words: words, grammar: Object.keys(grammar).length };
+  }
+
+  function readerMatchesQuery(text, q) {
+    if (!q) return true;
+    var hay = [
+      text.id, text.title, text.subtitle, text.summary, text.topic || "", text.genre || "",
+      readerPlainText(text),
+      (text.vocab || []).join(" "),
+    ].join(" ").toLowerCase();
+    if (hay.indexOf(q) >= 0) return true;
+    var ids = (text.grammar || []).join(" ").toLowerCase();
+    if (ids.indexOf(q) >= 0) return true;
+    return (text.grammar || []).some(function (id) {
+      var g = GI[id];
+      return g && ((g.title || "") + " " + (g.pattern || "") + " " + (g.summary || "")).toLowerCase().indexOf(q) >= 0;
+    });
+  }
+
   function readerWordInfo(word) {
     var res = resolveGloss(word);
     if (!res) return { word: word, rom: "", meaning: "", hanja: "" };
@@ -1461,54 +1551,119 @@
     return renderReaderIndex();
   }
 
+  function readerStageCardHtml(level) {
+    var st = readerLevelStats(level.id);
+    var p = pct(st.read, st.total);
+    var active = String(app.readerLevel) === String(level.id) && !(app.readerSearch || "").trim();
+    return (
+      '<button class="reader-stage-card reader-level-' + level.id + (active ? " active" : "") + '" data-action="reader-level" data-level="' + level.id + '">' +
+      '<div class="rs-top"><span class="reader-level-badge reader-level-' + level.id + '">L' + level.id + " · " + esc(level.en || level.name) + '</span><span class="rs-count">' + st.read + " / " + st.total + ' 篇</span></div>' +
+      '<h3>' + esc(level.en || level.name) + ' <small lang="ko">' + esc(level.name) + "</small></h3>" +
+      '<p class="rs-desc">' + esc(level.desc) + "</p>" +
+      '<p class="rs-focus"><strong>语法重点</strong> ' + esc(level.focus || "") + "</p>" +
+      '<div class="rs-bar"><div style="width:' + p + '%"></div></div>' +
+      '<div class="rs-foot"><span>' + st.chars.toLocaleString() + " 字 · " + st.grammar + ' 个语法点</span><span class="rs-cta">' + (st.total && st.read === st.total ? "已完成 ✓" : "查看 " + st.total + " 篇 →") + "</span></div>" +
+      "</button>"
+    );
+  }
+
+  function readerCardHtml(text) {
+    var level = readerLevelInfo(text.level);
+    var chars = readerTextChars(text);
+    var words = readerTextWords(text);
+    var minutes = Math.max(1, Math.round(words / 80));
+    var read = readerRead(text.id);
+    var tt = readerTopikType(text.topikType);
+    return (
+      '<a class="reader-card reader-level-' + text.level + '" href="#/reader/' + esc(text.id) + '">' +
+      '<div class="reader-card-top"><span class="reader-level-badge reader-level-' + text.level + '">L' + text.level + " · " + esc(level.en || level.name) + "</span>" + (read ? '<span class="pill mature">已读</span>' : "") + "</div>" +
+      '<div class="reader-card-mid"><div class="reader-card-icon" aria-hidden="true">' + esc(text.icon) + '</div><div class="reader-card-tags"><span class="reader-tag">' + esc(text.topic || "阅读") + "</span>" + (tt ? '<span class="reader-tag topik">' + esc(tt.name) + "</span>" : "") + "</div></div>" +
+      "<h3>" + esc(text.title) + "</h3>" +
+      '<p class="reader-card-sub">' + esc(text.subtitle) + "</p>" +
+      '<p class="reader-card-summary">' + esc(text.summary) + "</p>" +
+      '<div class="reader-card-meta"><span>' + chars.toLocaleString() + " 字</span><span>约 " + minutes + " 分钟</span><span>" + (text.grammar || []).length + " 个语法点</span><span>" + (text.vocab || []).length + " 个生词</span></div>" +
+      "</a>"
+    );
+  }
+
   function renderReaderIndex() {
-    var prog = Store.readingProgress(app.state);
+    var stats = readerStats();
     var next = readerNextText();
     var filter = app.readerLevel || "all";
-    var pct = prog.total ? Math.round((prog.read / prog.total) * 100) : 0;
-    var list = READER_TEXTS.filter(function (text) {
-      return filter === "all" || String(text.level) === String(filter);
-    });
-    var totalWords = READER_TEXTS.reduce(function (n, text) { return n + readerWordCount(text); }, 0);
-    var chips = [["all", "全部等级"]]
+    var q = (app.readerSearch || "").trim();
+    var qLower = q.toLowerCase();
+    var p = pct(stats.read, stats.total);
+    var chips = [["all", "全部 " + stats.total]]
       .concat(READER_LEVELS.map(function (level) {
-        return [String(level.id), level.id + " · " + (level.en || level.name)];
+        return [String(level.id), "L" + level.id + " " + (level.en || level.name)];
       }))
       .map(function (x) {
-        return '<button class="chip ' + (String(filter) === x[0] ? "active" : "") + '" data-action="reader-level" data-level="' + x[0] + '">' + esc(x[1]) + "</button>";
+        var isActive = !q && String(filter) === x[0];
+        return '<button class="chip ' + (isActive ? "active" : "") + '" data-action="reader-level" data-level="' + x[0] + '">' + esc(x[1]) + "</button>";
       })
       .join("");
-    var cards = list.map(function (text) {
-      var level = readerLevelInfo(text.level);
-      var words = readerWordCount(text);
-      var minutes = Math.max(1, Math.round(words / 90));
-      var read = readerRead(text.id);
-      return (
-        '<a class="reader-card reader-level-' + esc(String(text.level)) + '" href="#/reader/' + esc(text.id) + '">' +
-        '<div class="reader-card-top"><span class="reader-level-badge reader-level-' + esc(String(text.level)) + '">L' + esc(String(text.level)) + " · " + esc(level.en || level.name) + '</span>' + (read ? '<span class="pill mature">已读</span>' : "") + "</div>" +
-        '<div class="reader-card-icon" aria-hidden="true">' + esc(text.icon) + "</div>" +
-        "<h3>" + esc(text.title) + "</h3>" +
-        '<p class="reader-card-sub">' + esc(text.subtitle) + "</p>" +
-        "<p>" + esc(text.summary) + "</p>" +
-        '<div class="reader-card-meta"><span>' + words + " 词</span><span>约 " + minutes + " 分钟</span><span>" + text.grammar.length + " 个语法点</span></div>" +
-        "</a>"
-      );
-    }).join("");
+
+    var libraryHtml = "";
+    if (q) {
+      var found = READER_TEXTS.filter(function (text) { return readerMatchesQuery(text, qLower); });
+      libraryHtml =
+        '<div class="reader-search-meta"><span>搜索「' + esc(q) + '」：找到 <strong>' + found.length + "</strong> 篇（全部阶段）</span>" +
+        '<button class="tk-link-btn" data-action="reader-clear-search">清除搜索</button></div>' +
+        (found.length
+          ? '<div class="reader-grid">' + found.map(readerCardHtml).join("") + "</div>"
+          : '<div class="empty">没有找到匹配的文章。可以试试「旅行」「邮件」「-고 싶다」「u8-1」或生词。</div>');
+    } else if (filter !== "all") {
+      var level = readerLevelInfo(filter);
+      var levelList = READER_TEXTS.filter(function (t) { return String(t.level) === String(filter); });
+      var stL = readerLevelStats(filter);
+      libraryHtml =
+        '<div class="reader-level-head"><div><span class="reader-level-badge reader-level-' + filter + '">L' + filter + " · " + esc(level.en || level.name) + '</span><h2>' + esc(level.en || level.name) + ' <small lang="ko">' + esc(level.name) + "</small></h2><p>" + esc(level.desc) + '</p></div><div class="reader-level-progress"><strong>' + stL.read + " / " + stL.total + '</strong><span>已读 · ' + stL.chars.toLocaleString() + " 字</span></div></div>" +
+        '<div class="reader-level-focus"><strong>本阶段语法重点</strong> ' + esc(level.focus || "") + "</div>" +
+        '<div class="reader-grid">' + levelList.map(readerCardHtml).join("") + "</div>";
+    } else {
+      libraryHtml = READER_LEVELS.map(function (level) {
+        var list = READER_TEXTS.filter(function (t) { return t.level === level.id; });
+        if (!list.length) return "";
+        var stL = readerLevelStats(level.id);
+        return (
+          '<section class="reader-stage-block" id="reader-stage-' + level.id + '">' +
+          '<div class="reader-stage-block-head"><div class="reader-stage-title"><span class="reader-level-badge reader-level-' + level.id + '">L' + level.id + " · " + esc(level.en || level.name) + "</span><h3>" + esc(level.en || level.name) + ' <small lang="ko">' + esc(level.name) + "</small></h3><p>" + esc(level.desc) + '</p></div>' +
+          '<div class="reader-stage-block-side"><span class="reader-stage-block-count">' + stL.read + " / " + stL.total + ' 已读</span><button class="tk-link-btn" data-action="reader-level" data-level="' + level.id + '">只看本阶段 ' + icon("arrow", 13) + "</button></div></div>" +
+          '<div class="reader-grid">' + list.map(readerCardHtml).join("") + "</div></section>"
+        );
+      }).join("");
+    }
+
+    var continueHtml;
+    if (next) {
+      var nextLevel = readerLevelInfo(next.level);
+      continueHtml =
+        '<a class="grammar-continue reader-continue" href="#/reader/' + esc(next.id) + '"><div class="cafe-mini-art">' + esc(next.icon) + '</div><div><h2>继续阅读 · ' + esc(next.title) + "</h2><p>L" + next.level + " · " + esc(nextLevel.en || nextLevel.name) + " · " + esc(next.subtitle) + " · " + readerTextChars(next).toLocaleString() + " 字</p></div><span class=\"btn btn-primary\">打开文章 " + icon("arrow") + "</span></a>";
+    } else {
+      continueHtml =
+        '<div class="grammar-continue done"><div class="cafe-mini-art">✓</div><div><h2>全部 ' + stats.total + ' 篇已读完</h2><p>随时可以重读任意阶段，或去 TOPIK 阅读专项检验成果。</p></div><a class="btn btn-soft" href="#/topik/exam/60">去 TOPIK 模考 ' + icon("arrow") + "</a></div>";
+    }
+
     return (
-      '<div class="reader-page">' +
-      '<div class="page-head"><div><p class="eyebrow">可理解输入</p><h1>阅读</h1><p>从最初的短句到更长的故事，边读边听韩语。把鼠标停在或点按高亮单词即可查看帮助。</p></div>' +
-      '<div class="bean-pill" style="font-size:13px;padding:9px 13px">' + icon("book") + " " + prog.read + " / " + prog.total + " 已读</div></div>" +
-      '<div class="reader-intro">' +
-      '<div><p class="eyebrow">自然习得</p><h2>先读，后翻译。</h2><p>从一篇短文开始，先不翻译读一遍。让情境和重复出现的词带你理解。需要时再把鼠标停在画线的词上、逐行听音频，最后才打开中文翻译检查。</p></div>' +
-      '<div class="reader-steps"><div><strong>1</strong><span>读</span></div><div><strong>2</strong><span>听</span></div><div><strong>3</strong><span>再读</span></div></div>' +
+      '<div class="reader-page reader-hub">' +
+      '<div class="page-head"><div><p class="eyebrow">可理解输入 · 8 个阶段 · ' + stats.total + ' 篇</p><h1>阅读</h1><p>从短句到 TOPIK I 读解：8 个阶段、' + stats.total + ' 篇原创分级文章，把 ' + stats.grammarTotal + " 个语法点和大量词库词汇放进真实语境——全库文章中可遇见约 " + stats.deckCoverage.toLocaleString() + " 个词库词。先读懂，再在阅读里自然遇见语法和单词。</p></div>" +
+      '<div class="bean-pill" style="font-size:13px;padding:9px 13px">' + icon("book") + " " + stats.read + " / " + stats.total + " 已读</div></div>" +
+      '<section class="reader-overview">' +
+      '<div class="reader-overview-main">' + continueHtml +
+      '<div class="reader-progress-panel"><div class="level-track" role="progressbar" aria-label="阅读进度" aria-valuemin="0" aria-valuemax="' + stats.total + '" aria-valuenow="' + stats.read + '"><div class="level-fill" style="width:' + p + '%"></div></div><div class="level-meta"><span>已读 ' + stats.read + " / " + stats.total + " 篇 · 累计 " + stats.readChars.toLocaleString() + " 字 / 全库 " + stats.totalChars.toLocaleString() + ' 字</span><span>' + p + "%</span></div></div>" +
       "</div>" +
-      '<div class="reader-progress-panel"><div class="level-track" role="progressbar" aria-label="阅读进度" aria-valuemin="0" aria-valuemax="' + prog.total + '" aria-valuenow="' + prog.read + '"><div class="level-fill" style="width:' + pct + '%"></div></div><div class="level-meta"><span>已读 ' + prog.read + " / " + prog.total + " 篇 · 阅读库共 " + totalWords + " 词</span><span>" + pct + "%</span></div></div>" +
-      (next
-        ? '<a class="grammar-continue reader-continue" href="#/reader/' + esc(next.id) + '"><div class="cafe-mini-art">' + esc(next.icon) + '</div><div><h2>继续 · ' + esc(next.title) + '</h2><p>等级 ' + esc(String(next.level)) + " · " + esc(next.subtitle) + " · " + readerWordCount(next) + " 词</p></div><span class=\"btn btn-primary\">打开文章 " + icon("arrow") + "</span></a>"
-        : '<div class="grammar-continue done"><div class="cafe-mini-art">✓</div><div><h2>全部文章已读</h2><p>随时可以重读任意等级的文章。</p></div></div>') +
+      '<div class="reader-stat-grid">' +
+      '<div class="reader-stat-card"><span>已读字数</span><strong>' + stats.readChars.toLocaleString() + '</strong><small>/ ' + stats.totalChars.toLocaleString() + ' 字</small></div>' +
+      '<div class="reader-stat-card"><span>读过的语法点</span><strong>' + stats.grammarRead + '</strong><small>/ ' + stats.grammarTotal + ' 个 · 读完可全覆盖</small></div>' +
+      '<div class="reader-stat-card"><span>读过的词库词</span><strong>' + stats.vocabRead + '</strong><small>/ ' + stats.vocabTotal.toLocaleString() + ' 个</small></div>' +
+      "</div></section>" +
+      '<section class="reader-stages-section"><div class="panel-head"><h2>阅读路径 · 8 个阶段</h2><span>每阶段 15 篇 · 循序渐进</span></div><div class="reader-stage-grid">' + READER_LEVELS.map(readerStageCardHtml).join("") + "</div></section>" +
+      '<section class="reader-library-section">' +
+      '<div class="reader-library-head"><div><h2>阅读库</h2><p>按阶段筛选，或搜索韩语标题、中文概要、生词与语法点（例如「-고 싶다」「u8-1」「邮件」「旅行」）。</p></div>' +
+      '<div class="search-wrap reader-search">' + icon("search") + '<input class="search" type="search" placeholder="搜索标题、概要、生词或语法…" value="' + esc(q) + '" data-role="reader-search" /></div></div>' +
       '<div class="chips reader-level-chips">' + chips + "</div>" +
-      '<div class="reader-grid">' + (cards || '<div class="empty">这个等级还没有文章。</div>') + "</div>" +
-      "</div>"
+      libraryHtml +
+      "</section></div>"
     );
   }
 
@@ -1517,22 +1672,28 @@
     if (!text) return renderReaderIndex();
     var level = readerLevelInfo(text.level);
     var read = readerRead(textId);
-    var words = readerWordCount(text);
-    var minutes = Math.max(1, Math.round(words / 90));
+    var words = readerTextWords(text);
+    var chars = readerTextChars(text);
+    var minutes = Math.max(1, Math.round(words / 80));
     var index = READER_TEXTS.map(function (t) { return t.id; }).indexOf(textId);
     var prev = index > 0 ? READER_TEXTS[index - 1] : null;
     var next = index >= 0 && index < READER_TEXTS.length - 1 ? READER_TEXTS[index + 1] : null;
     var transOn = !!app.readerTranslation;
     var lineState = app.readerLines[textId] || {};
+    var tt = readerTopikType(text.topikType);
     var wordList = text.vocab.map(function (word) {
       var info = readerWordInfo(word);
+      var card = Deck.byWord[word];
       return (
+        '<div class="reader-word-row">' +
         '<button class="reader-word" data-action="reader-word" data-text="' + esc(word) + '">' +
         "<strong>" + esc(info.word) + "</strong>" +
-        "<span>" + esc(info.meaning) + "</span>" +
+        (info.meaning ? "<span>" + esc(info.meaning) + "</span>" : "") +
         (info.hanja && info.hanja !== info.meaning ? '<em class="reader-word-hanja">' + esc(info.hanja) + "</em>" : "") +
-        (info.rom ? '<small>' + esc(info.rom) + "</small>" : "") +
-        "</button>"
+        (info.rom ? "<small>" + esc(info.rom) + "</small>" : "") +
+        "</button>" +
+        (card ? '<button class="reader-word-card" data-action="open-card" data-id="' + esc(card.id) + '" title="打开词卡" aria-label="打开「' + esc(card.word) + '」词卡">词卡</button>' : "") +
+        "</div>"
       );
     }).join("");
     var grammarTags = text.grammar.map(function (id) {
@@ -1554,8 +1715,9 @@
     }).join("");
     return (
       '<div class="reader-page">' +
-      '<div class="grammar-breadcrumb"><a href="#/reader">阅读</a><span>/</span><span>等级 ' + esc(String(text.level)) + " · " + esc(level.en || level.name) + "</span><span>/</span><span>" + esc(text.title) + "</span></div>" +
-      '<div class="grammar-hero reader-hero"><div class="reader-hero-cover" aria-hidden="true">' + esc(text.icon) + '</div><div><p class="eyebrow">等级 ' + esc(String(text.level)) + " · " + esc(level.en || level.name) + " · " + esc(level.name) + "</p><h1>" + esc(text.title) + '</h1><p class="reader-hero-sub">' + esc(text.subtitle) + "</p><p>" + esc(text.summary) + '</p><div class="reader-hero-meta"><span>' + words + ' 词</span><span>约 ' + minutes + ' 分钟</span><span>' + text.grammar.length + ' 个语法点</span>' + (read ? '<span class="pill mature">已读</span>' : "") + "</div></div></div>" +
+      '<div class="grammar-breadcrumb"><a href="#/reader">阅读</a><span>/</span><button class="reader-crumb-link" data-action="reader-level" data-level="' + esc(String(text.level)) + '">等级 ' + esc(String(text.level)) + " · " + esc(level.en || level.name) + "</button><span>/</span><span>" + esc(text.title) + "</span></div>" +
+      '<div class="grammar-hero reader-hero"><div class="reader-hero-cover" aria-hidden="true">' + esc(text.icon) + '</div><div><p class="eyebrow">等级 L' + esc(String(text.level)) + " · " + esc(level.en || level.name) + " · " + esc(level.name) + (text.topic && text.topic !== (level.en || level.name) && text.topic !== level.name ? " · " + esc(text.topic) : "") + "</p><h1>" + esc(text.title) + '</h1><p class="reader-hero-sub">' + esc(text.subtitle) + "</p><p>" + esc(text.summary) + '</p><div class="reader-hero-meta"><span>' + chars.toLocaleString() + " 字</span><span>" + words.toLocaleString() + " 词</span><span>约 " + minutes + ' 分钟</span><span>' + text.grammar.length + ' 个语法点</span><span>' + text.vocab.length + ' 个生词</span>' + (read ? '<span class="pill mature">已读</span>' : "") + "</div></div></div>" +
+      (tt ? '<div class="reader-topik-line"><span class="reader-tag topik">TOPIK I 读解 · ' + esc(tt.name) + "</span><span>" + esc(tt.desc) + '</span><a class="tk-link-btn" href="#/topik/types">去练这个题型 ' + icon("arrow", 13) + "</a></div>" : "") +
       '<div class="reader-layout"><div class="reader-main">' +
       '<div class="reader-toolbar">' +
       '<button class="btn btn-primary" data-action="reader-play">' + icon("speaker", 16) + " 播放全部</button>" +
@@ -1564,9 +1726,9 @@
       '<div class="reader-rate"><span>速度</span>' + rates + "</div>" +
       "</div>" +
       '<div class="panel reader-text-panel ' + (transOn ? "translation-on" : "") + '"><div class="panel-head"><h2>阅读与听力</h2><span>点击句子显示/隐藏中文 · 点击喇叭播放一行</span></div><div class="reader-lines">' + lines + "</div></div>" +
-      '<div class="reader-prevnext">' + (prev ? '<a class="btn btn-ghost" href="#/reader/' + esc(prev.id) + '">' + icon("back") + " 上一篇</a>" : "<span></span>") + (next ? '<a class="btn btn-soft" href="#/reader/' + esc(next.id) + '">下一篇 ' + icon("arrow") + "</a>" : '<a class="btn btn-soft" href="#/reader">阅读目录 ' + icon("arrow") + "</a>") + "</div>" +
+      '<div class="reader-prevnext">' + (prev ? '<a class="btn btn-ghost" href="#/reader/' + esc(prev.id) + '" title="' + esc(prev.title) + '">' + icon("back") + " 上一篇</a>" : "<span></span>") + (next ? '<a class="btn btn-soft" href="#/reader/' + esc(next.id) + '" title="' + esc(next.title) + '">下一篇 ' + icon("arrow") + "</a>" : '<a class="btn btn-soft" href="#/reader">阅读目录 ' + icon("arrow") + "</a>") + "</div>" +
       "</div><aside class=\"reader-side\">" +
-      '<div class="panel"><div class="panel-head"><h2>生词</h2><span>点按听发音</span></div><div class="reader-word-list">' + (wordList || '<p class="muted">这篇文章没有生词表。</p>') + "</div></div>" +
+      '<div class="panel"><div class="panel-head"><h2>生词</h2><span>点按听发音 · 词卡可查看详情</span></div><div class="reader-word-list">' + (wordList || '<p class="muted">这篇文章没有生词表。</p>') + "</div></div>" +
       '<div class="panel"><div class="panel-head"><h2>本文语法</h2><span>' + text.grammar.length + " 个语法点</span></div><div class=\"reader-grammar-list\">" + (grammarTags || '<p class="muted">没有语法标签。</p>') + "</div></div>" +
       '<div class="panel"><div class="panel-head"><h2>你的阅读</h2><span>' + (read ? "已读完" : "进行中") + "</span></div>" +
       '<p class="about-box">' + (read ? "你已经读完这篇文章。随时可以重读；音频和注释仍然可用。" : "读完后把文章标记为已读。首次读完可获得 +5 咖啡豆。") + "</p>" +
@@ -2505,6 +2667,22 @@
         break;
       case "reader-level":
         app.readerLevel = btn.getAttribute("data-level") || "all";
+        app.readerSearch = "";
+        if (location.hash.indexOf("#/reader/") === 0) {
+          location.hash = "#/reader";
+        } else {
+          render();
+          if (btn.classList.contains("reader-stage-card")) {
+            var lib = document.querySelector(".reader-library-section");
+            if (lib) {
+              var ly = lib.getBoundingClientRect().top + window.pageYOffset - 86;
+              window.scrollTo(0, Math.max(0, ly));
+            }
+          }
+        }
+        break;
+      case "reader-clear-search":
+        app.readerSearch = "";
         render();
         break;
       case "reader-play":
@@ -2718,6 +2896,7 @@
           app.grammarExercise = null;
           app.grammarSearch = "";
           app.readerLevel = "all";
+          app.readerSearch = "";
           app.readerTranslation = false;
           app.readerLines = {};
           app.readerRate = 0.9;
@@ -2764,6 +2943,18 @@
       if (gnext) {
         gnext.focus();
         gnext.setSelectionRange(gpos, gpos);
+      }
+      return;
+    }
+    var readerSearch = e.target.closest("[data-role='reader-search']");
+    if (readerSearch) {
+      app.readerSearch = readerSearch.value;
+      var rpos = readerSearch.selectionStart;
+      render();
+      var rnext = document.querySelector("[data-role='reader-search']");
+      if (rnext) {
+        rnext.focus();
+        rnext.setSelectionRange(rpos, rpos);
       }
       return;
     }

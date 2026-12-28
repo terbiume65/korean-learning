@@ -1457,7 +1457,7 @@
     return (
       '<div class="topik-page tk-home">' +
       '<div class="tk-home-head"><div><p class="eyebrow">TOPIK I · 完整学习路径</p><h1>从基础，到 <em>150 分</em>。</h1>' +
-      "<p class=\"tk-home-lead\">把每日词汇、语法课、分级阅读、18 种题型专练和真题模考串成一条路。当前已收录第 60、64 届完整真题与逐题音档（共 " + (EXAMS.length * 70) + " 题）。</p></div>" +
+      "<p class=\"tk-home-lead\">把每日词汇、语法课、120 篇分级阅读、18 种题型专练和真题模考串成一条路。当前已收录第 60、64 届完整真题与逐题音档（共 " + (EXAMS.length * 70) + " 题）。</p></div>" +
       '<div class="tk-home-metrics"><div><span>已认读词汇</span><strong>' + learned.toLocaleString() + "</strong><small>/ " + Deck.count.toLocaleString() + "</small></div><div><span>今日学习</span><strong>" + totalToday + "</strong><small>题</small></div><div><span>模考记录</span><strong>" + fulls.length + "</strong><small>次完整</small></div></div></div>" +
       activeBannerHtml() +
       '<section class="tk-target-section">' + targetPanelHtml() + "</section>" +

@@ -1,0 +1,266 @@
+{
+  "generatedAt": "2026-12-28T15:40:47.403Z",
+  "existingTexts": 12,
+  "newTexts": 108,
+  "totalTexts": 120,
+  "totalChars": 125083,
+  "newChars": 122170,
+  "grammarCovered": 112,
+  "grammarTotal": 112,
+  "missingGrammar": [],
+  "deckVocabCovered": 906,
+  "deckVocabListedCovered": 600,
+  "deckVocabTotal": 1315,
+  "extraVocab": [
+    "아메리카노",
+    "점원",
+    "창가",
+    "일곱 시",
+    "걸어서",
+    "아홉 시",
+    "이번 주말",
+    "지하철",
+    "사과",
+    "천 원",
+    "잃어버리다",
+    "창고",
+    "인사",
+    "불빛",
+    "지도",
+    "제주도",
+    "이사",
+    "옮기다",
+    "이웃",
+    "산책",
+    "나무꾼",
+    "마을",
+    "날개",
+    "씨앗",
+    "황금",
+    "열매",
+    "문장",
+    "카카오톡",
+    "언젠가",
+    "충전",
+    "잔액",
+    "환불",
+    "규칙",
+    "출입",
+    "벌점",
+    "세배",
+    "윷놀이",
+    "체험",
+    "습관",
+    "책임",
+    "반려동물",
+    "자신감",
+    "포장",
+    "가을",
+    "추억",
+    "상상력",
+    "감독",
+    "원작",
+    "기억",
+    "집중력",
+    "재활용",
+    "분리배출",
+    "줄이다",
+    "화면",
+    "스마트폰",
+    "집중",
+    "대중교통",
+    "시민",
+    "정책",
+    "기후",
+    "전기",
+    "낭비",
+    "봉사",
+    "보람",
+    "참여",
+    "문화",
+    "변화",
+    "익명",
+    "예절",
+    "존중",
+    "평생",
+    "학습",
+    "로봇",
+    "자동화",
+    "일자리",
+    "혼밥",
+    "상인",
+    "온라인",
+    "미루다",
+    "점검",
+    "수리",
+    "이어폰",
+    "교환",
+    "연장",
+    "열람실",
+    "전시",
+    "텃밭",
+    "분양",
+    "배려",
+    "옆집",
+    "반찬",
+    "초인종",
+    "모임",
+    "독서",
+    "헌책방",
+    "연락",
+    "그립다",
+    "우정"
+  ],
+  "byLevel": {
+    "1": {
+      "texts": 15,
+      "chars": 4409,
+      "grammar": 39,
+      "deckVocab": 276
+    },
+    "2": {
+      "texts": 15,
+      "chars": 6894,
+      "grammar": 52,
+      "deckVocab": 354
+    },
+    "3": {
+      "texts": 15,
+      "chars": 9618,
+      "grammar": 39,
+      "deckVocab": 427
+    },
+    "4": {
+      "texts": 15,
+      "chars": 12743,
+      "grammar": 44,
+      "deckVocab": 488
+    },
+    "5": {
+      "texts": 15,
+      "chars": 17234,
+      "grammar": 49,
+      "deckVocab": 446
+    },
+    "6": {
+      "texts": 15,
+      "chars": 20795,
+      "grammar": 58,
+      "deckVocab": 560
+    },
+    "7": {
+      "texts": 15,
+      "chars": 24507,
+      "grammar": 51,
+      "deckVocab": 534
+    },
+    "8": {
+      "texts": 15,
+      "chars": 28883,
+      "grammar": 53,
+      "deckVocab": 574
+    }
+  },
+  "batches": [
+    {
+      "batch": "L1A",
+      "level": 1,
+      "count": 6
+    },
+    {
+      "batch": "L1B",
+      "level": 1,
+      "count": 6
+    },
+    {
+      "batch": "L2A",
+      "level": 2,
+      "count": 6
+    },
+    {
+      "batch": "L2B",
+      "level": 2,
+      "count": 6
+    },
+    {
+      "batch": "L3A",
+      "level": 3,
+      "count": 6
+    },
+    {
+      "batch": "L3B",
+      "level": 3,
+      "count": 6
+    },
+    {
+      "batch": "L4A",
+      "level": 4,
+      "count": 6
+    },
+    {
+      "batch": "L4B",
+      "level": 4,
+      "count": 6
+    },
+    {
+      "batch": "L5A",
+      "level": 5,
+      "count": 6
+    },
+    {
+      "batch": "L5B",
+      "level": 5,
+      "count": 6
+    },
+    {
+      "batch": "L5C",
+      "level": 5,
+      "count": 3
+    },
+    {
+      "batch": "L6A",
+      "level": 6,
+      "count": 6
+    },
+    {
+      "batch": "L6B",
+      "level": 6,
+      "count": 6
+    },
+    {
+      "batch": "L6C",
+      "level": 6,
+      "count": 3
+    },
+    {
+      "batch": "L7A",
+      "level": 7,
+      "count": 6
+    },
+    {
+      "batch": "L7B",
+      "level": 7,
+      "count": 6
+    },
+    {
+      "batch": "L7C",
+      "level": 7,
+      "count": 3
+    },
+    {
+      "batch": "L8A",
+      "level": 8,
+      "count": 6
+    },
+    {
+      "batch": "L8B",
+      "level": 8,
+      "count": 6
+    },
+    {
+      "batch": "L8C",
+      "level": 8,
+      "count": 3
+    }
+  ]
+}
